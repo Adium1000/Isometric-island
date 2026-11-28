@@ -6,7 +6,6 @@ Plan B
 Add more legal documents
 -Acceptable User Policy AUP
 (-Imprint or legal Notice)
--Dmca and Copyright policy for comunity maps
 - radial menu 
 - optimization banner
 :Magic Wand
@@ -20,7 +19,6 @@ Add more legal documents
 :Hopa! Găsește un easter egg (:: cca ::)
 - add show air blocks (noted)
 - float speed bar (NOTED)
-- Account delete system
 - Drag & Drop Hotbar: Posibilitatea de a rearanja ordinea blocurilor în hotbar-ul de jos.(noted)
 - Animated Hotbar: Icoanele din hotbar să sară (bounce) când treci cu mouse-ul peste ele. (noted)
 - Save Slots: Butoane cu "Slot 1", "Slot 2" care să aibă o mică imagine (thumbnail) cu insula salvată. (now)
@@ -39,8 +37,6 @@ dezactivezi totul din graphics
 - Efect de "squash & stretch" 
 - Island resolution 16x
 - 404 page
-- add user icon google show in the comunity maps, logout icon, in popup map preview
-Explicit Warning (explicit icon)
 - island as an emoji (fun)
 - Meniu Radial (Quick Actions): Dacă utilizatorul ține apăsat Click Dreapta, să apară un meniu circular pe centrul ecranului de unde poate alege Brush size, mirror mode si cand alege o optiune sa i se deschida popup ul dorit de configurare 
 advanced brush options

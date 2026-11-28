@@ -85,7 +85,6 @@ window.__LANG_DATA__['ro'] = {
     btn_settings: 'SETĂRI',
     btn_analytics: 'ANALITICS INSULĂ',
     btn_achievements: 'Realizări',
-    btn_community: 'HĂRȚI COMUNITATE',
     danger_zone: 'ZONĂ PERICULOASĂ:',
     btn_delete: 'ȘTERGE INSULA',
   },
@@ -352,24 +351,7 @@ window.__LANG_DATA__['ro'] = {
     delete: 'Șterge',
   },
 
-  //community
-  community: {
-    title: 'Hărți comunitate',
-    btn_upload: 'Încarcă insula mea',
-    btn_refresh: 'Reîmprospătare',
-    loading: 'Se încarcă hărțile...',
-    empty: 'Nicio hartă deocamdată. Fii primul!',
-    not_logged_in: 'NEAUTENTIFICAT',
-    anonymous: 'ANONIM',
-    saving: 'Se salvează...',
-    enter_name: 'Introdu un nume!',
-    banned: 'Cont blocat!',
-    island_empty: 'Insula este goală!',
-    saved_ok: '+ Salvat cu succes!',
-    no_maps_found: 'Nicio hartă găsită.',
-  },
-
-  //aalytics
+  //analytics
   analytics: {
     title: 'Analitics insulă',
     total_label: 'Total blocuri',
@@ -412,7 +394,7 @@ window.__LANG_DATA__['ro'] = {
       float:    { title: 'Float Mode',        text: 'Butonul Float face insula să plutească și să se anime! Deschide-l pentru a alege un preset și o viteză.', action: 'Deschide Float' },
       radial:   { title: 'Radial Menu',       text: 'Click dreapta (sau apăsare lungă pe mobil) oriunde pe insulă deschide Radial Menu — acces rapid la Brush, Mirror, Undo și mai mult!', action: 'Deschide Radial Menu' },
       save:     { title: 'Meniu File',        text: 'Pictograma de salvare deschide meniul File complet: salvezi insula, încarci coduri, gestionezi slot-uri, schimbi setări și multe altele!', action: 'Deschide File' },
-      done:     { title: 'Ești gata!',        text: 'Acum știi tot ce trebuie! Construiește-ți insula, experimentează cu blocuri și împarte creațiile cu comunitatea. Mult succes! 🏝️' },
+      done:     { title: 'Ești gata!',        text: 'Acum știi tot ce trebuie! Construiește-ți insula, experimentează cu blocuri și salvează-ți creațiile. Mult succes! 🏝️' },
     },
   },
 
@@ -428,7 +410,6 @@ window.__LANG_DATA__['ro'] = {
     achievements: { title: 'Realizări',                text: 'Explorează jocul și deblochează realizări amuzante, urmărește progresul pe bara de mai sus.' },
     float:        { title: 'Mod Plutire',              text: 'Fă insula să plutească folosind presetările, nu uita să schimbi viteza.' },
     music:        { title: 'Muzică',                   text: 'Ascultă zgomot de fundal sau un playlist special Spotify creat pentru constructori de insule, ca tine!' },
-    community:    { title: 'Hărți comunitate',         text: 'Explorează sau încarcă hărțile tale favorite pe serverul Isometric Island. Necesită autentificare Google OAuth.' },
     save_slots:   { title: 'Sloturi salvare',          text: 'Poți salva până la 3 insule în stocarea locală a browserului, foarte util pentru schițe.' },
   },
 

@@ -149,27 +149,13 @@ Here you will find some relevant subjects and explanations about my game, includ
 
 ![Island as an emoji](<.github/Guide/island as an emoji.png>)
 
-6. Community maps
-- Publish a great map.
-RULES
-- Do not replicate EXPLICIT content (when you log in, I have access to your username and Gmail, so it would be a shame to do that).
-- Do not make bad maps or empty maps.
-
-Community explorer
-
-![explorer](.github/Guide/c_map2.png)
-
-Map publisher
-
-![publish](.github/Guide/c_map.png)
-
-7. Embed Map
+6. Embed Map
 - Do you want to show off your map on a website? , we got u!
 - Just Implement it in an IFRAME :D
 
 ![EmbedIFrameNow!](.github/Guide/embed.png)
 
-8. Island Analytics
+7. Island Analytics
 - this option lets you see how manny blocks you used building your island
 
 ![analitics](.github/Guide/analitics.png)
@@ -179,7 +165,7 @@ Map publisher
 
 - You can perform more actions with your mouse such as Grabbing island / Select specific Blocks / or the simple block change.
 
-9. Island save slots
+8. Island save slots
 - contains a menu with saved islands with a maximum of 3 slots :3
 
 

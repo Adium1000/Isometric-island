@@ -959,69 +959,298 @@ function tryStartBuilding() {
 
 <div id="save-popup-overlay" onclick="if(event.target===this)closeSavePopup()">
     <div id="save-popup-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('file')">?</button>
-        <button id="popup-close-btn" onclick="closeSavePopup()">&#10005;</button>
-        <div id="save-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/todorm.png" style="width:48px;height:48px;image-rendering:pixelated;vertical-align:middle;margin-right:10px;"><span data-t="save_popup.title">FILE</span></h2>
+        <div id="save-popup">
+
+            <div id="save-titlebar">
+                <div id="save-titlebar-heading">
+                    <span class="material-symbols-rounded" id="save-title-icon">folder</span>
+                    <h2><span data-t="save_popup.title">Files</span></h2>
+                </div>
+                <div id="save-titlebar-actions">
+                    <button class="popup-help-btn md3-icon-btn" onclick="showHelpInfo('file')" aria-label="Help" title="Help"><span class="material-symbols-rounded">help</span></button>
+                    <button id="popup-close-btn" class="md3-icon-btn" onclick="closeSavePopup()" aria-label="Close" title="Close"><span class="material-symbols-rounded">close</span></button>
+                </div>
+            </div>
+
             <div id="save-popup-body">
-                <div id="save-popup-left">
 
-                    <div>
-                        <div class="popup-section-title" data-t="save_popup.island_code">ISLAND CODE:</div>
-                        <textarea id="popup-code-output" readonly onclick="this.select()"></textarea>
-                        <div class="popup-row" style="flex-direction:column;gap:6px;margin-top:8px;">
-                            <button class="btn-qr" onclick="showQRCode()" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/qr.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.show_qr">SHOW QR CODE</span></button>
-                            <button class="btn-copy" onclick="navigator.clipboard.writeText(document.getElementById('popup-code-output').value).then(()=>showToast(LangManager.t('toast.copied_clipboard')))" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/todorm.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.copy_code">COPY ISLAND CODE</span></button>
-                            <button class="btn-share-url" onclick="generateShareURL()" style="width:100%;box-sizing:border-box;background:#1a3a5c;border-color:#2a6a9e;color:#a0d4ff;"><img src="./Assets/Icons/todorm.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.copy_link">COPY SHARE LINK</span></button>
-                            <button class="btn-embed" onclick="openEmbedPopup()" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/todorm.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.embed_code">&#60;/&#62; EMBED CODE</span></button>
-                        </div>
-                    </div>
-
-                    <hr class="popup-divider">
-
-                    <div>
-                        <div class="popup-section-title" data-t="save_popup.load_code">LOAD ISLAND CODE:</div>
-                        <input type="text" id="popup-code-input" data-t-placeholder="save_popup.paste_placeholder" placeholder="Paste your code here... ;)">
-                        <div class="popup-row" style="flex-direction:column;gap:6px;">
-                            <button class="btn-paste" onclick="pasteFromClipboard()" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/todorm.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.paste_btn">PASTE FROM CLIPBOARD</span></button>
-                            <button class="btn-load" onclick="openLoadPopup()" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/load.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.load_btn">LOAD</span></button>
-                        </div>
-                    </div>
-
+                <div id="save-nav">
+                    <button class="settings-nav-item active" data-panel="export" onclick="switchFilesCategory('export', this)">
+                        <span class="material-symbols-rounded">ios_share</span><span>Export</span>
+                    </button>
+                    <button class="settings-nav-item" data-panel="load" onclick="switchFilesCategory('load', this)">
+                        <span class="material-symbols-rounded">download</span><span>Load</span>
+                    </button>
+                    <button class="settings-nav-item" data-panel="analytics" onclick="switchFilesCategory('analytics', this)">
+                        <span class="material-symbols-rounded">monitoring</span><span data-t="save_popup.btn_analytics">Island Analytics</span>
+                    </button>
+                    <button class="settings-nav-item" data-panel="achievements" onclick="switchFilesCategory('achievements', this)">
+                        <span class="material-symbols-rounded">emoji_events</span><span data-t="save_popup.btn_achievements">Achievements</span>
+                    </button>
+                    <button class="settings-nav-item" data-panel="other" onclick="switchFilesCategory('other', this)">
+                        <span class="material-symbols-rounded">more_horiz</span><span>Other</span>
+                    </button>
                 </div>
 
-                <div id="save-popup-divider"></div>
-
-                <div id="save-popup-right">
-
-                    <div style="display:flex;flex-direction:column;gap:14px;flex:1;">
-                        <div>
-                            <div class="popup-section-title" data-t="save_popup.save_slots">SAVE SLOTS:</div>
-                            <button class="btn-save-slots" onclick="openSaveSlotsPopup()" style="width:100%;box-sizing:border-box;"><img src="./Assets/Icons/load.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.manage_slots">MANAGE SAVE SLOTS</span></button>
+                <div id="save-content">
+                    <div class="settings-category-panel active" data-panel="export">
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">tag</span><span data-t="save_popup.island_code">Island Code</span></div>
+                            <textarea id="popup-code-output" readonly onclick="this.select()"></textarea>
+                            <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+                                <button class="shape-preset-btn" onclick="navigator.clipboard.writeText(document.getElementById('popup-code-output').value).then(()=>showToast(LangManager.t('toast.copied_clipboard')))"><span class="material-symbols-rounded">content_copy</span><span data-t="save_popup.copy_code">Copy Island Code</span></button>
+                                <button class="shape-preset-btn" onclick="generateShareURL()"><span class="material-symbols-rounded">link</span><span data-t="save_popup.copy_link">Copy Share Link</span></button>
+                            </div>
                         </div>
-
-                        <div>
-                            <div class="popup-section-title" data-t="save_popup.fun">FUN:</div>
-                            <button class="btn-random" onclick="closeSavePopup();openFunPopup()"><img src="./Assets/Icons/software.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.fun_btn">FUN</span></button>
-                            <div id="random-island-type" style="color:#ffdf80;font-size:7px;text-align:center;margin-top:6px;min-height:12px;letter-spacing:1px;"></div>
-                            <div id="mountain-type" style="display:none;"></div>
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">qr_code_2</span><span data-t="save_popup.show_qr">QR Code</span></div>
+                            <div id="qr-canvas-wrap">
+                                <div id="qr-output"></div>
+                            </div>
+                            <div id="qr-hint" data-t="qr.hint">Scan with any QR app to load your island code</div>
                         </div>
-
-                        <div style="display:flex;flex-direction:column;gap:8px;">
-                            <button class="btn-settings" onclick="openSettingsPopup()"><img src="./Assets/Icons/maintenance.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.btn_settings"> SETTINGS</span></button>
-                            <button class="btn-settings" onclick="openAnalyticsPopup()" style="background:#2a4a2e;border-color:#1a3020;color:#a8ffb8;"><img src="./Assets/Icons/gui.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.btn_analytics"> ISLAND ANALYTICS</span></button>
-                            <button class="btn-settings" onclick="openAchievementsPopup()" style="background:#2a1a4a;border-color:#4a2880;color:#c8a8ff;"><img src="./Assets/Icons/book.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.btn_achievements">Achievements</span></button>
-                            <button class="btn-settings" onclick="closeSavePopup();openCommunityPopup()" style="background:#1a3a5c;border-color:#2a6a9e;color:#a0d4ff;"><img src="./Assets/Icons/Comunitymaps.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.btn_community">COMMUNITY MAPS</span></button>
-                        </div>
-
-                        <div class="danger-zone">
-                            <div class="popup-section-title" data-t="save_popup.danger_zone">DANGER ZONE:</div>
-                            <button class="btn-danger" onclick="openConfirmDelete()"><img src="./Assets/Icons/remove.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="save_popup.btn_delete">DELETE ISLAND</span></button>
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">code</span><span data-t="save_popup.embed_code">Embed Code</span></div>
+                            <textarea id="embed-code-output" readonly onclick="this.select()"></textarea>
+                            <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+                                <button class="shape-preset-btn" onclick="navigator.clipboard.writeText(document.getElementById('embed-code-output').value).then(()=>showToast(LangManager.t('toast.embed_copied')))">
+                                    <span class="material-symbols-rounded">content_copy</span><span data-t="embed.copy_btn">COPY EMBED CODE</span>
+                                </button>
+                                <button class="shape-preset-btn" onclick="showEmbedPreview()">
+                                    <span class="material-symbols-rounded">play_arrow</span><span data-t="embed.preview_btn">PREVIEW</span>
+                                </button>
+                            </div>
+                            <div class="popup-section-title" style="margin-top:10px;">PREVIEW:</div>
+                            <div id="embed-preview-wrap">
+                                <span id="embed-preview-hint">Press PREVIEW &#9654; to test</span>
+                            </div>
                         </div>
                     </div>
+                    <div class="settings-category-panel" data-panel="load">
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">input</span><span data-t="save_popup.load_code">Insert Island Code</span></div>
+                            <input type="text" id="popup-code-input" data-t-placeholder="save_popup.paste_placeholder" placeholder="Paste your code here... ;)">
+                            <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+                                <button class="shape-preset-btn" onclick="pasteFromClipboard()"><span class="material-symbols-rounded">content_paste</span><span data-t="save_popup.paste_btn">Paste From Clipboard</span></button>
+                                <button class="shape-preset-btn" onclick="openLoadPopup()"><span class="material-symbols-rounded">file_open</span><span data-t="save_popup.load_btn">Load</span></button>
+                            </div>
+                        </div>
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">save</span><span data-t="save_popup.save_slots">Save Slots</span></div>
+                            <div class="md3-save-slots-grid" id="save-slots-grid">
+                                <div class="md3-save-slot-card" id="save-slot-0">
+                                    <div class="md3-save-slot-thumb-wrap">
+                                        <canvas class="md3-save-slot-thumb" id="save-slot-thumb-0" width="120" height="80"></canvas>
+                                        <div class="md3-save-slot-empty" id="save-slot-empty-0">
+                                            <span class="material-symbols-rounded">image_not_supported</span>
+                                            <span>EMPTY SLOT</span>
+                                        </div>
+                                    </div>
+                                    <div class="md3-save-slot-title">SLOT 1</div>
+                                    <div class="md3-save-slot-meta" id="save-slot-meta-0">—</div>
+                                    <div class="md3-save-slot-actions">
+                                        <button class="md3-slot-btn md3-slot-btn-save" id="save-slot-save-0" onclick="saveToSlot(0)"><span class="material-symbols-rounded">save</span><span class="md3-slot-btn-label" id="save-slot-save-label-0">SAVE</span></button>
+                                        <button class="md3-slot-btn md3-slot-btn-load" id="save-slot-load-0" onclick="loadFromSlot(0)" disabled><span class="material-symbols-rounded">file_open</span><span class="md3-slot-btn-label" id="save-slot-load-label-0">LOAD</span></button>
+                                        <button class="md3-slot-btn-icon" id="save-slot-del-0" onclick="deleteSlot(0)" disabled aria-label="Delete" title="Delete"><svg class="md3-trash-icon" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                                    </div>
+                                </div>
+                                <div class="md3-save-slot-card" id="save-slot-1">
+                                    <div class="md3-save-slot-thumb-wrap">
+                                        <canvas class="md3-save-slot-thumb" id="save-slot-thumb-1" width="120" height="80"></canvas>
+                                        <div class="md3-save-slot-empty" id="save-slot-empty-1">
+                                            <span class="material-symbols-rounded">image_not_supported</span>
+                                            <span>EMPTY SLOT</span>
+                                        </div>
+                                    </div>
+                                    <div class="md3-save-slot-title">SLOT 2</div>
+                                    <div class="md3-save-slot-meta" id="save-slot-meta-1">—</div>
+                                    <div class="md3-save-slot-actions">
+                                        <button class="md3-slot-btn md3-slot-btn-save" id="save-slot-save-1" onclick="saveToSlot(1)"><span class="material-symbols-rounded">save</span><span class="md3-slot-btn-label" id="save-slot-save-label-1">SAVE</span></button>
+                                        <button class="md3-slot-btn md3-slot-btn-load" id="save-slot-load-1" onclick="loadFromSlot(1)" disabled><span class="material-symbols-rounded">file_open</span><span class="md3-slot-btn-label" id="save-slot-load-label-1">LOAD</span></button>
+                                        <button class="md3-slot-btn-icon" id="save-slot-del-1" onclick="deleteSlot(1)" disabled aria-label="Delete" title="Delete"><svg class="md3-trash-icon" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                                    </div>
+                                </div>
+                                <div class="md3-save-slot-card" id="save-slot-2">
+                                    <div class="md3-save-slot-thumb-wrap">
+                                        <canvas class="md3-save-slot-thumb" id="save-slot-thumb-2" width="120" height="80"></canvas>
+                                        <div class="md3-save-slot-empty" id="save-slot-empty-2">
+                                            <span class="material-symbols-rounded">image_not_supported</span>
+                                            <span>EMPTY SLOT</span>
+                                        </div>
+                                    </div>
+                                    <div class="md3-save-slot-title">SLOT 3</div>
+                                    <div class="md3-save-slot-meta" id="save-slot-meta-2">—</div>
+                                    <div class="md3-save-slot-actions">
+                                        <button class="md3-slot-btn md3-slot-btn-save" id="save-slot-save-2" onclick="saveToSlot(2)"><span class="material-symbols-rounded">save</span><span class="md3-slot-btn-label" id="save-slot-save-label-2">SAVE</span></button>
+                                        <button class="md3-slot-btn md3-slot-btn-load" id="save-slot-load-2" onclick="loadFromSlot(2)" disabled><span class="material-symbols-rounded">file_open</span><span class="md3-slot-btn-label" id="save-slot-load-label-2">LOAD</span></button>
+                                        <button class="md3-slot-btn-icon" id="save-slot-del-2" onclick="deleteSlot(2)" disabled aria-label="Delete" title="Delete"><svg class="md3-trash-icon" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">casino</span><span data-t="save_popup.fun">Fun</span></div>
 
-                    <div style="display:flex;justify-content:flex-end;margin-top:auto;padding-top:10px;">
-                        <button class="btn-ok" onclick="confirmSavePopup()">OK</button>
+                            <div class="fun-group">
+                                <div class="fun-group-title">
+                                    <span class="material-symbols-rounded">terrain</span>
+                                    <span data-t="fun_popup.random_island_name">Random Island Generator</span>
+                                </div>
+                                <div class="biome-grid" id="island-biome-grid">
+                                    <div class="biome-card" onclick="selectIslandBiome(0)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">wb_sunny</span></div>
+                                        <div class="biome-name">Summer</div>
+                                        <div class="biome-desc">Grass, flowers, trees &amp; crops</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectIslandBiome(1)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">ac_unit</span></div>
+                                        <div class="biome-name">Snowy</div>
+                                        <div class="biome-desc">Ice, snow, snowmen &amp; pines</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectIslandBiome(2)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">landscape</span></div>
+                                        <div class="biome-name">Desert</div>
+                                        <div class="biome-desc">Sand, red sand &amp; rocks</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectIslandBiome(3)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">water</span></div>
+                                        <div class="biome-name">Ocean</div>
+                                        <div class="biome-desc">Water, beaches &amp; stone</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectIslandBiome(4)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">terrain</span></div>
+                                        <div class="biome-name">Stone</div>
+                                        <div class="biome-desc">Stone, moss &amp; sparse trees</div>
+                                    </div>
+                                    <div class="biome-card biome-card-random" onclick="selectIslandBiome(-1)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">casino</span></div>
+                                        <div class="biome-name">Random</div>
+                                        <div class="biome-desc">Surprise me!</div>
+                                    </div>
+                                </div>
+                                <div id="random-island-type" style="color:var(--md-on-surface-variant, #6F5D4E);font-family:'Roboto',sans-serif;font-size:11px;text-align:center;margin-top:2px;min-height:14px;letter-spacing:0.3px;"></div>
+                            </div>
+
+                            <div class="fun-divider"></div>
+
+                            <div class="fun-group">
+                                <div class="fun-group-title">
+                                    <span class="material-symbols-rounded">landscape</span>
+                                    <span data-t="fun_popup.random_mountain_name">Random Mountain Generator</span>
+                                </div>
+                                <div class="biome-grid" id="mountain-biome-grid">
+                                    <div class="biome-card" onclick="selectMountainBiome(0)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">filter_hdr</span></div>
+                                        <div class="biome-name">Alpine</div>
+                                        <div class="biome-desc">Snow peak, stone &amp; pines</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectMountainBiome(1)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">volcano</span></div>
+                                        <div class="biome-name">Volcanic</div>
+                                        <div class="biome-desc">Dark rock &amp; red sand summit</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectMountainBiome(2)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">park</span></div>
+                                        <div class="biome-name">Earthy</div>
+                                        <div class="biome-desc">Dirt, stone, trees &amp; hay</div>
+                                    </div>
+                                    <div class="biome-card" onclick="selectMountainBiome(3)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">forest</span></div>
+                                        <div class="biome-name">Mossy</div>
+                                        <div class="biome-desc">Mossy rock covered in trees</div>
+                                    </div>
+                                    <div class="biome-card biome-card-random" onclick="selectMountainBiome(-1)">
+                                        <div class="biome-icon"><span class="material-symbols-rounded">casino</span></div>
+                                        <div class="biome-name">Random</div>
+                                        <div class="biome-desc">Surprise me!</div>
+                                    </div>
+                                </div>
+                                <div id="mountain-type" style="color:var(--md-on-surface-variant, #6F5D4E);font-family:'Roboto',sans-serif;font-size:11px;text-align:center;margin-top:2px;min-height:14px;letter-spacing:0.3px;"></div>
+                            </div>
+
+                            <div class="fun-divider"></div>
+
+                            <div class="fun-group">
+                                <div class="fun-group-title">
+                                    <span class="material-symbols-rounded">mood</span>
+                                    <span>Island as an Emoji</span>
+                                </div>
+                                <div id="island-emoji-body">
+                                    <div id="island-emoji-grid"></div>
+                                    <div class="biome-grid" id="island-emoji-actions">
+                                        <div class="biome-card" onclick="generateIslandEmoji()">
+                                            <div class="biome-icon"><span class="material-symbols-rounded">refresh</span></div>
+                                            <div class="biome-name">Regenerate</div>
+                                            <div class="biome-desc">Re-read the current island</div>
+                                        </div>
+                                        <div class="biome-card biome-card-copy" onclick="copyIslandEmoji()">
+                                            <div class="biome-icon"><span class="material-symbols-rounded">content_copy</span></div>
+                                            <div class="biome-name">Copy Emoji</div>
+                                            <div class="biome-desc">Copy to clipboard</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-category-panel" data-panel="analytics">
+                        <div class="md3-card">
+                            <div id="analytics-summary-row">
+                                <div class="analytics-stat-box">
+                                    <div class="analytics-stat-num" id="analytics-total">0</div>
+                                    <div class="analytics-stat-label">Total Blocks</div>
+                                </div>
+                                <div class="analytics-stat-box">
+                                    <div class="analytics-stat-num" id="analytics-types">0</div>
+                                    <div class="analytics-stat-label">Unique Types</div>
+                                </div>
+                                <div class="analytics-stat-box">
+                                    <div class="analytics-stat-num" id="analytics-layers">0</div>
+                                    <div class="analytics-stat-label">Max Height</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md3-card">
+                            <div id="analytics-chart-section">
+                                <canvas id="analytics-chart" width="180" height="180"></canvas>
+                                <div id="analytics-chart-legend"></div>
+                            </div>
+                        </div>
+                        <div class="md3-card">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">list</span><span>Blocks Placed</span></div>
+                            <div id="analytics-list"></div>
+                        </div>
+                    </div>
+                    <div class="settings-category-panel" data-panel="achievements">
+                        <div class="md3-card">
+                            <div id="ach-progress-bar-wrap">
+                                <div id="ach-progress-bar-fill"></div>
+                                <div id="ach-progress-label"></div>
+                            </div>
+                        </div>
+                        <div class="md3-card">
+                            <div id="ach-list"></div>
+                        </div>
+                    </div>
+                    <div class="settings-category-panel" data-panel="other">
+                        <div class="md3-card">
+                            <div class="visual-option-row" onclick="openSettingsPopup()" style="cursor:pointer;">
+                                <span class="visual-option-label"><span class="material-symbols-rounded">settings</span><span data-t="save_popup.btn_settings">Settings</span></span>
+                                <button class="btn-pointer-settings" onclick="event.stopPropagation();openSettingsPopup()" aria-label="Open settings"><span class="material-symbols-rounded">chevron_right</span></button>
+                            </div>
+                            <!--
+                                Community Islands: intrarea din meniul Files a fost eliminată.
+                                Aici se deschidea catalogul de hărți publicate de jucători.
+                                Rândul, pictograma și butonul de navigare au fost scoase.
+                                Nu păstrăm un buton fără acțiune sau un handler către cod șters.
+                                Setările și operațiile locale de salvare rămân independente.
+                            -->
+                        </div>
+
+                        <div class="md3-card md3-card-danger">
+                            <div class="popup-section-title"><span class="material-symbols-rounded">warning</span><span data-t="save_popup.danger_zone">Danger Zone</span></div>
+                            <button class="shape-preset-btn md3-danger-btn" onclick="openConfirmDelete()"><span class="material-symbols-rounded">delete_forever</span><span data-t="save_popup.btn_delete">Delete Island</span></button>
+                        </div>
                     </div>
 
                 </div>
@@ -1366,10 +1595,14 @@ function tryStartBuilding() {
 </div>
 
 <script>
-function switchSettingsCategory(panelName, btnEl){
-    var nav = document.getElementById('settings-nav');
-    var content = document.getElementById('settings-content');
-    if (!nav || !content) return;
+// Shared MD3 nav/panel toggle logic used by both the Settings window and the
+// Files window, so the two dialogs' category switching stays in sync and
+// isn't duplicated. Returns the name of the panel that was active before the
+// switch (or null if the nav/content elements weren't found).
+function _switchCategoryPanel(navId, contentId, panelName, btnEl){
+    var nav = document.getElementById(navId);
+    var content = document.getElementById(contentId);
+    if (!nav || !content) return null;
     var navItems = nav.querySelectorAll('.settings-nav-item');
     for (var i = 0; i < navItems.length; i++) navItems[i].classList.remove('active');
     if (btnEl) btnEl.classList.add('active');
@@ -1381,6 +1614,12 @@ function switchSettingsCategory(panelName, btnEl){
         panels[j].classList.toggle('active', panels[j].getAttribute('data-panel') === panelName);
     }
     content.scrollTop = 0;
+    return prevPanel;
+}
+
+function switchSettingsCategory(panelName, btnEl){
+    var prevPanel = _switchCategoryPanel('settings-nav', 'settings-content', panelName, btnEl);
+    if (prevPanel === null) return;
 
     if (prevPanel === 'controls' && panelName !== 'controls') {
         if (typeof window.cancelListeningKey === 'function') window.cancelListeningKey();
@@ -1403,8 +1642,31 @@ function switchSettingsCategory(panelName, btnEl){
     }
 }
 
+// Files window category switching (Export / Load / Island Analytics /
+// Achievements / Other) — mirrors switchSettingsCategory's pattern via the
+// shared helper above, with its own per-category refresh side effects.
+function switchFilesCategory(panelName, btnEl){
+    var prevPanel = _switchCategoryPanel('save-nav', 'save-content', panelName, btnEl);
+    if (prevPanel === null) return;
+
+    if (panelName === 'analytics') {
+        if (typeof window.refreshIslandAnalytics === 'function') window.refreshIslandAnalytics();
+    } else if (panelName === 'achievements') {
+        if (typeof window.renderAchievementsPopup === 'function') window.renderAchievementsPopup();
+    } else if (panelName === 'export') {
+        var out = document.getElementById('popup-code-output');
+        if (out && typeof generateIslandCode === 'function') out.value = generateIslandCode();
+        if (typeof window.drawQR === 'function' && out) window.drawQR(out.value);
+        if (typeof window.refreshEmbedCode === 'function') window.refreshEmbedCode();
+    } else if (panelName === 'load') {
+        if (typeof window.renderSaveSlots === 'function') window.renderSaveSlots();
+        if (typeof window.showFunView === 'function') window.showFunView('main');
+    }
+}
+
 (function(){
-    
+    // Decorative slider fill/handle sync for the Settings zoom control (visual only;
+    // the existing stepZoom(...) buttons remain the source of truth for zoom).
     function initZoomSlider(){
         var valEl = document.getElementById('settings-zoom-value');
         var trackEl = document.getElementById('settings-zoom-track');
@@ -1421,9 +1683,10 @@ function switchSettingsCategory(panelName, btnEl){
         }
     }
 
-
-    function initRipple(){
-        var root = document.getElementById('settings-popup');
+    // Lightweight Material ripple effect for every button inside the Settings
+    // and Files popups (shared MD3 dialogs).
+    function initRipple(rootId){
+        var root = document.getElementById(rootId);
         if (!root) return;
         root.addEventListener('pointerdown', function(e){
             var btn = e.target.closest('button');
@@ -1441,41 +1704,13 @@ function switchSettingsCategory(panelName, btnEl){
     }
 
     initZoomSlider();
-    initRipple();
+    initRipple('settings-popup');
+    initRipple('save-popup');
+    // Community Islands: dialogul eliminat nu mai înregistrează efecte ripple.
+    // Listener-ele MD3 sunt atașate doar dialogurilor existente de mai sus.
 })();
 </script>
 
-
-<div id="qr-popup-overlay" onclick="if(event.target===this)closeQRPopup()">
-    <div id="qr-popup-wrapper">
-        <button id="qr-close-btn" onclick="closeQRPopup()">&#10005;</button>
-        <div id="qr-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/qr.png" style="width:26px;height:26px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"> QR CODE</h2>
-            <div id="qr-subtitle" data-t="qr.subtitle">Scan to share your island!</div>
-            <div id="qr-body-row">
-                <div id="qr-canvas-wrap">
-                    <div id="qr-output"></div>
-                </div>
-                <div id="qr-vertical-divider"></div>
-                <div id="qr-phone-preview">
-                    <div id="qr-phone-body">
-                        <div id="qr-phone-screen">
-                            <div id="qr-phone-viewfinder">
-                                <div class="vf-corner tl"></div>
-                                <div class="vf-corner tr"></div>
-                                <div class="vf-corner bl"></div>
-                                <div class="vf-corner br"></div>
-                                <div id="qr-scan-line"></div>
-                            </div>
-                        </div>
-                        <div id="qr-phone-button"></div>
-                    </div>
-                </div>
-            </div>
-            <div id="qr-hint" data-t="qr.hint">Scan with any QR app to load your island code</div>
-        </div>
-    </div>
-</div>
 
 <div id="confirm-delete-overlay" onclick="if(event.target===this)closeConfirmDelete()">
     <div id="confirm-delete-wrapper">
@@ -1652,130 +1887,6 @@ function switchSettingsCategory(panelName, btnEl){
             <div id="block-search-grid"></div>
         </div>
     </div>
-<div id="fun-popup-overlay" onclick="if(event.target===this)closeFunPopup()">
-    <div id="fun-popup-wrapper">
-        <button id="fun-popup-close-btn" onclick="closeFunPopup()">&#10005;</button>
-        <div id="fun-popup" class="pixel-corners">
-            <h2 data-t="fun_popup.title">FUN</h2>
-            <div class="biome-grid" id="fun-popup-grid">
-                <div class="biome-card" onclick="closeFunPopup();openIslandBiomePopup()">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name" data-t="fun_popup.random_island_name">RANDOM ISLAND</div>
-                    <div class="biome-desc" data-t="fun_popup.random_island_desc">Generate a random<br>biome island</div>
-                </div>
-                <div class="biome-card" onclick="closeFunPopup();openMountainBiomePopup()">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name" data-t="fun_popup.random_mountain_name">RANDOM MOUNTAIN</div>
-                    <div class="biome-desc" data-t="fun_popup.random_mountain_desc">Generate a random<br>mountain island</div>
-                </div>
-                <div class="biome-card fun-emoji-card" onclick="closeFunPopup();openIslandEmojiPopup()">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">ISLAND AS EMOJI</div>
-                    <div class="biome-desc">Convert your island<br>to emoji art</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="island-emoji-overlay" onclick="if(event.target===this)closeIslandEmojiPopup()">
-    <div id="island-emoji-wrapper">
-        <button id="island-emoji-close-btn" onclick="closeIslandEmojiPopup()">&#10005;</button>
-        <div id="island-emoji-popup" class="pixel-corners">
-            <h2>ISLAND AS EMOJI</h2>
-            <div id="island-emoji-body">
-                <div id="island-emoji-grid"></div>
-                <div class="biome-grid" id="island-emoji-actions">
-                    <div class="biome-card" onclick="generateIslandEmoji()">
-                        <div class="biome-icon"></div>
-                        <div class="biome-name">REGENERATE</div>
-                        <div class="biome-desc">Re-read the<br>current island</div>
-                    </div>
-                    <div class="biome-card biome-card-copy" onclick="copyIslandEmoji()">
-                        <div class="biome-icon"></div>
-                        <div class="biome-name">COPY EMOJI</div>
-                        <div class="biome-desc">Copy to<br>clipboard</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="island-biome-overlay" onclick="if(event.target===this)closeIslandBiomePopup()">
-    <div id="island-biome-wrapper">
-        <button id="island-biome-close-btn" onclick="closeIslandBiomePopup()">&#10005;</button>
-        <div id="island-biome-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/delete.png" style="width:26px;height:26px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;">CHOOSE ISLAND BIOME</h2>
-            <div class="biome-grid" id="island-biome-grid">
-                <div class="biome-card" onclick="selectIslandBiome(0)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">SUMMER</div>
-                    <div class="biome-desc">Grass, flowers,<br>trees &amp; crops</div>
-                </div>
-                <div class="biome-card" onclick="selectIslandBiome(1)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">SNOWY</div>
-                    <div class="biome-desc">Ice, snow,<br>snowmen &amp; pines</div>
-                </div>
-                <div class="biome-card" onclick="selectIslandBiome(2)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">DESERT</div>
-                    <div class="biome-desc">Sand, red sand<br>&amp; rocks</div>
-                </div>
-                <div class="biome-card" onclick="selectIslandBiome(3)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">OCEAN</div>
-                    <div class="biome-desc">Water, beaches<br>&amp; stone</div>
-                </div>
-                <div class="biome-card" onclick="selectIslandBiome(4)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">STONE</div>
-                    <div class="biome-desc">Stone, moss<br>&amp; sparse trees</div>
-                </div>
-                <div class="biome-card biome-card-random" onclick="selectIslandBiome(-1)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">RANDOM</div>
-                    <div class="biome-desc">Surprise me!</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="mountain-biome-overlay" onclick="if(event.target===this)closeMountainBiomePopup()">
-    <div id="mountain-biome-wrapper">
-        <button id="mountain-biome-close-btn" onclick="closeMountainBiomePopup()">&#10005</button>
-        <div id="mountain-biome-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/delete.png" style="width:26px;height:26px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"> CHOOSE MOUNTAIN TYPE</h2>
-            <div class="biome-grid" id="mountain-biome-grid">
-                <div class="biome-card" onclick="selectMountainBiome(0)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">ALPINE</div>
-                    <div class="biome-desc">Snow peak,<br>stone &amp; pines</div>
-                </div>
-                <div class="biome-card" onclick="selectMountainBiome(1)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">VOLCANIC</div>
-                    <div class="biome-desc">Dark rock &amp;<br>red sand summit</div>
-                </div>
-                <div class="biome-card" onclick="selectMountainBiome(2)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">EARTHY</div>
-                    <div class="biome-desc">Dirt, stone,<br>trees &amp; hay</div>
-                </div>
-                <div class="biome-card" onclick="selectMountainBiome(3)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">MOSSY</div>
-                    <div class="biome-desc">Mossy rock<br>covered in trees</div>
-                </div>
-                <div class="biome-card biome-card-random" onclick="selectMountainBiome(-1)">
-                    <div class="biome-icon"></div>
-                    <div class="biome-name">RANDOM</div>
-                    <div class="biome-desc">Surprise me!</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <div id="language-popup-overlay" onclick="if(event.target===this)closeLanguagePopup()">
     <div id="language-popup-wrapper">
         <button id="language-popup-close-btn" onclick="closeLanguagePopup()">&#10005;</button>
@@ -2002,636 +2113,56 @@ function openTutorialFromMenu() {
     <script src="./Assets/Language/fr.js"></script>
     <script src="lang.js"></script>
     <script src="game.js" defer></script>
-<div id="explicit-warning-overlay">
-    <div id="explicit-warning-wrapper" onclick="event.stopPropagation()">
-        <button id="explicit-warning-close-btn" onclick="explicitDecline()">&#10005;</button>
-        <div id="explicit-warning-popup" class="pixel-corners">
-            <div id="explicit-warning-icon-row">
-                <img src="./Assets/Icons/exp.png" id="explicit-warning-icon" style="image-rendering:pixelated;">
-            </div>
-            <h2 id="explicit-warning-title" data-t="community.title">COMMUNITY MAPS</h2>
-            <div id="explicit-warning-subtitle" data-t="community.content_warning">CONTENT WARNING</div>
-            <p id="explicit-warning-text">
-                Community maps are created by players and may contain content that some users find inappropriate or offensive.<br><br>
-                By entering, you agree not to upload explicit, offensive, or inappropriate content.<br><br>
-                Violations may result in a permanent ban.
-            </p>
-            <div id="explicit-warning-buttons">
-                <button id="explicit-agree-btn" onclick="explicitAgree()" data-t="community.agree_btn">I AGREE</button>
-                <button id="explicit-decline-btn" onclick="explicitDecline()" data-t="community.go_back_btn">GO BACK</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="community-overlay" onclick="if(event.target===this)closeCommunityPopup()">
-    <div id="community-wrapper" onclick="event.stopPropagation()">
-        <button class="popup-help-btn" onclick="showHelpInfo('community')">?</button>
-        <button id="community-close-btn" onclick="closeCommunityPopup()">&#10005;</button>
-        <div id="community-popup" class="pixel-corners">
-            <div id="cm-topbar">
-                <h2 id="cm-title" data-t="community.title">COMMUNITY MAPS</h2>
-            </div>
-            <div id="cm-search-bar">
-                <div id="cm-search-icon">
-                    <img src="./Assets/Icons/zoom.png" style="width:14px;height:14px;image-rendering:pixelated;display:block;">
-                </div>
-                <input id="cm-search-input" type="text" data-t-placeholder="community.search_placeholder" placeholder="Search maps or authors..." oninput="cmFilterMaps(this.value)" autocomplete="off">
-                <button id="cm-search-clear" onclick="cmClearSearch()" style="display:none;">&#10005;</button>
-            </div>
-            <div id="cm-content-area">
-                <div id="cm-tab-browse" class="cm-tab-content">
-                    <div id="cm-maps-list">
-                        <div class="cm-loading" data-t="community.loading">LOADING...</div>
-                    </div>
-                </div>
-                <div id="cm-tab-upload" class="cm-tab-content" style="display:none;">
-                    <div class="popup-section-title" data-t="community.map_name_label">MAP NAME:</div>
-                    <input id="cm-map-name" type="text" maxlength="40" data-t-placeholder="community.map_name_placeholder" placeholder="ex: My cool island...">
-                    <div class="cm-hint" data-t="community.share_hint">Share your current island with the community</div>
-                    <button class="btn-qr" onclick="cmSaveMap()" data-t="community.publish_btn">PUBLISH TO COMMUNITY</button>
-                    <div id="cm-save-status"></div>
-                </div>
-                <div id="cm-tab-account" class="cm-tab-content" style="display:none;">
-                    <div id="cm-acct-tab-inner">
-                        <div id="cm-acct-tab-header">
-                            <div id="cm-acct-tab-avatar-wrap">
-                                <img id="cm-acct-photo" src="" alt="" style="display:none;width:64px;height:64px;border-radius:50%;border:3px solid #ffb347;object-fit:cover;image-rendering:auto;">
-                                <div id="cm-acct-tab-avatar-placeholder">
-                                    <img src="./Assets/Icons/account.png" style="width:32px;height:32px;image-rendering:pixelated;opacity:0.6;">
-                                </div>
-                            </div>
-                            <div id="cm-acct-name" data-t="community.not_logged_in">NOT LOGGED IN</div>
-                        </div>
-                        <div class="cm-acct-dash-divider"></div>
-                        <div id="cm-acct-tab-maps-row">
-                            <span id="cm-acct-tab-maps-label" data-t="community.my_maps_label">MY MAPS SHARED:</span>
-                            <span id="cm-acct-maps-count">—</span>
-                        </div>
-                        <div class="cm-acct-dash-divider"></div>
-                        <div id="cm-acct-tab-actions">
-                            <button id="cm-delete-account-btn" onclick="cmDeleteAccount()" style="display:none;" data-t="community.delete_account_btn">🗑 DELETE ACCOUNT</button>
-                            <button id="cm-auth-btn" onclick="cmLogin()">
-                                <img src="./Assets/Icons/google.png" style="width:12px;height:12px;image-rendering:pixelated;vertical-align:middle;margin-right:5px;"><span data-t="community.login_btn">LOGIN WITH GOOGLE</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="cm-tabs">
-                <button id="cm-tab-browse-btn" class="cm-tab cm-tab-active" onclick="cmSwitchTab('browse')">
-                    <img src="./Assets/Icons/Comunitymaps.png" class="cm-tab-icon" style="image-rendering:pixelated;">
-                    <span data-t="community.tab_browse">BROWSE</span>
-                </button>
-                <button id="cm-tab-upload-btn" class="cm-tab" onclick="cmSwitchTab('upload')">
-                    <img src="./Assets/Icons/Software.png" class="cm-tab-icon" style="image-rendering:pixelated;">
-                    <span data-t="community.tab_publish">PUBLISH</span>
-                </button>
-                <button id="cm-tab-account-btn" class="cm-tab" onclick="cmSwitchTab('account')">
-                    <img src="./Assets/Icons/account.png" class="cm-tab-icon" style="image-rendering:pixelated;">
-                    <span data-t="community.tab_account">ACCOUNT</span>
-                </button>
-            </div>
+<!--
+    COMMUNITY ISLANDS — SECȚIUNE ELIMINATĂ DIN MATERIAL ISLAND
 
-        </div>
-    </div>
-</div>
+    Interfață:
+    Aici se aflau avertismentul de conținut și dialogul comunității.
+    Au fost eliminate antetul, navigarea și toate cele trei categorii.
+    Catalogul nu mai afișează lista hărților publicate de alți jucători.
+    Căutarea după numele insulei sau al autorului a fost eliminată.
+    Formularul de publicare și mesajele sale de stare au fost eliminate.
+    Panoul de cont, avatarul și contorul hărților nu mai sunt create.
 
-<script>
-window.cmLoadAccountMapsCount = async function() {
-    const countEl = document.getElementById('cm-acct-maps-count');
-    if (!countEl) return;
-    if (!window._cmCurrentUser) { countEl.textContent = '—'; return; }
-    countEl.textContent = 'Loading...';
-    const cards = document.querySelectorAll('.cm-map-card[data-author-uid="' + window._cmCurrentUser.uid + '"]');
-    countEl.textContent = cards.length + ' ' + (window.LangManager ? LangManager.t('community.maps_count_suffix') : (cards.length !== 1 ? 'maps' : 'map'));
-};
-let _cmAllMaps = [];
+    Autentificare:
+    Importurile SDK-ului Firebase și configurația proiectului au fost scoase.
+    Nu mai inițializăm serviciile de autentificare și baza de date.
+    Nu mai înregistrăm listener-ul pentru schimbarea contului Google.
+    Au fost eliminate conectarea, deconectarea și reautentificarea.
+    Fluxul de ștergere a contului online a fost eliminat din client.
 
-window.cmFilterMaps = function(query) {
-    const clearBtn = document.getElementById('cm-search-clear');
-    if (clearBtn) clearBtn.style.display = query ? 'flex' : 'none';
-    const q = query.toLowerCase().trim();
-    const list = document.getElementById('cm-maps-list');
-    if (!list) return;
-    const cards = list.querySelectorAll('.cm-map-card');
-    let visible = 0;
-    cards.forEach(card => {
-        const name = (card.querySelector('.cm-map-name')?.textContent || '').toLowerCase();
-        const author = (card.querySelector('.cm-map-author')?.textContent || '').toLowerCase();
-        const show = !q || name.includes(q) || author.includes(q);
-        card.style.display = show ? 'flex' : 'none';
-        if (show) visible++;
-    });
-    let emptyEl = list.querySelector('.cm-search-empty');
-    if (!emptyEl) {
-        emptyEl = document.createElement('div');
-        emptyEl.className = 'cm-loading cm-search-empty';
-        emptyEl.textContent = window.LangManager ? LangManager.t('community.no_maps_found') : 'No maps found.';
-        list.appendChild(emptyEl);
-    }
-    emptyEl.style.display = (q && visible === 0) ? 'block' : 'none';
-};
+    Date și rețea:
+    Au fost eliminate citirea, publicarea și ștergerea hărților din Firestore.
+    Au fost eliminate verificările de cont blocat și rolul de administrator.
+    Nu mai cerem adresa IP prin serviciul extern folosit la publicare.
+    Nu mai pregătim pentru publicare numele, e-mailul sau IP-ul autorului.
+    Adaptoarele folosite exclusiv pentru transferul hărților online au fost scoase.
+    Eliminarea clientului nu modifică datele existente în serviciul online.
 
-window.cmClearSearch = function() {
-    const input = document.getElementById('cm-search-input');
-    if (input) { input.value = ''; cmFilterMaps(''); input.focus(); }
-};
-</script>
+    Comportament:
+    Au fost eliminate deschiderea și închiderea dialogurilor comunității.
+    Acordul și refuzul avertismentului nu mai au elemente sau handler-e.
+    Comutarea între catalog, publicare și cont nu mai este înregistrată.
+    Filtrarea și contorizarea cardurilor nu mai rulează.
+    Desenarea miniaturilor, paleta lor și funcțiile auxiliare au fost eliminate.
+    Nu păstrăm funcții globale goale care ar simula existența funcționalității.
 
+    Integrare:
+    Referințele din meniuri, ajutor, stiluri și traduceri au fost eliminate.
+    Comentariile de aici documentează locul fostei implementări.
+    Salvarea locală, codurile de insulă și linkurile directe sunt funcții separate.
+    Exportul iframe de mai jos este păstrat și nu depinde de conturi online.
+    O eventuală implementare viitoare va avea nevoie de propriul flux complet.
+-->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, deleteUser, reauthenticateWithPopup }
-    from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc,
-         query, orderBy, where, serverTimestamp, getDoc }
-    from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+// Exportul iframe folosește în continuare codul local al insulei.
+// Acest modul nu mai importă servicii pentru Community Islands.
+// Păstrăm funcțiile de export existente în același domeniu de execuție.
 
-const firebaseConfig = {
-    apiKey: "AIzaSyCCj8rlSIw7L0AQJtXxu_uHT6YiAdanc4U",
-    authDomain: "isometric-island-workshop.firebaseapp.com",
-    projectId: "isometric-island-workshop",
-    storageBucket: "isometric-island-workshop.firebasestorage.app",
-    messagingSenderId: "412344614490",
-    appId: "1:412344614490:web:5141897abf1c518b926263"
-};
-
-const app      = initializeApp(firebaseConfig);
-const auth     = getAuth(app);
-const db       = getFirestore(app);
-const provider = new GoogleAuthProvider();
-let currentUser = null;
-const ADMIN_EMAIL = 'secretaditzu78@gmail.com';
-const isAdmin = () => currentUser && currentUser.email === ADMIN_EMAIL;
-
-onAuthStateChanged(auth, user => {
-    currentUser = user;
-    window._cmCurrentUser = user;
-
-    const btn        = document.getElementById('cm-auth-btn');
-    const acctName   = document.getElementById('cm-acct-name');
-    const acctPhoto  = document.getElementById('cm-acct-photo');
-    const placeholder= document.getElementById('cm-acct-tab-avatar-placeholder');
-    const delBtn     = document.getElementById('cm-delete-account-btn');
-
-    if (!btn) return;
-
-    if (user) {
-        if (acctName) acctName.textContent = (user.displayName || 'ANONYMOUS') + (isAdmin() ? ' [ADMIN]' : '');
-        if (acctPhoto) {
-            if (user.photoURL) {
-                acctPhoto.src = user.photoURL;
-                acctPhoto.style.display = 'block';
-                if (placeholder) placeholder.style.display = 'none';
-            } else {
-                acctPhoto.style.display = 'none';
-                if (placeholder) placeholder.style.display = 'flex';
-            }
-        }
-        btn.innerHTML = '<img src="./Assets/Icons/google.png" style="width:12px;height:12px;image-rendering:pixelated;vertical-align:middle;margin-right:5px;">LOGOUT';
-        btn.onclick   = () => signOut(auth);
-        if (delBtn) delBtn.style.display = 'block';
-    } else {
-        if (acctName) acctName.textContent = 'NOT LOGGED IN';
-        if (acctPhoto) acctPhoto.style.display = 'none';
-        if (placeholder) placeholder.style.display = 'flex';
-        btn.innerHTML = '<img src="./Assets/Icons/google.png" style="width:12px;height:12px;image-rendering:pixelated;vertical-align:middle;margin-right:5px;"><span data-t="community.login_btn">LOGIN WITH GOOGLE</span>';
-        btn.onclick   = cmLogin;
-        if (delBtn) delBtn.style.display = 'none';
-    }
-});
-
-window.cmLogin = async () => {
-    try {
-        const result = await signInWithPopup(auth, provider);
-        currentUser = result.user;
-    } catch(e) {
-        console.error(e);
-        const status = document.getElementById('cm-save-status');
-        if (status) { status.style.color = '#ff8888'; status.textContent = 'Login error: ' + e.code; }
-    }
-};
-
-window.getIslandData = () => {
-    if (typeof generateIslandCode === 'function') {
-        const code = generateIslandCode();
-        return code ? { code } : null;
-    }
-    return null;
-};
-
-window.loadIslandFromData = (data) => {
-    if (typeof loadIslandCode === 'function' && data?.code) {
-        loadIslandCode(data.code);
-    }
-};
-
-async function getUserIP() {
-    try { const r = await fetch('https://api.ipify.org?format=json'); const d = await r.json(); return d.ip; }
-    catch { return 'unknown'; }
-}
-
-window.cmSaveMap = async () => {
-    const status = document.getElementById('cm-save-status');
-    if (!currentUser) {
-        status.style.color = '#ff8888';
-        status.textContent = 'You must be logged in!';
-        return;
-    }
-    const name = document.getElementById('cm-map-name').value.trim();
-    if (!name) { status.style.color = '#ff8888'; status.textContent = 'Enter a name!'; return; }
-
-    try {
-        const banDoc = await getDoc(doc(db, 'banned_users', currentUser.uid));
-        if (banDoc.exists()) { status.style.color = '#ff8888'; status.textContent = 'Account banned!'; return; }
-    } catch(e) {}
-
-    const islandData = window.getIslandData ? window.getIslandData() : null;
-    if (!islandData || !islandData.code) {
-        status.style.color = '#ff8888'; status.textContent = 'Island is empty!'; return;
-    }
-
-    status.style.color = '#aaa'; status.textContent = 'Saving...';
-    const ip = await getUserIP();
-
-    try {
-        await addDoc(collection(db, 'community_maps'), {
-            name,
-            data: JSON.stringify(islandData),
-            authorName:  currentUser.displayName || 'Anonymous',
-            authorUID:   currentUser.uid,
-            authorEmail: currentUser.email,
-            authorIP:    ip,
-            createdAt:   serverTimestamp(),
-            approved:    true
-        });
-        status.style.color = '#7fffc4'; status.textContent = '+ Saved successfully!';
-        document.getElementById('cm-map-name').value = '';
-    } catch(e) {
-        status.style.color = '#ff8888'; status.textContent = 'Error: ' + e.message;
-    }
-};
-
-async function cmLoadMaps() {
-    const list = document.getElementById('cm-maps-list');
-    list.innerHTML = '<div class="cm-loading">' + (window.LangManager ? LangManager.t('community.loading') : 'LOADING...') + '</div>';
-    const searchInput = document.getElementById('cm-search-input');
-    const clearBtn = document.getElementById('cm-search-clear');
-    if (searchInput) searchInput.value = '';
-    if (clearBtn) clearBtn.style.display = 'none';
-    try {
-        const q = query(collection(db, 'community_maps'),
-                        where('approved', '==', true),
-                        orderBy('createdAt', 'desc'));
-        const snap = await getDocs(q);
-        const maps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (!maps.length) {
-            list.innerHTML = '<div class="cm-loading">' + (window.LangManager ? LangManager.t('community.empty') : 'No maps yet.<br>Be the first!') + '</div>';
-            return;
-        }
-        list.innerHTML = maps.map(m => `
-            <div class="cm-map-card" data-author-uid="${esc(m.authorUID || '')}">
-                <canvas class="cm-map-thumb" width="80" height="60" data-mapcode="${esc(m.data)}"></canvas>
-                <div class="cm-map-body">
-                    <div class="cm-map-name">${esc(m.name)}</div>
-                    <div class="cm-map-author">by ${esc(m.authorName)}</div>
-                    <div class="cm-map-actions">
-                        <button class="btn-load" onclick="cmLoadMapData(this.dataset.mapdata)" data-mapdata="${esc(m.data)}">▶ LOAD</button>
-                        ${currentUser && (currentUser.uid === m.authorUID || isAdmin())
-                            ? `<button class="btn-danger" onclick="cmDeleteMap('${m.id}')">${isAdmin() && currentUser.uid !== m.authorUID ? 'DEL' : '✕'}</button>`
-                            : ''}
-                    </div>
-                </div>
-            </div>`).join('');
-        requestAnimationFrame(() => cmRenderAllThumbs());
-    } catch(e) {
-        list.innerHTML = `<div class="cm-loading" style="color:#ff8888;">${window.LangManager ? LangManager.t('community.failed_load') : 'Failed to load.'}<br>${e.message}</div>`;
-    }
-}
-
-window.cmDeleteMap = async (id) => {
-    const msg = isAdmin() ? 'Delete this map as admin?' : 'Delete this map?';
-    if (!confirm(msg)) return;
-    try {
-        await deleteDoc(doc(db, 'community_maps', id));
-        cmLoadMaps();
-    } catch(e) {
-        alert('Delete error: ' + e.message);
-    }
-};
-
-window.cmLoadMapData = (dataStr) => {
-    try {
-        let data = JSON.parse(dataStr);
-        if (typeof data === 'string') data = JSON.parse(data);
-        if (window.loadIslandFromData) {
-            window.loadIslandFromData(data);
-            closeCommunityPopup();
-            showToast('Community map loaded!');
-        } else {
-            alert('loadIslandFromData() not connected in game.js!');
-        }
-    } catch(e) { alert('Load error: ' + e.message); }
-};
-
-
-window.cmDeleteAccount = async () => {
-    if (!currentUser) return;
-    const name = currentUser.displayName || currentUser.email;
-    if (!confirm(`Are you sure you delete the account : "${name}"?\n This action will delete all data colected and it is not reversible`)) return;
-    const status = document.getElementById('cm-save-status');
-    const uid = currentUser.uid;
-    if (status) { status.style.color = '#aaa'; status.textContent = 'One moment we are deleting your account from database...'; }
-    try {
-        const q = query(collection(db, 'community_maps'), where('authorUID', '==', uid));
-        const snap = await getDocs(q);
-        await Promise.all(snap.docs.map(d => deleteDoc(doc(db, 'community_maps', d.id))));
-        const user = auth.currentUser;
-        await reauthenticateWithPopup(user, provider);
-        await deleteUser(user);
-        closeCommunityPopup();
-        showToast('Succesfully deleted your account from the server!');
-    } catch(e) {
-        console.error(e);
-        if (e.code === 'auth/popup-closed-by-user') return;
-        if (status) { status.style.color = '#ff8888'; status.textContent = 'Eroare: ' + (e.code || e.message); }
-    }
-};
-
-window.openCommunityPopup = () => {
-    const warnOverlay = document.getElementById('explicit-warning-overlay');
-    if (warnOverlay) {
-        warnOverlay.style.display = 'flex';
-        requestAnimationFrame(() => requestAnimationFrame(() => warnOverlay.classList.add('popup-visible')));
-        if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    }
-};
-
-function _doOpenCommunityPopup() {
-    const overlay = document.getElementById('community-overlay');
-    if (!overlay) return;
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('popup-visible')));
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    cmLoadMaps();
-}
-
-window.explicitAgree = () => {
-    const warnOverlay = document.getElementById('explicit-warning-overlay');
-    if (warnOverlay) {
-        warnOverlay.classList.remove('popup-visible');
-        setTimeout(() => { warnOverlay.style.display = 'none'; }, 280);
-    }
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    _doOpenCommunityPopup();
-};
-
-window.explicitDecline = () => {
-    const warnOverlay = document.getElementById('explicit-warning-overlay');
-    if (warnOverlay) {
-        warnOverlay.classList.remove('popup-visible');
-        setTimeout(() => { warnOverlay.style.display = 'none'; }, 280);
-    }
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(e => {}); }
-};
-
-window.closeCommunityPopup = () => {
-    const overlay = document.getElementById('community-overlay');
-    if (!overlay) return;
-    overlay.classList.remove('popup-visible');
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(e => {}); }
-    setTimeout(() => { overlay.style.display = 'none'; }, 280);
-};
-
-const _cmTabOrder = ['browse', 'upload', 'account'];
-let _cmCurrentTab = 'browse';
-
-window.cmSwitchTab = (tab) => {
-    if (tab === _cmCurrentTab) return;
-
-    const browse  = document.getElementById('cm-tab-browse');
-    const upload  = document.getElementById('cm-tab-upload');
-    const account = document.getElementById('cm-tab-account');
-    const btnB    = document.getElementById('cm-tab-browse-btn');
-    const btnU    = document.getElementById('cm-tab-upload-btn');
-    const btnA    = document.getElementById('cm-tab-account-btn');
-    const searchBar = document.getElementById('cm-search-bar');
-
-    const tabEls = { browse, upload, account };
-    const btnEls = { browse: btnB, upload: btnU, account: btnA };
-
-    const oldIdx = _cmTabOrder.indexOf(_cmCurrentTab);
-    const newIdx = _cmTabOrder.indexOf(tab);
-    const dir = newIdx > oldIdx ? 1 : -1;
-    const outgoing = tabEls[_cmCurrentTab];
-    const incoming = tabEls[tab];
-
-    if (!outgoing || !incoming) return;
-    [btnB, btnU, btnA].forEach(b => b && b.classList.remove('cm-tab-active'));
-    if (btnEls[tab]) btnEls[tab].classList.add('cm-tab-active');
-    if (searchBar) searchBar.style.display = tab === 'browse' ? 'flex' : 'none';
-    if (tab === 'account') cmLoadAccountMapsCount();
-    incoming.style.display = outgoing.style.display || 'flex';
-    incoming.style.position = 'absolute';
-    incoming.style.top = outgoing.offsetTop + 'px';
-    incoming.style.left = outgoing.offsetLeft + 'px';
-    incoming.style.width = outgoing.offsetWidth + 'px';
-    incoming.style.transform = `translateX(${dir * 100}%)`;
-    incoming.style.opacity = '0';
-    incoming.style.transition = 'none';
-    incoming.style.pointerEvents = 'none';
-    outgoing.style.position = 'relative';
-    outgoing.style.transition = 'none';
-
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-        outgoing.style.transition = 'transform 220ms cubic-bezier(.4,0,.2,1), opacity 180ms ease';
-        outgoing.style.transform = `translateX(${-dir * 100}%)`;
-        outgoing.style.opacity = '0';
-
-        incoming.style.transition = 'transform 220ms cubic-bezier(.4,0,.2,1), opacity 180ms ease';
-        incoming.style.transform = 'translateX(0)';
-        incoming.style.opacity = '1';
-
-        setTimeout(() => {
-            outgoing.style.display = 'none';
-            outgoing.style.transform = '';
-            outgoing.style.opacity = '';
-            outgoing.style.transition = '';
-            outgoing.style.position = '';
-
-            incoming.style.position = '';
-            incoming.style.top = '';
-            incoming.style.left = '';
-            incoming.style.width = '';
-            incoming.style.transition = '';
-            incoming.style.pointerEvents = '';
-        }, 230);
-    }));
-
-    _cmCurrentTab = tab;
-};
-
-function esc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const CM_BLOCK_COLORS = {
-    0:  null,           // eraser
-    1:  '#8B6340',      // dirt
-    2:  '#9B7350',      // dirt2
-    3:  '#7a5530',      // ShovedDirt
-    4:  '#5a9e3a',      // flovers
-    5:  '#787878',      // rock
-    6:  '#c8a040',      // crops
-    7:  '#909090',      // stone
-    8:  '#607060',      // mossystone
-    9:  '#d4c080',      // sand
-    10: '#c08050',      // redsand
-    11: '#3060c0',      // water
-    12: '#e8f0ff',      // snow
-    13: '#9eb0c0',      // snowrocks
-    14: '#a0d0e8',      // ice
-    15: '#e07020',      // pumpkin
-    16: '#d4a830',      // Hay
-    17: '#50a830',      // melon
-    18: '#2a7a20',      // tree
-    19: '#8ab0c8',      // snowed_tree
-    20: '#f0f8ff',      // snowman
-    21: '#8B5E3C',      // wood
-    22: '#3a8a28',      // leaf
-    23: '#d8eaf8',      // snow2
-    24: '#d0e8f8',      // snowmanb1
-    25: '#c8e0f0',      // snowmanb2
-    26: '#e8f4ff',      // SnowmanHead
-};
-
-window.cmRenderAllThumbs = function() {
-    const canvases = document.querySelectorAll('.cm-map-thumb[data-mapcode]');
-    canvases.forEach(canvas => {
-        try {
-            const raw = canvas.getAttribute('data-mapcode');
-            let dataObj = JSON.parse(raw);
-            if (typeof dataObj === 'string') dataObj = JSON.parse(dataObj);
-            const code = dataObj.code || '';
-            if (!code || !code.startsWith('i')) return;
-            cmDrawThumb(canvas, code.slice(1));
-        } catch(e) {}
-    });
-};
-
-function cmDrawThumb(canvas, b64) {
-    const b64std = b64.replace(/-/g, '+').replace(/_/g, '/');
-    const bin = atob(b64std);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-
-    let bp = 0, bt = 0;
-    function readBits(n) {
-        let val = 0;
-        for (let i = 0; i < n; i++) {
-            if (bp >= bytes.length) return val;
-            val = (val << 1) | ((bytes[bp] >> (7 - bt)) & 1);
-            if (++bt === 8) { bt = 0; bp++; }
-        }
-        return val;
-    }
-
-    const version      = readBits(4);
-    const cols         = version >= 3 ? readBits(5) : readBits(4);
-    const rows         = version >= 3 ? readBits(5) : readBits(4);
-    const overlayCount = readBits(16);
-    readBits(2); readBits(2); readBits(4);
-    const baseGrid = {};
-    for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-            const assetIdx = readBits(5);
-            const visible  = readBits(1);
-            if (visible && assetIdx > 0) baseGrid[x + ',' + y] = assetIdx;
-        }
-    }
-    const topOverlay = {};
-    for (let i = 0; i < overlayCount; i++) {
-        const x        = readBits(6) - 32;
-        const y        = readBits(6) - 32;
-        const z        = readBits(5);
-        const assetIdx = readBits(5);
-        readBits(10);
-        const visible  = readBits(1);
-        if (visible && assetIdx > 0) {
-            const key = x + ',' + y;
-            if (!topOverlay[key] || z > topOverlay[key].z) {
-                topOverlay[key] = { z, assetIdx };
-            }
-        }
-    }
-
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#1a1208';
-    ctx.fillRect(0, 0, W, H);
-
-    const tileW = Math.max(6, Math.floor(W / (cols + rows) * 1.6));
-    const tileH = Math.max(3, Math.floor(tileW / 2));
-    const cX = W / 2;
-    const cY = H * 0.35;
-    const allKeys = new Set([...Object.keys(baseGrid), ...Object.keys(topOverlay)]);
-    const sorted = [...allKeys].map(k => {
-        const [x, y] = k.split(',').map(Number);
-        return { x, y };
-    }).sort((a, b) => (a.x + a.y) - (b.x + b.y));
-
-    sorted.forEach(({ x, y }) => {
-        const key = x + ',' + y;
-        const overlay = topOverlay[key];
-        const base    = baseGrid[key];
-        const assetIdx = overlay ? overlay.assetIdx : base;
-        if (!assetIdx) return;
-        const color = CM_BLOCK_COLORS[assetIdx] || '#888';
-        const z = overlay ? overlay.z : 0;
-
-        const isoX = cX + (x - y) * tileW;
-        const isoY = cY + (x + y) * tileH * 0.5 - z * tileH * 0.9;
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(isoX,          isoY - tileH);
-        ctx.lineTo(isoX + tileW,  isoY - tileH * 0.5);
-        ctx.lineTo(isoX + tileW,  isoY);
-        ctx.lineTo(isoX,          isoY + tileH * 0.5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = shadeColor(color, -30);
-        ctx.beginPath();
-        ctx.moveTo(isoX,          isoY + tileH * 0.5);
-        ctx.lineTo(isoX + tileW,  isoY);
-        ctx.lineTo(isoX + tileW,  isoY + tileH * 0.5);
-        ctx.lineTo(isoX,          isoY + tileH);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = shadeColor(color, -55);
-        ctx.beginPath();
-        ctx.moveTo(isoX - tileW,  isoY);
-        ctx.lineTo(isoX,          isoY - tileH * 0.5);
-        ctx.lineTo(isoX,          isoY + tileH * 0.5);
-        ctx.lineTo(isoX - tileW,  isoY + tileH);
-        ctx.closePath();
-        ctx.fill();
-    });
-}
-
-function shadeColor(hex, amount) {
-    let r = parseInt(hex.slice(1,3),16);
-    let g = parseInt(hex.slice(3,5),16);
-    let b = parseInt(hex.slice(5,7),16);
-    r = Math.max(0, Math.min(255, r + amount));
-    g = Math.max(0, Math.min(255, g + amount));
-    b = Math.max(0, Math.min(255, b + amount));
-    return '#' + [r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
-}
-
-window.openEmbedPopup = () => {
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    const overlay = document.getElementById('embed-popup-overlay');
-    if (!overlay) return;
+// Embed Code now lives inline in the Export category (no popup). This
+// recomputes the <iframe> snippet and resets any live preview; it's called
+// whenever the Export category is (re)shown, mirroring the old openEmbedPopup.
+window.refreshEmbedCode = () => {
     const code = document.getElementById('popup-code-output')?.value || '';
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
     const params = new URLSearchParams();
@@ -2659,17 +2190,6 @@ window.openEmbedPopup = () => {
         if (hint) hint.style.display = 'block';
         prev.classList.remove('has-preview');
     }
-
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('popup-visible')));
-};
-
-window.closeEmbedPopup = () => {
-    const overlay = document.getElementById('embed-popup-overlay');
-    if (!overlay) return;
-    overlay.classList.remove('popup-visible');
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(e => {}); }
-    setTimeout(() => { overlay.style.display = 'none'; }, 280);
 };
 
 window.showEmbedPreview = () => {
@@ -2692,66 +2212,6 @@ window.showEmbedPreview = () => {
     prev.classList.add('has-preview');
 };
 </script>
-
-<div id="analytics-popup-overlay" onclick="if(event.target===this)closeAnalyticsPopup()">
-    <div id="analytics-popup-wrapper">
-        <button id="analytics-close-btn" onclick="closeAnalyticsPopup()">&#10005;</button>
-        <div id="analytics-popup" class="pixel-corners">
-            <h2>ISLAND ANALYTICS</h2>
-            <hr class="popup-divider">
-            <div id="analytics-summary-row">
-                <div class="analytics-stat-box">
-                    <div class="analytics-stat-num" id="analytics-total">0</div>
-                    <div class="analytics-stat-label">TOTAL BLOCKS</div>
-                </div>
-                <div class="analytics-stat-box">
-                    <div class="analytics-stat-num" id="analytics-types">0</div>
-                    <div class="analytics-stat-label">UNIQUE TYPES</div>
-                </div>
-                <div class="analytics-stat-box">
-                    <div class="analytics-stat-num" id="analytics-layers">0</div>
-                    <div class="analytics-stat-label">MAX HEIGHT</div>
-                </div>
-            </div>
-            <hr class="popup-divider">
-            <div id="analytics-chart-section">
-                <canvas id="analytics-chart" width="260" height="180"></canvas>
-                <div id="analytics-chart-legend"></div>
-            </div>
-            <hr class="popup-divider">
-            <div class="popup-section-title">BLOCKS PLACED:</div>
-            <div id="analytics-list"></div>
-        </div>
-    </div>
-</div>
-
-<div id="embed-popup-overlay" onclick="if(event.target===this)closeEmbedPopup()">
-    <div id="embed-popup-wrapper">
-        <button id="embed-popup-close-btn" onclick="closeEmbedPopup()">&#10005;</button>
-        <div id="embed-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/todorm.png" style="width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;margin-right:10px;"><span data-t="embed.title">EMBED ISLAND</span></h2>
-            <hr class="popup-divider">
-
-            <div class="popup-section-title" data-t="embed.section_label">ISLAND EMBED CODE:</div>
-            <textarea id="embed-code-output" readonly onclick="this.select()"></textarea>
-
-            <div class="embed-btn-col">
-                <button class="btn-copy" onclick="navigator.clipboard.writeText(document.getElementById('embed-code-output').value).then(()=>showToast(LangManager.t('toast.embed_copied')))">
-                    <img src="./Assets/Icons/todorm.png" style="width:14px;height:14px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;"><span data-t="embed.copy_btn">COPY EMBED CODE</span>
-                </button>
-                <button class="btn-qr" onclick="showEmbedPreview()" data-t="embed.preview_btn">
-                    &#9654; PREVIEW
-                </button>
-            </div>
-
-            <hr class="popup-divider">
-            <div class="popup-section-title">PREVIEW:</div>
-            <div id="embed-preview-wrap">
-                <span id="embed-preview-hint">Press PREVIEW &#9654; to test</span>
-            </div>
-        </div>
-    </div>
-</div>
 <div id="grid-res-overlay" onclick="if(event.target===this)closeGridResPopup()">
     <div id="grid-res-wrapper" onclick="event.stopPropagation()">
         <button id="grid-res-close-btn" onclick="closeGridResPopup()">&#10005;</button>
@@ -2806,75 +2266,6 @@ window.closeNotFound = function() {
     }
 };
 </script>
-
-<div id="save-slots-overlay" onclick="if(event.target===this)closeSaveSlotsPopup()">
-    <div id="save-slots-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('save-slots')">?</button>
-        <button id="save-slots-close-btn" onclick="closeSaveSlotsPopup()">&#10005;</button>
-        <div id="save-slots-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/load.png" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;margin-right:8px;">SAVE SLOTS</h2>
-            <hr class="popup-divider">
-            <div id="save-slots-grid">
-                <div class="save-slot-card" id="save-slot-0">
-                    <div class="save-slot-thumb-wrap">
-                        <canvas class="save-slot-thumb" id="save-slot-thumb-0" width="120" height="80"></canvas>
-                        <div class="save-slot-empty-label" id="save-slot-empty-0">EMPTY SLOT</div>
-                    </div>
-                    <div class="save-slot-label">SLOT 1</div>
-                    <div class="save-slot-meta" id="save-slot-meta-0">—</div>
-                    <div class="save-slot-btns">
-                        <button class="save-slot-btn save" id="save-slot-save-0" onclick="saveToSlot(0)">SAVE</button>
-                        <button class="save-slot-btn load" id="save-slot-load-0" onclick="loadFromSlot(0)" disabled>LOAD</button>
-                        <button class="save-slot-btn del" id="save-slot-del-0" onclick="deleteSlot(0)" disabled>DELETE</button>
-                    </div>
-                </div>
-                <div class="save-slot-card" id="save-slot-1">
-                    <div class="save-slot-thumb-wrap">
-                        <canvas class="save-slot-thumb" id="save-slot-thumb-1" width="120" height="80"></canvas>
-                        <div class="save-slot-empty-label" id="save-slot-empty-1">EMPTY SLOT</div>
-                    </div>
-                    <div class="save-slot-label">SLOT 2</div>
-                    <div class="save-slot-meta" id="save-slot-meta-1">—</div>
-                    <div class="save-slot-btns">
-                        <button class="save-slot-btn save" id="save-slot-save-1" onclick="saveToSlot(1)">SAVE</button>
-                        <button class="save-slot-btn load" id="save-slot-load-1" onclick="loadFromSlot(1)" disabled>LOAD</button>
-                        <button class="save-slot-btn del" id="save-slot-del-1" onclick="deleteSlot(1)" disabled>DELETE</button>
-                    </div>
-                </div>
-                <div class="save-slot-card" id="save-slot-2">
-                    <div class="save-slot-thumb-wrap">
-                        <canvas class="save-slot-thumb" id="save-slot-thumb-2" width="120" height="80"></canvas>
-                        <div class="save-slot-empty-label" id="save-slot-empty-2">EMPTY SLOT</div>
-                    </div>
-                    <div class="save-slot-label">SLOT 3</div>
-                    <div class="save-slot-meta" id="save-slot-meta-2">—</div>
-                    <div class="save-slot-btns">
-                        <button class="save-slot-btn save" id="save-slot-save-2" onclick="saveToSlot(2)">SAVE</button>
-                        <button class="save-slot-btn load" id="save-slot-load-2" onclick="loadFromSlot(2)" disabled>LOAD</button>
-                        <button class="save-slot-btn del" id="save-slot-del-2" onclick="deleteSlot(2)" disabled>DELETE</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="achievements-popup-overlay" onclick="if(event.target===this)closeAchievementsPopup()">
-    <div id="achievements-popup-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('achievements')">?</button>
-        <button id="achievements-close-btn" onclick="closeAchievementsPopup()">&#10005;</button>
-        <div id="achievements-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/book.png" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;margin-right:8px;">Achievements</h2>
-            <hr class="popup-divider">
-            <div id="ach-progress-bar-wrap">
-                <div id="ach-progress-bar-fill"></div>
-                <div id="ach-progress-label"></div>
-            </div>
-            <hr class="popup-divider">
-            <div id="ach-list"></div>
-        </div>
-    </div>
-</div>
 </body>
 </html>
 <div id="float-popup-overlay" onclick="if(event.target===this)closeFloatPopup()">
@@ -3052,10 +2443,8 @@ const HELP_INFO = {
         title: 'Music',
         text: 'Listen to background noise or a special Spotify Playlist designed for island builders, just like you!.'
     },
-    'community': {
-        title: 'Community Maps',
-        text: 'Explore or Upload you favorite maps on the Isometric Island Server, Need a Google account OAuth.'
-    },
+    // Community Islands: intrarea de ajutor a fost eliminată odată cu dialogul.
+    // Nu mai prezentăm autentificarea Google sau catalogul ca opțiuni disponibile.
     'save-slots': {
         title: 'Save Slots',
         text: "You can save up to 3 islands in your browser's local storage by using this menu, Verry helpfull for sketches."
@@ -3202,7 +2591,7 @@ window.closeHelpInfo = closeHelpInfo;
             target: null,
             position: 'center',
             title: 'Done',
-            text: 'Now you know everything you need to know! Build your island, experiment with blocks, and share your creations with the community. Good luck! ',
+            text: 'Now you know everything you need to know! Build your island, experiment with blocks, and save your creations. Good luck! ',
             action: null,
             last: true,
         },
