@@ -4,7 +4,7 @@ I started rendering the “Isometric Island” using PNGs like assets with a 24x
 You have up/down some reference (depends if you use a extension a preview kinda)
 What do you think?
 
-![1st devlog picture](<.github/Devlogs (Flavortown)/Devlog1.png>)
+![1st devlog picture](<.github/Devlogs/Devlog1.png>)
 
 ---
 
@@ -17,7 +17,7 @@ and also the cursor is a cross when touchin island
 What do you think?
 Down here you have some previews!
 
-![2nd Devlog Picture](<.github/Devlogs (Flavortown)/Devlog2.png>)
+![2nd Devlog Picture](<.github/Devlogs/Devlog2.png>)
 
 ---
 
@@ -30,7 +30,7 @@ I redesigned the stone texture
 What do you tink?
 above this you fiind some of my working footage
 
-![3rd Devlog Picture](<.github/Devlogs (Flavortown)/Devlog3.png>)
+![3rd Devlog Picture](<.github/Devlogs/Devlog3.png>)
 
 ---
 
@@ -41,7 +41,7 @@ added title text
 Cursor changes depending on what you select
 thst’s all! What do you think?
 
-![4th Devlog Picture](<.github/Devlogs (Flavortown)/Devlog4.png>)
+![4th Devlog Picture](<.github/Devlogs/Devlog4.png>)
 
 ---
 
@@ -61,7 +61,7 @@ Added shadows to the Island
 Added the font license for the title
 That’s All, What do you think?
 
-![6th Devlog Picture](<.github/Devlogs (Flavortown)/Devlog6.png>)
+![6th Devlog Picture](<.github/Devlogs/Devlog6.png>)
 
 ---
 
@@ -87,7 +87,7 @@ Trees can be removed by clicking with eraser on one of the blocks that represent
 Smoothed out the taskbar animations
 What do you Think?
 
-![8th Devlog Image](<.github/Devlogs (Flavortown)/Devlog8.png>)
+![8th Devlog Image](<.github/Devlogs/Devlog8.png>)
 
 ---
 
@@ -99,7 +99,7 @@ Some code optimizations
 That’s All!
 What do you think?
 
-![9th Devlog Image](<.github/Devlogs (Flavortown)/Devlog9image.png>)
+![9th Devlog Image](<.github/Devlogs/Devlog9image.png>)
 
 ---
 
@@ -109,7 +109,7 @@ Added some new assets to the game: Hay, GrassStone, Sand, RedSand, Raindrops eff
 I did the assets in Paint.net
 That is all what do you think?
 
-![10 Devlog Image](<.github/Devlogs (Flavortown)/Devlog10.png>)
+![10 Devlog Image](<.github/Devlogs/Devlog10.png>)
 
 ---
 
@@ -128,7 +128,7 @@ Melon
 
 That’s all what do you think
 
-![11 Devlog Image](<.github/Devlogs (Flavortown)/devlog11.png>)
+![11 Devlog Image](<.github/Devlogs/devlog11.png>)
 
 ---
 
@@ -142,7 +142,7 @@ Added new assets:
 -MultilayerSowman Assets
 That’s All, What do you think
 
-![12 Devlog Image](<.github/Devlogs (Flavortown)/thumb13.png>)
+![12 Devlog Image](<.github/Devlogs/thumb13.png>)
 
 ---
 
@@ -160,7 +160,7 @@ Atmosphere: For an added “chill” feel, a new Island Float button and a BG Mu
 README Revamp: Significant changes have been made to the VS Code documentation, including the addition of a new visual “How-to” guide
 What do you think?
 
-![13 Devlog Image](<.github/Devlogs (Flavortown)/Devlog13.png>)
+![13 Devlog Image](<.github/Devlogs/Devlog13.png>)
 
 ---
 
@@ -192,7 +192,7 @@ Added more visual banners for better readability.
 General formatting improvements.
 What do you think?\
 
-![14 Devlog image](<.github/Devlogs (Flavortown)/devlog14.png>)
+![14 Devlog image](<.github/Devlogs/devlog14.png>)
 
 ---
 
@@ -214,7 +214,7 @@ More readme polish
 Updates to banner designs & new banners
 That is all
 
-![15 Devlog image](<.github/Devlogs (Flavortown)/Devlog 15.png>)
+![15 Devlog image](<.github/Devlogs/Devlog 15.png>)
 
 ---
 
@@ -230,7 +230,7 @@ My plan for small screens (glassy ui) (PS: This will NOT be in the same repo or 
 I’m moving away from the classic look for mobile in favor of a modern “Glassmorphism” interface built in HTML. This will provide a sleek, translucent aesthetic that feels native to modern iOS and Android devices. To speed up this transition, I’ll be utilizing AI-assisted design to generate the CSS layouts and component structures. *
 That’s all!
 
-![16 Devlog Image](<.github/Devlogs (Flavortown)/devlog 16.png>)
+![16 Devlog Image](<.github/Devlogs/devlog 16.png>)
 
 ---
 
@@ -246,7 +246,7 @@ Aw and btw, the glassy version will be delayed
 And more to come, I still have some ideas but we are almost to the end of the project
 That’s All, what do you think?
 
-![17 Devlog Image](<.github/Devlogs (Flavortown)/Devlog17.png>)
+![17 Devlog Image](<.github/Devlogs/Devlog17.png>)
 
 ---
 
@@ -254,7 +254,7 @@ That’s All, what do you think?
 
 With this release, you can now pick the island grid size right from the File Menu, up to 8×8, so you have way more control over how big and shaped your world is. There's also a new button that lets you create a random island by using seed generation. Block editing got easier too: just right-click or Ctrl + left click to pick a group of blocks. Then you can fill the whole area with any block you want in one go or delete the selected blocks all at once without needing the eraser. When you close a popup now, it plays a sound, and after finishing an action, a small confirmation toast pops up. The layout and touch controls have been updated to work better for tablet users, and now you can install the game straight from Chrome as a standalone PWA or APK (BETA) for tablets!!
 
-![18 Devlog Image](<.github/Devlogs (Flavortown)/devlog18.png>)
+![18 Devlog Image](<.github/Devlogs/devlog18.png>)
 
 ---
 
@@ -264,7 +264,7 @@ Separated the Settings from the File menu, it never really made sense to have it
 
 ![heh](https://emoji.slack-edge.com/T09V59WQY1E/blob_bounce/08065e62349fc5a2.gif)
 
-![devlog 18 image](.github/Devlogs%20(Flavortown)/devlog19.png)
+![devlog 18 image](.github/Devlogs/devlog19.png)
 
 ---
 
@@ -274,29 +274,7 @@ Devlog 20
 - Bug fixes
 - In-game scale option (welcome screen & settings)
 
-![devlog 20 image](<.github/Devlogs (Flavortown)/devlog20.png>)
-
----
-Ship Event
-
-Hours: 43.11  | Cookies: 🍪 1266 | Multiplier: 29.37 cookies/hr | 12 votes received
-
-Description
-
-I created a browser-based isometric world builder with just plain HTML, CSS, and JS.
-You can place tiles, fill areas, switch between day/sunset/night, and add rain and snow. You can even share your island as a small save code or even as a QR code. The hardest part was implementing the binary save system with a full island in ~150 characters
-
----
-
-
-
-cskartikey ⚡ sent their compliments to the chef of Isometric Island
-
-
-Tagged your project as well cooked!
-🔥 cskartikey marked your project as well cooked! As a prize for your nicely cooked project, look out for a bonus prize in the mail :)
-
-
+![devlog 20 image](<.github/Devlogs/devlog20.png>)
 
 ---
 
@@ -305,7 +283,7 @@ Devlog 21
 Fixed the game bugs that exist in firefox (zoom, island blur)
 now firefox users can play witout any problems during gameplay or so hehe :)
 
-![devlog 21 image](<.github/Devlogs (Flavortown)/devlog21.png>)
+![devlog 21 image](<.github/Devlogs/devlog21.png>)
 
 
 
@@ -316,7 +294,7 @@ now firefox users can play witout any problems during gameplay or so hehe :)
  Fixed some bugs for terraforming and made the selection grid better to see, also added a white grid that can be toggled. Now you can build or generate mountains and make your island more cooler!
  also I added a search popup, just press "S" and you can search blocks  :)
 
-![devlog 22 art :)](<.github/Devlogs (Flavortown)/Devlog22.png>)
+![devlog 22 art :)](<.github/Devlogs/Devlog22.png>)
 
 ---
 
@@ -324,7 +302,7 @@ now firefox users can play witout any problems during gameplay or so hehe :)
 
 - Added custom cursors for actions in the game, they can be disabled/activated in the settings tab
 
-![devlog23](<.github/Devlogs (Flavortown)/devlog 23.png>)
+![devlog23](<.github/Devlogs/devlog 23.png>)
 
 ---
 
@@ -333,23 +311,22 @@ now firefox users can play witout any problems during gameplay or so hehe :)
 
 New popups for random island generators such as mountains or biomes, now you can choose what type of biome you want to generate/the type of mountain you want to generate thanks to the new popups added for more flexibility :3
 
-![devlog 24](<.github/Devlogs (Flavortown)/devlog24.png>)
+![devlog 24](<.github/Devlogs/devlog24.png>)
 
 ---
 **Devlog 25**
 
 This devlogs adds a new popup in settings for cursor options, also i added cursor tooltips witch show your currentilly block in the right bottom of your cursor
 
-![devlog25](<.github/Devlogs (Flavortown)/devlog25.png>)
+![devlog25](<.github/Devlogs/devlog25.png>)
 
 ---
-
 
 **Devlog 26**
 
 -added graphics menu in the settings and moved some togles from settings in this popup, also updated readme to more info about this project, more to come  :)
 
-![devlog26](<.github/Devlogs (Flavortown)/dev26.png>)
+![devlog26](<.github/Devlogs/dev26.png>)
 
 ---
 
@@ -359,13 +336,25 @@ This devlogs adds a new popup in settings for cursor options, also i added curso
 - More compatibilty for tablets: Pinch to zoom , hold to select
 - Gui colors :) : Green, Blue , Brown (default) or automatic :3, this setting can be changed in the settings menu via GUI option 
 
-![devlog27](<.github/Devlogs (Flavortown)/Screenshot 2026-03-20 224647.png>)
+![devlog27](<.github/Devlogs/Screenshot 2026-03-20 224647.png>)
+
+---
+**Devlog 28**
+
+Added support for comunity maps using google firebase:
+this will let you load maps made by other cool persons, but it will let you publish only if you login using google OAuth
+
+Here are a few rule quoted from readme before publishing maps
+- Do not replicate EXPLICIT content (when you login I have acces to your username, gmail so it will be a shame to do that)
+- Do not make bad maps or empty maps
+
+![devlog28](<.github/Devlogs/Screenshot 2026-03-22 154051.png>)
 
 ---
 **Devlog 29**
 Added icons to File, Settings, Graphics, and Pointer popups, and optimized GUI colors
 
-![Devlog 29](<.github/Devlogs (Flavortown)/Screenshot 2026-03-22 180338.png>)
+![Devlog 29](<.github/Devlogs/Screenshot 2026-03-22 180338.png>)
 
 ---
 
@@ -373,20 +362,20 @@ Added icons to File, Settings, Graphics, and Pointer popups, and optimized GUI c
 Added more Float modes for your island, just press the island float button and choose one maybe make it simple or funny, hehe
 
 
-![Devlog30](<.github/Devlogs (Flavortown)/dev30.png>)
+![Devlog30](<.github/Devlogs/dev30.png>)
 ---
 **Devlog33**
 
 - Added support for Iframe Embed, now you can show your island to other sites, even your personal one :3
 
-![devlog33](<.github/Devlogs (Flavortown)/Screenshot 2026-03-23 201753.png>)
+![devlog33](<.github/Devlogs/Screenshot 2026-03-23 201753.png>)
 
 **Devlog34**
 
 - Added Snake-Delete-Animation witch is really cool when deleting an island
 - Added Socials, Version number to the game (socials like instagram, Revolut,Github)
 
-![devlog34](<.github/Devlogs (Flavortown)/d34.png>)
+![devlog34](<.github/Devlogs/d34.png>)
 
 ---
 **Devlog35**
@@ -395,7 +384,7 @@ Added more Float modes for your island, just press the island float button and c
 
 
 
-![devlog35](<.github/Devlogs (Flavortown)/dev35.png>)
+![devlog35](<.github/Devlogs/dev35.png>)
 
 
 ---
@@ -403,7 +392,7 @@ Added more Float modes for your island, just press the island float button and c
 
 - Added video effects to simulate a more retro atmosphere
 
-![Devlog36](<.github/Devlogs (Flavortown)/ddd.png>)
+![Devlog36](<.github/Devlogs/ddd.png>)
 
 ---
 
@@ -413,18 +402,14 @@ Added more Float modes for your island, just press the island float button and c
 - more easter eggs :3
 - more bug fixes
 
-![dievloug37](<.github/Devlogs (Flavortown)/33.png>)
+![dievloug37](<.github/Devlogs/33.png>)
 
 ---
 **Devlog 38**
 
 Added Island Links! That is a more convinient way to share islands with others: just load the link in the adreess bar, press enter and you good to go
 
-![devlog38](<.github/Devlogs (Flavortown)/d438.png>)
----
-Shipped this project!
-Hours: 11.25 Cookies: 🍪 337 Multiplier: 29.92 cookies/hr (24 votes received)
-Added more features and greater control: I’m proud of the much more user-friendly design,
+![devlog38](<.github/Devlogs/d438.png>)
 ---
 **Devlog39**
 
@@ -433,15 +418,20 @@ Brush size can be selected from 1x1 to 7x7
 Grid toggle
 Mirror options
 
-![devlog39](<.github/Devlogs (Flavortown)/39.png>)
+![devlog39](<.github/Devlogs/39.png>)
 
+---
+**Devlog40**
+
+added a disclaimer for the comunity maps for the stuff is actually here and for the people to agree with the rules! Have fun creating maps!
+![devlog40](<.github/Devlogs/40.png>)
 ---
 **Devlog41**
 
 16x16 islands! Now you can extend you island twice more and make it more beautiful! 
 Also presets: a more convinient way to start a new island :3
 
-![devlog41](<.github/Devlogs (Flavortown)/41.png>)
+![devlog41](<.github/Devlogs/41.png>)
 
 ---
 **Devlog42**
@@ -449,7 +439,7 @@ Also presets: a more convinient way to start a new island :3
 - Island Cache restore!
 - Now when you visit the website again your old island gets recoverd :3
 
-![devlog42](<.github/Devlogs (Flavortown)/WS.png>)
+![devlog42](<.github/Devlogs/WS.png>)
 
 ---
 **Devlog43**
@@ -457,7 +447,7 @@ Also presets: a more convinient way to start a new island :3
 Added more radial menu shortcuts for more productivity
 New tools:Settings Shortcut that opens the settings menu faster, Prezentation Mode that hides the GUI menus and shows them when turned off 
 
-![devlog43](<.github/Devlogs (Flavortown)/devlog43.png>)
+![devlog43](<.github/Devlogs/devlog43.png>)
 
 ---
 
@@ -465,7 +455,7 @@ New tools:Settings Shortcut that opens the settings menu faster, Prezentation Mo
 
 Added Keybind menu! Now you can manage the shortcuts as you want :3 Feel free to get creative (hehe)
 
-![devlog44](<.github/Devlogs (Flavortown)/d44.png>)
+![devlog44](<.github/Devlogs/d44.png>)
 
 ---
 # Devlog 45
@@ -474,23 +464,19 @@ Bug fix: Delete animation is a slide down instead of a snake effect
 Why? Because it was slow and laggy
 
 
-![devlog45](<.github/Devlogs (Flavortown)/45.png>)
----
-Shipped this project!
-Hours:7.18 Cookies:🍪 212 Multiplier: 29.58 cookies/hr (17 votes received)
-Polish and a lot of bug fixes :>
+![devlog45](<.github/Devlogs/45.png>)
 ---
 # Devlog 46
 
 added a volume slider for the music because it can sometimes be loud, this makes it easy to lower down the volume
 
-![devlog46](<.github/Devlogs (Flavortown)/devlog26.png>)
+![devlog46](<.github/Devlogs/devlog26.png>)
 ---
 # Devlog 47
 
 I added a buffer that helps your browser pocesing the data faster (a bit) from the cache, this means that your unsaved island and your settings will load mutch more faster witout doing anything more. Also some bug fixes for some popups like fill that did glitch when clicked on the close button
 
-![devlog47](<.github/Devlogs (Flavortown)/dev47.png>)
+![devlog47](<.github/Devlogs/dev47.png>)
 
 ---
 # Devlog 48
@@ -509,38 +495,34 @@ Here are some votes that lead to this change (no offense)
 
 Seeing votes like that can be frustrating that is why I hope this feautre will prevent it in some cases :3
 
-![devlog48](<.github/Devlogs (Flavortown)/devlog48.png>)
+![devlog48](<.github/Devlogs/devlog48.png>)
 
 ---
-Shipped this project!
-Hours: 3.45 Cookies: 🍪 102 Multiplier: 29.56 cookies/hr Devlogs:3 Percentile:Top 0.61% Avg stars:★ 7.50/9
-Medians:
-Originality ★8/9 • Technical ★7.50/9 • Usability ★7.50/9 • Storytelling ★7/9
----
+
 # Devlog 49
 
 Moved the terrain generators form the file menu to a new popup called "Fun" , in  this popup I will store some crazy things that will come in the next devlogs, for exemple for now "Island As An "Emoji". This converst your island top view into an emoji grid, just for fun but sometimes it can look sick :3
 
-![Devlog49image](<.github/Devlogs (Flavortown)/dev49.png>)
+![Devlog49image](<.github/Devlogs/dev49.png>)
 
 ---
 # Devlog 50
 Added island float speed (verry usefull ik) , now you can change the speed of the float and make it more radio active
 
 
-![devlog50](<.github/Devlogs (Flavortown)/devlog50.png>)
+![devlog50](<.github/Devlogs/devlog50.png>)
 ---
 # Devlog 51
 Hotbar small update: Now the hotbar elements bounce when cursor hold or touch one item for exemple: grass, it sounds so unnecsary but it makes the game POP!
 
-![devlog51pop](<.github/Devlogs (Flavortown)/devlog51.png>)
+![devlog51pop](<.github/Devlogs/devlog51.png>)
 
 ---
 # Devlog 52
 Added Achiveements system: Now you can unlock some fun achivements and see easter eggs in this menu, i find this really fun and POP!
 Also I need to design more icons and stuff for this popup but I love how it looks until now :3
 
-![devlog52](<.github/Devlogs (Flavortown)/devlog52.png>)
+![devlog52](<.github/Devlogs/devlog52.png>)
 
 
 ---
@@ -566,7 +548,7 @@ Also I need to design more icons and stuff for this popup but I love how it look
 ---
 What do you think?
 
-![Devlog53](<.github/Devlogs (Flavortown)/Screenshot 2026-04-06 170021.png>)
+![Devlog53](<.github/Devlogs/Screenshot 2026-04-06 170021.png>)
 
 
 ---
@@ -592,7 +574,7 @@ Added save slots
 
 That is all about the save slots, what do you think about this ? :D
 
-![devlog54](<.github/Devlogs (Flavortown)/devlog54.png>)
+![devlog54](<.github/Devlogs/devlog54.png>)
 
 ---
 
@@ -607,7 +589,7 @@ Inventory/Hotbar items sort
 ---
 What do you guys think?
 
-![devlog55](<.github/Devlogs (Flavortown)/d55.png>)
+![devlog55](<.github/Devlogs/d55.png>)
 
 ---
 # Devlog 56
@@ -621,8 +603,7 @@ What do you guys think?
 ---
 - that is all what do you think?  :drgn_hidden: 
 
-![devlog56](<.github/Devlogs (Flavortown)/devlog56.png>)
-
+![devlog56](<.github/Devlogs/devlog56.png>)
 
 ---
 
@@ -638,7 +619,7 @@ What do you guys think?
 ---
 That is all :3 :menhera-huh: 
 
-![devlog57](<.github/Devlogs (Flavortown)/d57.png>)
+![devlog57](<.github/Devlogs/d57.png>)
 
 ---
 # Devlog 58
@@ -653,7 +634,18 @@ That is all :3 :menhera-huh:
 ---
 Anyway that is all what do you think about :drgn_hidden: 
 
-![devlog58](<.github/Devlogs (Flavortown)/devlog58.png>)
+![devlog58](<.github/Devlogs/devlog58.png>)
+
+---
+# Devlog 59
+- Delete Account System!
+You don't play my game anymore? (you won't do that did you) Now you can delete your shared islands and account linked in my firebase!
+- When you delete your account you will not be able to post maps anymore unless (ofc) you log again to your google account which will store your data again (ofc)
+---
+Why I added that?
+I was forced by GDPR, they said that they will find me and they will give me a fine if I don t implement that :3 so yea I have to respect the user (you) 
+
+![devlog59](<.github/Devlogs/d59.png>)
 
 ---
 # Devlog 60
@@ -680,7 +672,7 @@ Anyway that is all what do you think about :drgn_hidden:
 ---
 Anyway this is all about the new stuff in my game what do you think  :menhera-point: 
 
-![Devlog60](<.github/Devlogs (Flavortown)/d60.png>)
+![Devlog60](<.github/Devlogs/d60.png>)
 
 ---
 # Devlog 61
@@ -710,7 +702,7 @@ Anyway this is all about the new stuff in my game what do you think  :menhera-po
 ---
 This is all about what is new, what do you think? :osh-mmm: 
 
-![Devlog61](<.github/Devlogs (Flavortown)/devlog61.png>)
+![Devlog61](<.github/Devlogs/devlog61.png>)
 ---
 # Devlog 62  [(3029862)](https://github.com/Adium1000/Isometric-island/commits/main/) :menhera-point:
 - More radial tools for efficiency creating and editing islands
@@ -744,7 +736,7 @@ This is all about what is new, what do you think? :osh-mmm:
 ---
 That is all the new stuff for this devlog, what do you say ? :menhera-huh: 
 
-![Delvog62](<.github/Devlogs (Flavortown)/devlog62.png>)
+![Delvog62](<.github/Devlogs/devlog62.png>)
 ---
 
 # Devlog 63
@@ -770,24 +762,114 @@ That is all the new stuff for this devlog, what do you say ? :menhera-huh:
 ---
 That is all, what do you think?
 
-![devlog63](<.github/Devlogs (Flavortown)/devlog63.png>)
+![devlog63](<.github/Devlogs/devlog63.png>)
 ---
 
 # Devlog 64
 
-- maybe move from github pages
+- Remodel of the Comunity Maps menu
+---
+# What is new here?
+
+- Here is the list of the comits 
+
+# Comit [(e029eb5)](https://github.com/Adium1000/Isometric-island/commit/e029eb50a7c360799e1c34d052fe1abcf7f71089)
+
+### 1. Tabs 
+- Now the tab have 3 main tabs: Browse, Publish, Account
+  - Browse: Now the islands have a Low Quality preview in the Left of it, Search bar for finding maps faster
+  - Publish: this tab kinda remained the same 
+  - Account: Here the user can log in using a Google or a HackClub account in the future, here you will also find how manny maps you published, a delete account button and a log out button button
+
+### 2. Map Preview 
+- Let's take a closer look at the map preview
+
+- Here you will find the colors used 
+
+1. `null` - eraser
+
+2. `#8B6340` - dirt
+
+3. `#9B7350` - dirt2
+
+4. `#7a5530` - ShovedDirt
+
+5. `#5a9e3a` - flovers
+
+6. `#787878` - rock
+
+7. `#c8a040` - crops
+
+8. `#909090` - stone
+
+9. `#607060` - mossystone
+
+10. `#d4c080` - sand
+
+11. `#c08050` - redsand
+
+12. `#3060c0` - water
+
+13. `#e8f0ff` - snow
+
+14. `#9eb0c0` - snowrocks
+
+15. `#a0d0e8` - ice
+
+16. `#e07020` - pumpkin
+
+17. `#d4a830` - Hay
+
+18. `#50a830` - melon
+
+19. `#2a7a20` - tree
+
+20. `#8ab0c8` - snowed_tree
+
+21. `#f0f8ff` - snowman
+
+22. `#8B5E3C` - wood
+
+23. `#3a8a28` - leaf
+
+24. `#d8eaf8` - snow2
+
+25. `#d0e8f8` - snowmanb1
+
+26. `#c8e0f0` - snowmanb2
+
+27. `#e8f4ff` - SnowmanHead
+
+- also some elements like trees and snow mans does not render correct
+
+### 3. Account login with HC OAuth
+- As I said I would like to implement this tipe of signin/login I just need to get aproved, and maybe move from github pages
+
+# Comit [(68cf688)](https://github.com/Adium1000/Isometric-island/commit/68cf68831f3c823e07dd8a20880fce0fe6981117)
+
+- Now the accounts tab uses the icon `account.png` instead of `google.png` finded in `./Assets/Icons/`
+---
+This is all about the new Comunity Maps menu, what do you think? 
+
+![devlog64image](<.github/Devlogs/devlog64.png>)
 
 ---
+
+
 
 # Devlog 65
 
 Comit [(10f372a)](https://github.com/Adium1000/Isometric-island/commit/10f372a356b3585668b9aaddd4b9728cc9626531)
 
+- Added animations when switching in tabs in comumnity maps
+- If you switch between a tab that is in the right of the current one, the popup slide will go on the right to make it pop
+- If you switch between a tab that is in the left of the current one, the popup slide will go on the left to make it pop (again)
 - Added devlog thumbnail for the FLAVORTOWN :3
 
 ---
 Anyway that is all what is new so far, what do you think?  
 
+![devlog65](<.github/Devlogs/comunity maps animation.png>)
 
 ---
 
@@ -806,7 +888,7 @@ Anyway that is all what is new so far, what do you think?
 
 That is all what do you think?
 
-![devlog66](<.github/Devlogs (Flavortown)/devlog66.png>)
+![devlog66](<.github/Devlogs/devlog66.png>)
 
 
 
@@ -833,7 +915,7 @@ That is all what do you think?
 ---
 That is all, what do you think??  :menhera-point: 
 
-![Devlog67thub](<.github/Devlogs (Flavortown)/Devlog67.png>)
+![Devlog67thub](<.github/Devlogs/Devlog67.png>)
 
 
 
@@ -931,7 +1013,7 @@ What tutorial spotlight includes?
 
 Anyway that is all what do you think? :menhera-huh: 
 
-![d69](<.github/Devlogs (Flavortown)/devlog69.png>)
+![d69](<.github/Devlogs/devlog69.png>)
 ---
 
 # Devlog 70
@@ -987,7 +1069,7 @@ Do you want to help? Glad to hear, now you can translate the game in your own la
 © Image spotlight by Adrian
 ---
 
-![DEVLOG70](<.github/Devlogs (Flavortown)/DEVLOG70.png>)
+![DEVLOG70](<.github/Devlogs/DEVLOG70.png>)
 
 
 ---
@@ -1027,7 +1109,7 @@ The Devlog Image is Powerd by Image spotlight by Adrian
 
 Anyway that is all what do you think?
 
-![devlog71](<.github/Devlogs (Flavortown)/devlog71.png>)
+![devlog71](<.github/Devlogs/devlog71.png>)
 ---
 
 # Devlog 72
@@ -1042,7 +1124,7 @@ Overall: Fixed tutorial spotlight
 ---
 Anyway that is all, what do you think???  :menhera-happy-wave: 
  
- ![devlog72](<.github/Devlogs (Flavortown)/devlog72.png>)
+ ![devlog72](<.github/Devlogs/devlog72.png>)
 
 ---
 
@@ -1093,7 +1175,7 @@ Overall Devlog Added Graph to the Island Statistics Menu
 
 Anyway that is all what do you think?! :menhera-point: 
 
-![devlog73](<.github/Devlogs (Flavortown)/devlog73.png>)
+![devlog73](<.github/Devlogs/devlog73.png>)
 ---
 
 
@@ -1124,7 +1206,7 @@ Overall Devlog: Aded Line & Circle tool show-in grid
 Anyway that is all what do you think?? :menhera-happy-wave: 
 
 
-![devlog74](<.github/Devlogs (Flavortown)/devlog74.png>)
+![devlog74](<.github/Devlogs/devlog74.png>)
 
 ---
 
@@ -1212,7 +1294,7 @@ Let's take a look at the preview
 Anyway that is all what do you think?
 
 
-![devlog76](<.github/Devlogs (Flavortown)/devlog76.png>)
+![devlog76](<.github/Devlogs/devlog76.png>)
 
 
 ---
@@ -1252,7 +1334,7 @@ Anyway that is all, what do you think? :cat-heart:
 
 
 
-![Devlog77](<.github/Devlogs (Flavortown)/devlog77.png>)
+![Devlog77](<.github/Devlogs/devlog77.png>)
 
 
 ---
@@ -1279,7 +1361,7 @@ Anyway that is all, what do you think? :cat-heart:
 -> Anyway that is all what do you think? :cat-heart: 
 
 
-![devlog78](<.github/Devlogs (Flavortown)/devlog78.png>)
+![devlog78](<.github/Devlogs/devlog78.png>)
 
 ---
 # Devlog 79
@@ -1392,7 +1474,7 @@ in this comits I was also redoing changes and trying again, I was frustarted bec
 Now the launchpad is complete, what do you think?
 
 
-![devlog80](<.github/Devlogs (Flavortown)/devlog80.png>)
+![devlog80](<.github/Devlogs/devlog80.png>)
 
 ---
 # Devlog 82
@@ -1417,7 +1499,7 @@ Now the launchpad is complete, what do you think?
 (0.1 Journal Hours are because I forgot to use leapse for the banner redesign, it toke 10 mins or so)
 Anyway that is all what do you think?
 
-![devlog82](<.github/Devlogs (Flavortown)/devlog82.png>)
+![devlog82](<.github/Devlogs/devlog82.png>)
 ---
 End 
 

@@ -1,10 +1,10 @@
 # Privacy Policy - Isometric Island
-Last Updated: November 29, 2026
+Last Updated: November 2026
 
 ### 1. Introduction
 - Isometric Island is an isometric building game that runs entirely within your web browser. This Privacy Policy explains how data is managed within the game.
 
-### 2. Stored Data 
+### 2.Stored Data 
 
 Local Storage
 The game utilizes your browser's localStorage mechanism to save the following types of information:
@@ -41,16 +41,13 @@ The game loads resources from the following external providers. Each provider ap
 
 ### 7. Minimum Age
 Isometric Island is not intended for individuals under the age of 13. We do not intentionally collect data from minors.
-Parental Action: If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us at adrian.tomoiaga12345@gmail.com so that we can perform the necessary deletion.
+Discovery of Data: If we become aware that we have inadvertently collected personal data from a user under the age of 13 without verifiable parental consent, we will take immediate steps to delete that information and t
 
 ### 8. Policy Changes
 - This Privacy Policy may be updated periodically. The date of the last modification is noted at the top of the document. Continued use of the game after changes are published constitutes acceptance of those changes.
 
-### 9. Data Security
-We take the security of your data seriously. While we strive to use commercially acceptable means to protect your personal information, remember that no method of transmission over the internet is 100% secure.
-
-### 10. Contact Information
-If you have any questions about this Privacy Policy, your data, or if you wish to exercise your right to access or delete your personal information, please contact us at:
+### 9. Contact Information
+If you have any questions about this Privacy Policy:
 
 Email: adrian.tomoiaga12345@gmail.com
 
