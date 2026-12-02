@@ -94,8 +94,6 @@ const map = document.getElementById('map');
 const highlight = document.getElementById("selection-highlight");
 const zoomTrack = document.getElementById('zoom-track');
 const zoomDot = document.getElementById('zoom-dot');
-const musicBtn = document.getElementById('music-toggle');
-const floatBtn = document.getElementById('float-toggle');
 const minimapCanvas = document.getElementById('minimap');
 const mCtx = minimapCanvas.getContext('2d');
 const DEFAULT_KEY_BINDINGS = [
@@ -170,10 +168,10 @@ window.addEventListener('keydown', (e) => {
     if (pageB && !pageB.ctrl && key === pageB.key) { switchPage(currentPage === 1 ? 2 : 1); return; }
 
     const musicB = get('music');
-    if (musicB && !musicB.ctrl && key === musicB.key) { openMusicPopup(); return; }
+    if (musicB && !musicB.ctrl && key === musicB.key) { openAudioSettings(); return; }
 
     const floatB = get('float');
-    if (floatB && !floatB.ctrl && key === floatB.key) { openFloatPopup(); return; }
+    if (floatB && !floatB.ctrl && key === floatB.key) { openIslandSettings(); return; }
 });
 
 function openKeyBindingsPopup() {
@@ -362,47 +360,29 @@ function applyGUITheme(climateMode) {
     if (saveBtn) saveBtn.src = folder + 'save.png';
     if (undoBtn) undoBtn.src = folder + 'undo.png';
     if (redoBtn) redoBtn.src = folder + 'redo.png';
-    musicBtn.src = folder + (isMusicPlaying ? 'bgoff.png' : 'bgon.png');
-    floatBtn.src = folder + (isFloating ? 'floaton.png' : 'floatoff.png');
-
     currentGUITheme = climateMode;
 }
 
 function toggleMusic() {
     isMusicPlaying = !isMusicPlaying;
     const folder = getGUIFolder(currentGUITheme);
-    musicBtn.src = isMusicPlaying ? folder + 'bgoff.png' : folder + 'bgon.png';
     if (isMusicPlaying) bgMusic.play(); else bgMusic.pause();
-    _syncMusicPopupSwitch();
+    _syncBackgroundAudioSwitch();
 }
 
-function openMusicPopup() {
-    const overlay = document.getElementById('music-popup-overlay');
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('popup-visible')));
-    hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
-    _syncMusicPopupSwitch();
-    const track = document.getElementById('music-volume-track');
-    if (track && !track._volumeInited) _initVolumeBar();
-    else { const dot = document.getElementById('music-volume-dot'); if (dot) dot.style.left = (_musicVolume * 100) + '%'; }
+function openAudioSettings() {
+    openSettingsPopup();
+    switchSettingsCategory('audio');
 }
 
-function closeMusicPopup() {
-    const overlay = document.getElementById('music-popup-overlay');
-    overlay.classList.remove('popup-visible');
-    pclsSound.currentTime = 0; pclsSound.play().catch(e => {});
-    setTimeout(() => { overlay.style.display = 'none'; }, 300);
-}
-
-function toggleBgMusicFromPopup() {
+function toggleBackgroundAudio() {
     isMusicPlaying = !isMusicPlaying;
     const folder = getGUIFolder(currentGUITheme);
-    musicBtn.src = isMusicPlaying ? folder + 'bgoff.png' : folder + 'bgon.png';
     if (isMusicPlaying) bgMusic.play(); else bgMusic.pause();
-    _syncMusicPopupSwitch();
+    _syncBackgroundAudioSwitch();
 }
 
-function _syncMusicPopupSwitch() {
+function _syncBackgroundAudioSwitch() {
     const sw = document.getElementById('bg-music-px-switch');
     if (!sw) return;
     sw.classList.toggle('on', isMusicPlaying);
@@ -502,28 +482,36 @@ function _initFloatSpeedBar() {
 
 
 let currentFloatMode = 'off';
+function openIslandSettings() {
+    openSettingsPopup();
+    switchSettingsCategory('island');
+}
+function _isIslandMotionVisible() {
+    const overlay = document.getElementById('settings-popup-overlay');
+    const panel = document.querySelector('#settings-content [data-panel="island"]');
+    return !!(overlay && overlay.classList.contains('popup-visible') &&
+        panel && panel.classList.contains('active'));
+}
 
-function openFloatPopup() {
-    const overlay = document.getElementById('float-popup-overlay');
-    if (!overlay) return;
-    _syncFloatPopupCards();
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('popup-visible')));
-    const track = document.getElementById('float-speed-track');
-    if (track && !track._floatSpeedInited) _initFloatSpeedBar();
-    else { const dot = document.getElementById('float-speed-dot'); if (dot) dot.style.left = (_floatSpeed * 100) + '%'; }
-    setTimeout(_startFloatPreview, 60);
-    hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
-}
-function closeFloatPopup() {
-    const overlay = document.getElementById('float-popup-overlay');
-    if (!overlay) return;
-    overlay.classList.remove('popup-visible');
+function syncSettingsMedia(panelName) {
     _stopFloatPreview();
-    setTimeout(() => { overlay.style.display = 'none'; }, 300);
-    hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
+    if (panelName === 'island') {
+        _syncIslandMotionCards();
+        const track = document.getElementById('float-speed-track');
+        if (track && !track._floatSpeedInited) _initFloatSpeedBar();
+        const dot = document.getElementById('float-speed-dot');
+        if (dot) dot.style.left = (_floatSpeed * 100) + '%';
+        if (_isIslandMotionVisible()) _startFloatPreview();
+    } else if (panelName === 'audio') {
+        _syncBackgroundAudioSwitch();
+        const track = document.getElementById('music-volume-track');
+        if (track && !track._volumeInited) _initVolumeBar();
+        const dot = document.getElementById('music-volume-dot');
+        if (dot) dot.style.left = (_musicVolume * 100) + '%';
+    }
 }
-function _syncFloatPopupCards() {
+
+function _syncIslandMotionCards() {
     ['off','updown','leftright','spin','jiggle'].forEach(id => {
         const card = document.getElementById('fmode-' + id);
         if (card) card.classList.toggle('active', currentFloatMode === id);
@@ -600,7 +588,7 @@ function _drawFloatPreviewIsland(ctx, W, H, offsetX, offsetY, angle) {
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fillRect(0, 0, W, 18);
     ctx.fillStyle = '#ffdf80';
-    ctx.font = '7px "Press Start 2P", monospace';
+    ctx.font = '11px "Roboto", sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     const modeLabels = { off: 'OFF', updown: 'UP-DOWN', leftright: 'LEFT-RIGHT', spin: 'SPIN', jiggle: 'JIGGLE' };
@@ -619,11 +607,10 @@ function _startFloatPreview() {
     if (!cv) return;
     const W = cv.width, H = cv.height;
     const ctx = cv.getContext('2d');
-    ctx.font = '7px "Press Start 2P", monospace';
+    ctx.font = '11px "Roboto", sans-serif';
 
     function tick(ts) {
-        if (!document.getElementById('float-popup-overlay') ||
-            document.getElementById('float-popup-overlay').style.display === 'none') {
+        if (!_isIslandMotionVisible()) {
             _floatPrevAnim = null; return;
         }
         _floatPrevT = ts / 1000;
@@ -664,9 +651,8 @@ function setFloatMode(mode) {
     else if (mode === 'jiggle')    map.classList.add('floating-island-jiggle');
     if (isFloating) _applyFloatAnimationDuration();
     const folder = getGUIFolder(currentGUITheme);
-    floatBtn.src = isFloating ? folder + 'floaton.png' : folder + 'floatoff.png';
-    _syncFloatPopupCards();
-    if (_floatPrevAnim !== null || document.getElementById('float-popup-overlay')?.style.display !== 'none') {
+    _syncIslandMotionCards();
+    if (_isIslandMotionVisible()) {
         _startFloatPreview();
     }
     hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
@@ -674,7 +660,7 @@ function setFloatMode(mode) {
 }
 function toggleFloat() {
     if (currentFloatMode === 'off') {
-        openFloatPopup();
+        openIslandSettings();
     } else {
         setFloatMode('off');
     }
@@ -1228,15 +1214,24 @@ function updateMinimap() {
     });
 }
 
+let _toastTimer = null;
 function showToast(msg, iconSrc) {
     const toast = document.getElementById('save-toast');
+    if (!toast) return;
+    clearTimeout(_toastTimer);
+    toast.replaceChildren();
     if (iconSrc) {
-        toast.innerHTML = '<img src="' + iconSrc + '" style="width:14px;height:14px;image-rendering:pixelated;vertical-align:middle;margin-right:6px;">' + msg;
-    } else {
-        toast.innerText = msg;
+        const icon = document.createElement('img');
+        icon.src = iconSrc;
+        icon.alt = '';
+        icon.className = 'md3-toast-icon';
+        toast.appendChild(icon);
     }
+    const label = document.createElement('span');
+    label.textContent = String(msg);
+    toast.appendChild(label);
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2500);
+    _toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
 }
 
 const ASSET_MAP = [
@@ -2136,8 +2131,8 @@ function closeConfirmDelete() {
 
 function closeAllPopups() {
     const ALL_POPUP_IDS = [
-        'confirm-delete-overlay', 'save-popup-overlay', 'music-popup-overlay',
-        'float-popup-overlay', 'settings-popup-overlay', 'gui-settings-overlay', 'grid-res-overlay',
+        'confirm-delete-overlay', 'save-popup-overlay', 
+         'settings-popup-overlay', 'gui-settings-overlay', 'grid-res-overlay',
         'graphics-settings-overlay', 'about-popup-overlay', 'qr-popup-overlay',
         'block-search-overlay', 'island-biome-overlay', 'mountain-biome-overlay',
         'pointer-settings-overlay', 'fill-overlay', 'welcome-overlay',
@@ -2923,8 +2918,8 @@ window.onload = () => {
             '#welcome-overlay',
             '#save-popup-overlay',
             '#settings-popup-overlay',
-            '#float-popup-overlay',
-            '#music-popup-overlay',
+            
+            
             '#embed-popup-overlay',
             '#confirm-delete-overlay',
             '#load-popup-overlay',
@@ -3478,6 +3473,8 @@ function openSettingsPopup() {
     requestAnimationFrame(() => requestAnimationFrame(() => {
         overlay.classList.add('popup-visible');
         renderLangButtons();
+        const active = document.querySelector('#settings-content .settings-category-panel.active');
+        syncSettingsMedia(active ? active.dataset.panel : 'island');
     }));
     refreshShapeGrid();
     hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
@@ -3538,6 +3535,7 @@ window.addEventListener('langChanged', () => {
     }
 });
 function closeSettingsPopup() {
+    _stopFloatPreview();
     const overlay = document.getElementById('settings-popup-overlay');
     overlay.classList.remove('popup-visible');
     pclsSound.currentTime = 0; pclsSound.play().catch(e => {});
@@ -3803,10 +3801,10 @@ function openBlockSearch() {
     overlay.style.display = 'flex';
     wrapper.style.display = 'block';
     popup.style.display   = 'flex';
-    requestAnimationFrame(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
         overlay.classList.add('popup-visible');
         wrapper.classList.add('popup-visible');
-    });
+    }));
     buildBlockSearchMenu();
     hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {});
     setTimeout(() => {
@@ -3939,7 +3937,6 @@ document.addEventListener('keydown', (e) => {
         }
         closeIslandBiomePopup();
         closeMountainBiomePopup();
-        closeMusicPopup();
     }
 });
 
@@ -3952,7 +3949,7 @@ document.addEventListener('keydown', (e) => {
         'select', 'label',
         '.slot', '.zoom-btn', '.zoom-step-btn', '.terraform-h-btn',
         '.btn-welcome-ok', '.btn-cancel-del', '.btn-confirm-del',
-        '#save-btn', '#undo-btn', '#redo-btn', '#float-toggle', '#music-toggle',
+        '#save-btn', '#undo-btn', '#redo-btn', 
         '#welcome-close-btn', '#popup-close-btn', '#qr-close-btn',
         '#block-search-close-btn', '#fill-panel-close-btn', '#fill-selected-btn',
         '#zoom-dot', '#zoom-track', '#btn-next-page', '#btn-prev-page',
@@ -4723,102 +4720,79 @@ function togglePresentationMode() {
 function _getRadialItems() {
     const t = window.LangManager ? window.LangManager.t.bind(window.LangManager) : (k) => k;
     return [
-        { icon: '', label: t('radial.brush_size').split('|'),   action: 'brush'        },
-        { icon: '', label: t('radial.mirror_mode').split('|'),  action: 'mirror'       },
-        { icon: '', label: t('radial.grid_overlay').split('|'), action: 'grid'         },
-        { icon: '', label: t('radial.settings').split('|'),     action: 'settings'     },
-        { icon: '', label: t('radial.present_mode').split('|'), action: 'presentation' },
-        { icon: '', label: t('radial.magic_wand').split('|'),   action: 'magic_wand'   },
-        { icon: '', label: t('radial.terraform').split('|'),    action: 'terraform'    },
-        { icon: '', label: t('radial.line_tool').split('|'),    action: 'line_tool'    },
-        { icon: '', label: t('radial.circle_tool').split('|'), action: 'circle_tool'  },
+        { icon: 'brush', label: t('radial.brush_size').split('|'),   action: 'brush'        },
+        { icon: 'flip', label: t('radial.mirror_mode').split('|'),  action: 'mirror'       },
+        { icon: 'grid_on', label: t('radial.grid_overlay').split('|'), action: 'grid'         },
+        { icon: 'settings', label: t('radial.settings').split('|'),     action: 'settings'     },
+        { icon: 'slideshow', label: t('radial.present_mode').split('|'), action: 'presentation' },
+        { icon: 'auto_fix_high', label: t('radial.magic_wand').split('|'),   action: 'magic_wand'   },
+        { icon: 'landscape', label: t('radial.terraform').split('|'),    action: 'terraform'    },
+        { icon: 'horizontal_rule', label: t('radial.line_tool').split('|'),    action: 'line_tool'    },
+        { icon: 'circle', label: t('radial.circle_tool').split('|'), action: 'circle_tool'  },
     ];
 }
 
 function _getThemeColor(varName, fallback) {
     return getComputedStyle(document.body).getPropertyValue(varName).trim() || fallback;
 }
+
 function _buildRadialSVG(hovIdx) {
-    const svg    = document.getElementById('radial-svg');
+    const svg = document.getElementById('radial-svg');
     const labels = document.getElementById('radial-labels');
     if (!svg || !labels) return;
     labels.innerHTML = '';
-    const clrBg     = _getThemeColor('--gui-bg-dark',  '#1e1006');
-    const clrBorder = _getThemeColor('--gui-border',   '#4a2808');
-    const clrAccent = _getThemeColor('--gui-accent',   '#ffdf80');
-    const clrActive = _getThemeColor('--gui-active',   '#6b4726');
-    const clrAccBrd = _getThemeColor('--gui-shadow',   '#b8860b');
-
+    const items = _getRadialItems();
     const cx = 150, cy = 150, outerR = 128, innerR = 60;
-    const n = _getRadialItems().length;
-    const gapDeg = 8;
-    const sliceDeg = 360 / n - gapDeg;
-    const PX = 4;
-    let rects = '';
-
-    for (let i = 0; i < n; i++) {
-        const startDeg = i * (360 / n) - 90 + gapDeg / 2;
-        const hov = i === hovIdx;
-        const gridActive = _getRadialItems()[i].action === 'grid' && gridOverlayEnabled;
-        const presActive = _getRadialItems()[i].action === 'presentation' && _presentationMode;
-        const toolActive = ['magic_wand','terraform','line_tool','circle_tool'].includes(_getRadialItems()[i].action) && window._activeRadialTool === _getRadialItems()[i].action;
-        const fill   = hov ? clrAccent : (gridActive || presActive || toolActive ? clrActive : clrBg);
-        const border = hov ? clrAccBrd : clrBorder;
-
-        const steps = 72;
-        for (let s = 0; s <= steps; s++) {
-            const deg = startDeg + s * (sliceDeg / steps);
-            const rad = deg * Math.PI / 180;
-            const radSteps = Math.ceil((outerR - innerR) / PX);
-            for (let r = 0; r < radSteps; r++) {
-                const radius = innerR + r * PX + PX / 2;
-                const px = cx + Math.cos(rad) * radius;
-                const py = cy + Math.sin(rad) * radius;
-                const sx = Math.round((px - PX / 2) / PX) * PX;
-                const sy = Math.round((py - PX / 2) / PX) * PX;
-                rects += `<rect x="${sx}" y="${sy}" width="${PX}" height="${PX}" fill="${fill}"/>`;
-            }
-        }
-        for (let s = 0; s <= steps; s++) {
-            const deg = startDeg + s * (sliceDeg / steps);
-            const rad = deg * Math.PI / 180;
-            for (const R of [outerR, innerR]) {
-                const px = cx + Math.cos(rad) * R;
-                const py = cy + Math.sin(rad) * R;
-                const sx = Math.round((px - PX / 2) / PX) * PX;
-                const sy = Math.round((py - PX / 2) / PX) * PX;
-                rects += `<rect x="${sx}" y="${sy}" width="${PX}" height="${PX}" fill="${border}"/>`;
-            }
-        }
-        const midRad = (startDeg + sliceDeg / 2) * Math.PI / 180;
-        const lr = (outerR + innerR) / 2;
-        const lx = cx + Math.cos(midRad) * lr;
-        const ly = cy + Math.sin(midRad) * lr;
-
-        const el = document.createElement('div');
-        let labelClass = 'radial-label';
-        if (hov) labelClass += ' radial-label-hov';
-        else if (gridActive || presActive || toolActive) labelClass += ' radial-label-active';
-        el.className = labelClass;
-        el.style.cssText = `left:${lx}px;top:${ly}px;`;
-
-        const ico = document.createElement('span');
-        ico.className = 'radial-ico';
-        ico.textContent = _getRadialItems()[i].icon;
-        el.appendChild(ico);
-        _getRadialItems()[i].label.forEach(line => {
-            const s = document.createElement('span');
-            s.style.display = 'block';
-            s.textContent = line;
-            el.appendChild(s);
+    const clrBg = _getThemeColor('--md-surface', '#FFFFFF');
+    const clrBorder = _getThemeColor('--md-outline-variant', '#EFE4D6');
+    const clrAccent = _getThemeColor('--md-primary', '#C6551D');
+    const clrActive = _getThemeColor('--md-primary-container', '#FFDBC2');
+    const clrHover = _getThemeColor('--md-surface-container-high', '#F8EBE1');
+    const point = (r, deg) => {
+        const a = deg * Math.PI / 180;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+    let paths = '';
+    items.forEach((item, i) => {
+        const start = i * (360 / items.length) - 90 + 4;
+        const end = (i + 1) * (360 / items.length) - 90 - 4;
+        const hovered = i === hovIdx;
+        const active = (item.action === 'grid' && gridOverlayEnabled) ||
+            (item.action === 'presentation' && _presentationMode) ||
+            item.action === window._activeRadialTool;
+        const a = point(outerR, start), b = point(outerR, end);
+        const d = point(innerR, end), e = point(innerR, start);
+        const fill = active ? clrActive : hovered ? clrHover : clrBg;
+        const border = hovered || active ? clrAccent : clrBorder;
+        paths += '<path data-action="' + item.action + '" d="M ' + a.join(' ') +
+            ' A ' + outerR + ' ' + outerR + ' 0 0 1 ' + b.join(' ') +
+            ' L ' + d.join(' ') + ' A ' + innerR + ' ' + innerR +
+            ' 0 0 0 ' + e.join(' ') + ' Z" fill="' + fill +
+            '" stroke="' + border + '" stroke-width="' + (active ? 2 : 1) +
+            '" stroke-linejoin="round"/>';
+        const mid = point((outerR + innerR) / 2, (start + end) / 2);
+        const label = document.createElement('div');
+        label.className = 'radial-label' + (hovered ? ' radial-label-hov' : '') +
+            (active ? ' radial-label-active' : '');
+        label.style.cssText = 'left:' + mid[0] + 'px;top:' + mid[1] + 'px;';
+        const icon = document.createElement('span');
+        icon.className = 'radial-ico material-symbols-rounded';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = item.icon;
+        label.appendChild(icon);
+        item.label.forEach(text => {
+            const line = document.createElement('span');
+            line.style.display = 'block';
+            line.textContent = text;
+            label.appendChild(line);
         });
-        labels.appendChild(el);
-    }
-    const dotSize = 6;
-    rects += `<rect x="${cx - dotSize}" y="${cy - 1}" width="${dotSize * 2}" height="2" fill="${clrAccent}"/>`;
-    rects += `<rect x="${cx - 1}" y="${cy - dotSize}" width="2" height="${dotSize * 2}" fill="${clrAccent}"/>`;
-
-    svg.innerHTML = rects;
+        labels.appendChild(label);
+    });
+    paths += '<circle cx="150" cy="150" r="43" fill="' + clrBg +
+        '" stroke="' + clrBorder + '" stroke-width="1"/>';
+    paths += '<path d="M 143 150 H 157 M 150 143 V 157" stroke="' +
+        clrAccent + '" stroke-width="2" stroke-linecap="round"/>';
+    svg.innerHTML = paths;
 }
 
 function _getRadialHovered(mx, my) {
@@ -5182,7 +5156,7 @@ function _drawBrushPreview() {
     const G = 11;
     const cw = W / G, ch = H / G;
     const center = Math.floor(G / 2);
-    ctx.strokeStyle = '#3a1e08'; ctx.lineWidth = 0.5;
+    ctx.strokeStyle = _getThemeColor('--md-outline', '#E6D8C8'); ctx.lineWidth = 0.5;
     for (let i = 0; i <= G; i++) {
         ctx.beginPath(); ctx.moveTo(i * cw, 0); ctx.lineTo(i * cw, H); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, i * ch); ctx.lineTo(W, i * ch); ctx.stroke();
@@ -5191,11 +5165,11 @@ function _drawBrushPreview() {
         for (let dx = 0; dx < _currentBrushSize; dx++) {
             const gx = center + dx, gy = center + dy;
             if (gx < 0 || gx >= G || gy < 0 || gy >= G) continue;
-            ctx.fillStyle = (dx === 0 && dy === 0) ? '#ffdf80' : '#8b5e34';
+            ctx.fillStyle = (dx === 0 && dy === 0) ? _getThemeColor('--md-primary', '#C6551D') : _getThemeColor('--md-primary-container', '#FFDBC2');
             ctx.fillRect(gx * cw + 1, gy * ch + 1, cw - 2, ch - 2);
         }
     }
-    ctx.strokeStyle = 'rgba(255,223,128,0.5)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = _getThemeColor('--md-primary', '#C6551D'); ctx.lineWidth = 1.5;
     if (_currentMirrorMode === 'x' || _currentMirrorMode === 'xy') {
         const mx = (G / 2) * cw;
         ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke();
@@ -5943,124 +5917,4 @@ function deleteSlot(idx) {
     else document.addEventListener('DOMContentLoaded', ()=>setTimeout(window._refreshPointerPreviews, 600));
 })();
 
-(function() {
-    const TIPS_KEY = 'ii_tips_seen';
-    const TIPS_HIDDEN_KEY = 'ii_tips_hidden';
-    const TIPS = {
-        'save-btn':       '',
-        'undo-btn':       '',
-        'redo-btn':       '',
-        'float-toggle':   '',
-        'music-toggle':   '',
-        'zoom-ui':        '',
-        'minimap-container': '',
-        'settings-popup': '',
-        'achievements-popup-overlay':'',
-        'float-popup':    '',
-        'music-popup':    '',
-    };
-    function isHidden() {
-        return localStorage.getItem(TIPS_HIDDEN_KEY) === '1';
-    }
-    function markSeen(id) {
-        try {
-            const seen = JSON.parse(localStorage.getItem(TIPS_KEY) || '{}');
-            seen[id] = 1;
-            localStorage.setItem(TIPS_KEY, JSON.stringify(seen));
-        } catch(_) {}
-    }
-    function isSeen(id) {
-        try {
-            const seen = JSON.parse(localStorage.getItem(TIPS_KEY) || '{}');
-            return !!seen[id];
-        } catch(_) { return false; }
-    }
-    function allSeen() {
-        return Object.keys(TIPS).every(id => isSeen(id));
-    }
-    function updateCloseTipsBtn() {
-        const btn = document.getElementById('close-tips-btn');
-        if (!btn) return;
-        const hide = isHidden() || allSeen();
-        btn.style.display = hide ? 'none' : '';
-    }
-    function showTip(anchorId, text) {
-        if (isHidden() || isSeen(anchorId)) return;
-        const existing = document.getElementById('tip-' + anchorId);
-        if (existing) existing.remove();
-        const anchor = document.getElementById(anchorId);
-        if (!anchor) { markSeen(anchorId); updateCloseTipsBtn(); return; }
-        const bubble = document.createElement('div');
-        bubble.className = 'tip-bubble';
-        bubble.id = 'tip-' + anchorId;
-        bubble.textContent = text;
-        bubble.innerHTML = '<span style="color:var(--gui-accent,#ffdf80);font-size:9px;margin-right:4px;"></span>' + text;
-        const rect = anchor.getBoundingClientRect();
-        bubble.style.cssText = `
-            position:fixed;
-            top:${rect.bottom + 6}px;
-            left:${rect.left + rect.width/2}px;
-            transform:translateX(-50%);
-            pointer-events:none;
-        `;
-        document.body.appendChild(bubble);
-        const dismiss = () => {
-            markSeen(anchorId);
-            bubble.remove();
-            updateCloseTipsBtn();
-            anchor.removeEventListener('click', dismiss);
-            anchor.removeEventListener('mousedown', dismiss);
-        };
-        anchor.addEventListener('click', dismiss, {once: true});
-        anchor.addEventListener('mousedown', dismiss, {once: true});
-        setTimeout(dismiss, 5000);
-    }
-    const hooks = [
-        { fn: 'openSavePopup',         id: 'save-btn',                  tip: TIPS['save-btn'] },
-        { fn: 'openFloatPopup',         id: 'float-toggle',              tip: TIPS['float-toggle'] },
-        { fn: 'openMusicPopup',         id: 'music-toggle',              tip: TIPS['music-toggle'] },
-        { fn: 'openSettingsPopup',      id: 'settings-popup',            tip: TIPS['settings-popup'] },
-        { fn: 'openAchievementsPopup',  id: 'achievements-popup-overlay',tip: TIPS['achievements-popup-overlay'] },
-    ];
-    hooks.forEach(({fn, id, tip}) => {
-        const orig = window[fn];
-        window[fn] = function() {
-            const ret = orig ? orig.apply(this, arguments) : undefined;
-            const anchorMap = {
-                'save-btn': 'save-btn',
-                'float-toggle': 'float-toggle',
-                'music-toggle': 'music-toggle',
-                'settings-popup': 'save-btn',
-                'achievements-popup-overlay': 'save-btn',
-            };
-            showTip(anchorMap[id] || 'save-btn', tip);
-            return ret;
-        };
-    });
-    document.addEventListener('DOMContentLoaded', () => {
-        const dockTips = [
-            { id: 'save-btn',     tip: TIPS['save-btn'] },
-            { id: 'undo-btn',     tip: TIPS['undo-btn'] },
-            { id: 'redo-btn',     tip: TIPS['redo-btn'] },
-            { id: 'float-toggle', tip: TIPS['float-toggle'] },
-            { id: 'music-toggle', tip: TIPS['music-toggle'] },
-            { id: 'zoom-ui',      tip: TIPS['zoom-ui'] },
-            { id: 'minimap-container', tip: TIPS['minimap-container'] },
-        ];
 
-        dockTips.forEach(({id, tip}) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('mouseenter', () => showTip(id, tip), {passive: true});
-        });
-        updateCloseTipsBtn();
-    });
-    window._closeTips = function() {
-        localStorage.setItem(TIPS_HIDDEN_KEY, '1');
-        document.querySelectorAll('.tip-bubble').forEach(b => b.remove());
-        updateCloseTipsBtn();
-        if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(()=>{}); }
-    };
-    const origShowTip = showTip;
-    window._showTip = showTip;
-})();

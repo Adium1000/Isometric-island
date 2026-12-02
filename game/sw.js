@@ -11,7 +11,7 @@
 // This cache all the images and lazy loading all the music 
 // and Assets
 // ==========================================================
-const CACHE_NAME = 'material-island-v3';
+const CACHE_NAME = 'material-island-settings-audio-motion-v6';
 const PRECACHE_ASSETS = [
     './',
     './index.html',

@@ -30,6 +30,7 @@ window.__LANG_DATA__['ro'] = {
 
   //settings popup
   settings: {
+    section_audio: 'Audio',
     title: 'SETĂRI',
     section_shaping: 'MODELARE INSULĂ:',
     size_label: 'DIMENSIUNE:',
@@ -157,7 +158,6 @@ window.__LANG_DATA__['ro'] = {
   qr: {
     title: 'COD QR',
     subtitle: 'Scanează pentru a-ți distribui insula!',
-    hint: 'Scanează cu orice aplicație QR pentru a încărca insula',
   },
 
   //block search
@@ -282,8 +282,8 @@ window.__LANG_DATA__['ro'] = {
       grid: 'Grilă',
       eraser: 'Radieră',
       page: 'Schimbă pagina',
-      music: 'Muzică',
-      float: 'Plutire',
+      music: 'Setări audio',
+      float: 'Setări animație insulă',
     },
   },
 
@@ -302,8 +302,8 @@ window.__LANG_DATA__['ro'] = {
     title: 'MĂRIME PENSULĂ',
   },
 
-  //float popup
-  float_popup: {
+  // Grupul animatiei insulei din Settings
+  island_motion: {
     title: 'MOD PLUTIRE',
     off: 'Oprit',
     updown: 'Sus/Jos',
@@ -313,8 +313,8 @@ window.__LANG_DATA__['ro'] = {
     speed_label: 'Viteză',
   },
 
-  //music popup
-  music_popup: {
+  // Categoria Audio din Settings
+  audio: {
     title: 'MUZICĂ',
     bg_music: 'Muzică de fundal',
     volume_label: 'Volum',
@@ -390,27 +390,10 @@ window.__LANG_DATA__['ro'] = {
     steps: {
       hotbar:   { title: 'Hotbar',           text: 'Aceasta este bara de blocuri! Apasă pe orice bloc pentru a-l selecta, apoi dă click pe insulă pentru a-l plasa. Folosește săgețile pentru mai multe blocuri.' },
       zoom:     { title: 'Zoom Bar',          text: 'Folosește Zoom Bar-ul pentru a mări sau micșora vederea insulei. Apasă + sau − sau trage dot-ul.' },
-      music:    { title: 'Meniu Muzică',      text: 'Pictograma muzicii deschide meniul Music! Poți asculta un playlist Spotify sau activa/dezactiva muzica de fundal. Apasă butonul de mai jos!', action: 'Deschide Muzica' },
-      float:    { title: 'Float Mode',        text: 'Butonul Float face insula să plutească și să se anime! Deschide-l pentru a alege un preset și o viteză.', action: 'Deschide Float' },
       radial:   { title: 'Radial Menu',       text: 'Click dreapta (sau apăsare lungă pe mobil) oriunde pe insulă deschide Radial Menu — acces rapid la Brush, Mirror, Undo și mai mult!', action: 'Deschide Radial Menu' },
       save:     { title: 'Meniu File',        text: 'Pictograma de salvare deschide meniul File complet: salvezi insula, încarci coduri, gestionezi slot-uri, schimbi setări și multe altele!', action: 'Deschide File' },
       done:     { title: 'Ești gata!',        text: 'Acum știi tot ce trebuie! Construiește-ți insula, experimentează cu blocuri și salvează-ți creațiile. Mult succes! 🏝️' },
     },
-  },
-
-  //help info cards (? button)
-  help: {
-    save:         { title: 'Fișier',                   text: 'Salvare, încărcare, export, setări și opțiuni de distracție se găsesc aici.' },
-    settings:     { title: 'Setări',                   text: 'Meniul Setări îți permite să schimbi preferințele și setările insulei.' },
-    legal:        { title: 'Documente legale și tutorial', text: 'Aici poți vedea documentele legale folosite de acest joc.' },
-    graphics:     { title: 'Grafică',                  text: 'Modifică grafica și fă jocul să ruleze mai lin dacă nu o face.' },
-    pointer:      { title: 'Pointer',                  text: 'Configurează opțiunile pointerului și comportamentul acestuia după preferință.' },
-    gui:          { title: 'Temă interfață',            text: 'Schimbă culoarea accent a interfeței între maro/albastru/verde sau las-o să se schimbe automat.' },
-    keybindings:  { title: 'Taste rapide',              text: 'Personalizează tastele de scurtătură după preferință, poți oricând reveni la implicit.' },
-    achievements: { title: 'Realizări',                text: 'Explorează jocul și deblochează realizări amuzante, urmărește progresul pe bara de mai sus.' },
-    float:        { title: 'Mod Plutire',              text: 'Fă insula să plutească folosind presetările, nu uita să schimbi viteza.' },
-    music:        { title: 'Muzică',                   text: 'Ascultă zgomot de fundal sau un playlist special Spotify creat pentru constructori de insule, ca tine!' },
-    save_slots:   { title: 'Sloturi salvare',          text: 'Poți salva până la 3 insule în stocarea locală a browserului, foarte util pentru schițe.' },
   },
 
   //toast messages

@@ -34,6 +34,7 @@ window.__LANG_DATA__['en'] = {
 
   //settings popup
   settings: {
+    section_audio: 'Audio',
     title: 'SETTINGS',
     section_shaping: 'ISLAND SHAPING:',
     size_label: 'SIZE:',
@@ -161,7 +162,6 @@ window.__LANG_DATA__['en'] = {
   qr: {
     title: 'QR CODE',
     subtitle: 'Scan to share your island!',
-    hint: 'Scan with any QR app to load your island code',
   },
 
   //block search
@@ -286,8 +286,8 @@ window.__LANG_DATA__['en'] = {
       grid: 'Grid Overlay',
       eraser: 'Eraser',
       page: 'Switch Page',
-      music: 'Music',
-      float: 'Float Mode',
+      music: 'Audio Settings',
+      float: 'Island Animation Settings',
     },
   },
 
@@ -306,8 +306,8 @@ window.__LANG_DATA__['en'] = {
     title: 'BRUSH SIZE',
   },
 
-  //float popup
-  float_popup: {
+  // Grupul animatiei insulei din Settings
+  island_motion: {
     title: 'FLOAT MODE',
     off: 'Off',
     updown: 'Up/Down',
@@ -317,8 +317,8 @@ window.__LANG_DATA__['en'] = {
     speed_label: 'Speed',
   },
 
-  //music popup 
-  music_popup: {
+  // Categoria Audio din Settings 
+  audio: {
     title: 'MUSIC',
     bg_music: 'Background Music',
     volume_label: 'Volume',
@@ -394,29 +394,12 @@ window.__LANG_DATA__['en'] = {
     steps: {
       hotbar:     { title: 'Hotbar',        text: 'This is the block bar! Click any block to select it, then click on the island to place it. Use the arrows for more blocks.' },
       zoom:       { title: 'Zoom Bar',       text: 'Use the Zoom Bar to zoom in or out of the island view. Press + or − or drag the dot.' },
-      music:      { title: 'Music Menu',     text: 'The music icon opens the Music menu! You can listen to a Spotify playlist or toggle background music. Press the button below!', action: 'Open Music' },
-      float:      { title: 'Float Mode',     text: 'The Float button makes the island float and animate! Open it to choose a preset and speed.', action: 'Open Float' },
       radial:     { title: 'Radial Menu',    text: 'Right-click (or long-press on mobile) anywhere on the island to open the Radial Menu — quick access to Brush, Mirror, Undo and more!', action: 'Open Radial Menu' },
       save:       { title: 'File Menu',      text: 'The save icon opens the full File menu: save your island, load codes, manage slots, change settings and much more!', action: 'Open File' },
       done:       { title: 'You\'re ready!', text: 'Now you know everything you need! Build your island, experiment with blocks and save your creations. Good luck! 🏝️' },
     },
   },
 
-  //help info cards (? button)
-  help: {
-    file:         { title: 'File',              text: 'Save, Load, Export, Change settings and Fun options are here' },
-    save:         { title: 'File',              text: 'Save, Load, Export, Change settings and Fun options are here' },
-    settings:     { title: 'Settings',          text: 'Settings Menu lets you change preferences and island settings.' },
-    legal:        { title: 'Legal docs and tutorial', text: 'Here you can see the legal docs this game uses.' },
-    graphics:     { title: 'Graphics',          text: 'Change graphics and make the game run smoother if it does not.' },
-    pointer:      { title: 'Pointer',           text: 'Configure the pointer options and its behaviour as you like.' },
-    gui:          { title: 'GUI Theme',         text: 'Change the GUI accent color between brown/blue/green or let it change automatically.' },
-    keybindings:  { title: 'Key Bindings',      text: 'Customize shortcut keys as you like using this menu, you can always go back to default if you change your mind.' },
-    achievements: { title: 'Achievements',      text: 'Explore the game and unlock silly achievements, see your progress on the bar.' },
-    float:        { title: 'Float Mode',        text: "Make your island float using the presets, don't forget to change the speed." },
-    music:        { title: 'Music',             text: 'Listen to background noise or a special Spotify Playlist designed for island builders, just like you!.' },
-    save_slots:   { title: 'Save Slots',        text: "You can save up to 3 islands in your browser's local storage by using this menu, very helpful for sketches." },
-  },
   toast: {
     saved: 'Successfully Saved!',
     copied_clipboard: 'Successfully Copied!',

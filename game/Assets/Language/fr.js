@@ -32,6 +32,7 @@ window.__LANG_DATA__['fr'] = {
 
   //settings popup
   settings: {
+    section_audio: 'Audio',
     title: 'PARAMÈTRES',
     section_shaping: 'FORME DE L\'ÎLE :',
     size_label: 'TAILLE :',
@@ -158,7 +159,6 @@ window.__LANG_DATA__['fr'] = {
   qr: {
     title: 'QR CODE',
     subtitle: 'Scannez pour partager votre île !',
-    hint: 'Scannez avec n\'importe quelle application QR pour charger le code de votre île',
   },
 
   //block search
@@ -283,8 +283,8 @@ window.__LANG_DATA__['fr'] = {
       grid: 'Grille superposée',
       eraser: 'Gomme',
       page: 'Changer de page',
-      music: 'Musique',
-      float: 'Mode flottant',
+      music: 'Paramètres audio',
+      float: 'Animation de l’île',
     },
   },
 
@@ -303,8 +303,8 @@ window.__LANG_DATA__['fr'] = {
     title: 'TAILLE DU PINCEAU',
   },
 
-  //float popup
-  float_popup: {
+  // Grupul animatiei insulei din Settings
+  island_motion: {
     title: 'MODE FLOTTANT',
     off: 'Désactivé',
     updown: 'Haut/Bas',
@@ -314,8 +314,8 @@ window.__LANG_DATA__['fr'] = {
     speed_label: 'Vitesse',
   },
 
-  //music popup
-  music_popup: {
+  // Categoria Audio din Settings
+  audio: {
     title: 'MUSIQUE',
     bg_music: 'Musique de fond',
     volume_label: 'Volume',
@@ -391,29 +391,12 @@ window.__LANG_DATA__['fr'] = {
     steps: {
       hotbar:     { title: 'Barre d\'outils',   text: 'C\'est la barre de blocs ! Cliquez sur un bloc pour le sélectionner, puis cliquez sur l\'île pour le placer. Utilisez les flèches pour plus de blocs.' },
       zoom:       { title: 'Barre de zoom',      text: 'Utilisez la barre de zoom pour zoomer ou dézoomer sur l\'île. Appuyez sur + ou − ou faites glisser le point.' },
-      music:      { title: 'Menu musique',       text: 'L\'icône musique ouvre le menu Musique ! Vous pouvez écouter une playlist Spotify ou activer la musique de fond. Appuyez sur le bouton ci-dessous !', action: 'Ouvrir la musique' },
-      float:      { title: 'Mode flottant',      text: 'Le bouton Flottant fait flotter et animer l\'île ! Ouvrez-le pour choisir un préréglage et une vitesse.', action: 'Ouvrir le mode flottant' },
       radial:     { title: 'Menu radial',        text: 'Faites un clic droit (ou appui long sur mobile) n\'importe où sur l\'île pour ouvrir le menu radial — accès rapide au pinceau, miroir, annuler et plus !', action: 'Ouvrir le menu radial' },
       save:       { title: 'Menu fichier',       text: 'L\'icône de sauvegarde ouvre le menu Fichier complet : sauvegardez votre île, chargez des codes, gérez les emplacements, changez les paramètres et bien plus !', action: 'Ouvrir le fichier' },
       done:       { title: 'Vous êtes prêt(e) !', text: 'Vous savez maintenant tout ce qu\'il faut ! Construisez votre île, expérimentez avec les blocs et enregistrez vos créations. Bonne chance ! 🏝️' },
     },
   },
 
-  //help info cards (? button)
-  help: {
-    file:         { title: 'Fichier',                    text: 'Sauvegarder, charger, exporter, modifier les paramètres et les options amusantes sont ici' },
-    save:         { title: 'Fichier',                    text: 'Sauvegarder, charger, exporter, modifier les paramètres et les options amusantes sont ici' },
-    settings:     { title: 'Paramètres',                 text: 'Le menu Paramètres vous permet de modifier vos préférences et les paramètres de l\'île.' },
-    legal:        { title: 'Documents légaux et tutoriel', text: 'Vous pouvez consulter ici les documents légaux utilisés par ce jeu.' },
-    graphics:     { title: 'Graphismes',                 text: 'Modifiez les graphismes et rendez le jeu plus fluide si nécessaire.' },
-    pointer:      { title: 'Curseur',                    text: 'Configurez les options du curseur et son comportement à votre guise.' },
-    gui:          { title: 'Thème de l\'interface',      text: 'Changez la couleur d\'accentuation de l\'interface entre marron/bleu/vert ou laissez-la changer automatiquement.' },
-    keybindings:  { title: 'Raccourcis clavier',         text: 'Personnalisez les raccourcis clavier à votre guise via ce menu, vous pouvez toujours revenir aux valeurs par défaut.' },
-    achievements: { title: 'Succès',                     text: 'Explorez le jeu et débloquez des succès loufoques, suivez votre progression sur la barre.' },
-    float:        { title: 'Mode flottant',              text: 'Faites flotter votre île grâce aux préréglages, n\'oubliez pas de modifier la vitesse.' },
-    music:        { title: 'Musique',                    text: 'Écoutez des sons d\'ambiance ou une playlist Spotify spéciale conçue pour les constructeurs d\'îles, tout comme vous !.' },
-    save_slots:   { title: 'Emplacements de sauvegarde', text: 'Vous pouvez sauvegarder jusqu\'à 3 îles dans le stockage local de votre navigateur grâce à ce menu, très utile pour les ébauches.' },
-  },
   toast: {
     saved: 'Enregistré avec succès !',
     copied_clipboard: 'Copié avec succès !',

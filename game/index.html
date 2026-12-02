@@ -40,7 +40,6 @@
     <link rel="preload" href="../Assets/GUI/hotbar.png" as="image">
     <link rel="preload" href="../Assets/Audio/hotbar.wav" as="audio">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- Fonts for the Material Design 3 Settings popup only -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
     <style id="tutorial-css">
 
@@ -317,97 +316,20 @@
 
 </head>
 <body>
-<div id="cache-loading-overlay">
-    <div id="cache-loading-inner">
-        <canvas id="pixel-spinner" width="64" height="64"></canvas>
-        <div id="cache-loading-text">LOADING</div>
-    </div>
+<div id="cache-loading-overlay" aria-busy="true">
+ <div id="cache-loading-inner" role="progressbar" aria-labelledby="cache-loading-text">
+  <div class="md3-loading-container" aria-hidden="true"><div class="md3-loading-shape"></div></div>
+  <div id="cache-loading-text" data-t="ui.loading">Loading</div>
+ </div>
 </div>
-<style>
-    #cache-loading-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        background: #0d0a05;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.35s ease;
-    }
-    #cache-loading-overlay.hide {
-        opacity: 0;
-        pointer-events: none;
-    }
-    #cache-loading-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-    #pixel-spinner {
-        image-rendering: pixelated;
-        image-rendering: crisp-edges;
-    }
-    #cache-loading-text {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 11px;
-        color: #ffdf80;
-        letter-spacing: 4px;
-        animation: blink-loading 1s step-start infinite;
-    }
-    @keyframes blink-loading {
-        0%, 100% { opacity: 1; }
-        50%       { opacity: 0.25; }
-    }
-</style>
 <script>
-(function() {
-    var canvas = document.getElementById('pixel-spinner');
-    var ctx = canvas ? canvas.getContext('2d') : null;
-    var angle = 0;
-    var rafId = null;
-
-    var PALETTE = [
-        '#ffdf80', '#ffd060', '#ffc040',
-        '#e8a020', '#c47010', '#804000',
-        null, null
-    ];
-
-    function drawSpinner(a) {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, 64, 64);
-        var cx = 32, cy = 32;
-        var count = PALETTE.length;
-        var step = (Math.PI * 2) / count;
-        var r = 19;
-        var sz = 8;
-        for (var i = 0; i < count; i++) {
-            if (!PALETTE[i]) continue;
-            var theta = a + i * step;
-            var x = Math.round(cx + Math.cos(theta) * r);
-            var y = Math.round(cy + Math.sin(theta) * r);
-            ctx.fillStyle = PALETTE[i];
-            ctx.fillRect(x - Math.floor(sz/2), y - Math.floor(sz/2), sz, sz);
-        }
-    }
-
-    function animate() {
-        angle += 0.10;
-        drawSpinner(angle);
-        rafId = requestAnimationFrame(animate);
-    }
-    animate();
-
-    window.hideCacheLoading = function() {
-        var overlay = document.getElementById('cache-loading-overlay');
-        if (!overlay) return;
-        overlay.classList.add('hide');
-        setTimeout(function() {
-            overlay.style.display = 'none';
-            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        }, 380);
-    };
-})();
+window.hideCacheLoading = function() {
+ var overlay = document.getElementById('cache-loading-overlay');
+ if (!overlay) return;
+ overlay.setAttribute('aria-busy', 'false');
+ overlay.classList.add('hide');
+ setTimeout(function() { overlay.style.display = 'none'; }, 380);
+};
 </script>
 
 <div class="game-title-container">
@@ -443,12 +365,24 @@
 
 <canvas id="weather-canvas"></canvas>
 
-<div id="save-toast">Succesfully Saved!</div>
+<div id="save-toast" role="status" aria-live="polite" aria-atomic="true">Succesfully Saved!</div>
 <div id="agreement-overlay" style="display:none;">
     <div id="agreement-wrapper">
-        <div id="agreement-popup" class="pixel-corners">
+<div id="agreement-popup" class="md3-dialog" role="dialog" aria-labelledby="agreement-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">policy</span>
+            <h2 id="agreement-popup-title" data-t="agreement.title">Before You Play</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="agreement-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeMd3Agreement()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="agreement-header">
-                <h2 data-t="agreement.title">Before You Play</h2>
                 <div class="sub" style="margin-top:10px;" data-t="agreement.subtitle">Please read and accept our policies to continue</div>
             </div>
             <hr class="wdivider">
@@ -492,7 +426,9 @@
             <div id="agreement-footer">
                 <button class="btn-welcome-ok" id="agreement-accept-btn" onclick="acceptAgreement()" disabled style="opacity:0.45;cursor:not-allowed;">ACCEPT &amp; CONTINUE &#9654;</button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <style>
@@ -804,10 +740,21 @@
 
 <div id="welcome-overlay">
     <div id="welcome-wrapper">
-        <button id="welcome-close-btn" onclick="handleWelcomeClose()">&#10005;</button>
-        <div id="welcome-popup" class="pixel-corners">
+<div id="welcome-popup" class="md3-dialog" role="dialog" aria-labelledby="welcome-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">waving_hand</span>
+            <h2 id="welcome-popup-title" data-t="welcome.title">WELCOME! Read this before playing!</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="welcome-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="handleWelcomeClose()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="welcome-header">
-                <h2 data-t="welcome.title">WELCOME! Read this before playing!</h2>
                 <div class="sub">
                     Made with &#10084;&#65039; by <strong style="color:#fff8e1;">Adium1000</strong>
                     &nbsp;&middot;&nbsp;
@@ -850,32 +797,60 @@
 
 
             </div>
-
-        </div>
+    </div>
+</div>
     </div>
 </div>
 <div id="confirm-skip-zoom-overlay" onclick="if(event.target===this)cancelSkipZoom()">
     <div id="confirm-skip-zoom-wrapper">
-        <div id="confirm-skip-zoom-popup" class="pixel-corners">
-            <h2 data-t="confirm_skip_zoom.title">Are you sure? </h2>
+<div id="confirm-skip-zoom-popup" class="md3-dialog" role="dialog" aria-labelledby="confirm-skip-zoom-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">zoom_in</span>
+            <h2 id="confirm-skip-zoom-popup-title" data-t="confirm_skip_zoom.title">Are you sure? </h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="confirm-skip-zoom-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="cancelSkipZoom()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">            
             <p id="confirm-skip-zoom-msg">If you exit now <strong>scaling options may not be configured</strong> and some UI elements can intercalate creating bugs! <br><br>Also on the next step you will find some <strong>Instructions</strong> that you will not read (README)!</p>
             <div id="confirm-skip-zoom-btns">
                 <button class="btn-cancel-del" onclick="cancelSkipZoom()" data-t="confirm_skip_zoom.btn_back">Back to Calibrations</button>
                 <button class="btn-confirm-del" onclick="confirmSkipZoom()" data-t="confirm_skip_zoom.btn_exit">Exit :( </button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <div id="confirm-skip-readme-overlay" onclick="if(event.target===this)cancelSkipReadme()">
     <div id="confirm-skip-readme-wrapper">
-        <div id="confirm-skip-readme-popup" class="pixel-corners">
-            <h2 data-t="confirm_skip_readme.title">Are you sure?</h2>
+<div id="confirm-skip-readme-popup" class="md3-dialog" role="dialog" aria-labelledby="confirm-skip-readme-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">menu_book</span>
+            <h2 id="confirm-skip-readme-popup-title" data-t="confirm_skip_readme.title">Are you sure?</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="confirm-skip-readme-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="cancelSkipReadme()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">            
             <p id="confirm-skip-readme-msg">If you exit now witout reading the readme <strong>you revoke all of your rights </strong>to comment on bugs, missing feautres or anything else that is documented here <br><br>Don't say you weren't warned.</p>
             <div id="confirm-skip-readme-btns">
                 <button class="btn-cancel-del" onclick="cancelSkipReadme()" data-t="confirm_skip_readme.btn_back">Back to the guide</button>
                 <button class="btn-confirm-del" onclick="confirmSkipReadme()" data-t="confirm_skip_readme.btn_exit">Exit :( </button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 
@@ -967,7 +942,6 @@ function tryStartBuilding() {
                     <h2><span data-t="save_popup.title">Files</span></h2>
                 </div>
                 <div id="save-titlebar-actions">
-                    <button class="popup-help-btn md3-icon-btn" onclick="showHelpInfo('file')" aria-label="Help" title="Help"><span class="material-symbols-rounded">help</span></button>
                     <button id="popup-close-btn" class="md3-icon-btn" onclick="closeSavePopup()" aria-label="Close" title="Close"><span class="material-symbols-rounded">close</span></button>
                 </div>
             </div>
@@ -1007,7 +981,6 @@ function tryStartBuilding() {
                             <div id="qr-canvas-wrap">
                                 <div id="qr-output"></div>
                             </div>
-                            <div id="qr-hint" data-t="qr.hint">Scan with any QR app to load your island code</div>
                         </div>
                         <div class="md3-card">
                             <div class="popup-section-title"><span class="material-symbols-rounded">code</span><span data-t="save_popup.embed_code">Embed Code</span></div>
@@ -1090,7 +1063,6 @@ function tryStartBuilding() {
                         </div>
                         <div class="md3-card">
                             <div class="popup-section-title"><span class="material-symbols-rounded">casino</span><span data-t="save_popup.fun">Fun</span></div>
-
                             <div class="fun-group">
                                 <div class="fun-group-title">
                                     <span class="material-symbols-rounded">terrain</span>
@@ -1238,15 +1210,7 @@ function tryStartBuilding() {
                                 <span class="visual-option-label"><span class="material-symbols-rounded">settings</span><span data-t="save_popup.btn_settings">Settings</span></span>
                                 <button class="btn-pointer-settings" onclick="event.stopPropagation();openSettingsPopup()" aria-label="Open settings"><span class="material-symbols-rounded">chevron_right</span></button>
                             </div>
-                            <!--
-                                Community Islands: intrarea din meniul Files a fost eliminată.
-                                Aici se deschidea catalogul de hărți publicate de jucători.
-                                Rândul, pictograma și butonul de navigare au fost scoase.
-                                Nu păstrăm un buton fără acțiune sau un handler către cod șters.
-                                Setările și operațiile locale de salvare rămân independente.
-                            -->
                         </div>
-
                         <div class="md3-card md3-card-danger">
                             <div class="popup-section-title"><span class="material-symbols-rounded">warning</span><span data-t="save_popup.danger_zone">Danger Zone</span></div>
                             <button class="shape-preset-btn md3-danger-btn" onclick="openConfirmDelete()"><span class="material-symbols-rounded">delete_forever</span><span data-t="save_popup.btn_delete">Delete Island</span></button>
@@ -1269,17 +1233,12 @@ function tryStartBuilding() {
                     <h2><span data-t="settings.title">Settings</span></h2>
                 </div>
                 <div id="settings-titlebar-actions">
-                    <button class="popup-help-btn md3-icon-btn" onclick="showHelpInfo('settings')" aria-label="Help" title="Help">
-                        <span class="material-symbols-rounded">help</span>
-                    </button>
                     <button id="settings-close-btn" class="md3-icon-btn" onclick="closeSettingsPopup()" aria-label="Close" title="Close">
                         <span class="material-symbols-rounded">close</span>
                     </button>
                 </div>
             </div>
-
             <div id="settings-popup-body">
-
                 <div id="settings-nav">
                     <button class="settings-nav-item active" data-panel="island" onclick="switchSettingsCategory('island', this)">
                         <span class="material-symbols-rounded">terrain</span><span data-t="settings.section_island">Island Settings</span>
@@ -1287,6 +1246,9 @@ function tryStartBuilding() {
                     <button class="settings-nav-item" data-panel="graphics" onclick="switchSettingsCategory('graphics', this)">
                         <span class="material-symbols-rounded">display_settings</span><span data-t="settings.section_graphics">Graphics</span>
                     </button>
+                    <button class="settings-nav-item" data-panel="audio" onclick="switchSettingsCategory('audio', this)">
+ <span class="material-symbols-rounded">volume_up</span><span data-t="settings.section_audio">Audio</span>
+</button>
                     <button class="settings-nav-item" data-panel="language" onclick="switchSettingsCategory('language', this)">
                         <span class="material-symbols-rounded">translate</span><span data-t="settings.section_language">Language</span>
                     </button>
@@ -1296,7 +1258,7 @@ function tryStartBuilding() {
                     <button class="settings-nav-item" data-panel="about" onclick="switchSettingsCategory('about', this)">
                         <span class="material-symbols-rounded">info</span><span data-t="settings.section_about">About</span>
                     </button>
-                </div>
+</div>
 
                 <div id="settings-content">
 
@@ -1348,8 +1310,59 @@ function tryStartBuilding() {
                                 <button class="timp-btn" id="tbtn-noapte" onclick="setTimp('Night')"><span class="material-symbols-rounded">dark_mode</span><span data-t="settings.time_night">Night</span></button>
                             </div>
                         </div>
-
+<div class="md3-card" id="island-motion-settings">
+ <div class="popup-section-title"><span class="material-symbols-rounded">air</span><span data-t="island_motion.title">Island Animation</span></div>
+<div id="float-mode-grid">
+                <button class="float-mode-card" id="fmode-off"        onclick="setFloatMode('off')">
+                    <div class="float-mode-icon">■</div>
+                    <div class="float-mode-label">Off</div>
+                </button>
+                <button class="float-mode-card" id="fmode-updown"     onclick="setFloatMode('updown')">
+                    <div class="float-mode-icon">↕</div>
+                    <div class="float-mode-label">Up-Down</div>
+                </button>
+                <button class="float-mode-card" id="fmode-leftright"  onclick="setFloatMode('leftright')">
+                    <div class="float-mode-icon">↔</div>
+                    <div class="float-mode-label">Left-Right</div>
+                </button>
+                <button class="float-mode-card" id="fmode-spin"       onclick="setFloatMode('spin')">
+                    <div class="float-mode-icon">↻</div>
+                    <div class="float-mode-label">Spin</div>
+                </button>
+                <button class="float-mode-card" id="fmode-jiggle"     onclick="setFloatMode('jiggle')">
+                    <div class="float-mode-icon">〜</div>
+                    <div class="float-mode-label">Jiggle</div>
+                </button>
+            </div><div id="float-preview-wrap">
+                <canvas id="float-preview-canvas" width="220" height="110"></canvas>
+            </div><div class="visual-option-row" id="float-speed-bar-row">
+                <span class="visual-option-label">SPEED</span>
+                <div id="float-speed-ui">
+                    <div id="float-speed-track">
+                        <div id="float-speed-dot"></div>
                     </div>
+                </div>
+            </div></div></div>
+<div class="settings-category-panel" data-panel="audio" id="settings-audio-panel">
+ <div class="md3-card" id="audio-settings">
+ <div class="popup-section-title"><span class="material-symbols-rounded">volume_up</span><span data-t="settings.section_audio">Audio</span></div>
+<iframe style="border-radius:4px; display:block;"
+                src="https://open.spotify.com/embed/playlist/5Ud8qznlRIBAXtxfwZB45B?utm_source=generator"
+                width="100%" height="152" frameBorder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe><hr class="popup-divider"><div class="visual-option-row">
+                <span class="visual-option-label">BACKGROUND MUSIC</span>
+                <button id="bg-music-px-switch" class="px-switch on" onclick="toggleBackgroundAudio()">
+                    <div class="px-switch-thumb"></div>
+                </button>
+            </div><div class="visual-option-row" id="volume-bar-row">
+                <span class="visual-option-label">VOLUME</span>
+                <div id="music-volume-ui">
+                    <div id="music-volume-track">
+                        <div id="music-volume-dot"></div>
+                    </div>
+                </div>
+            </div></div></div>
 
                     <div class="settings-category-panel" data-panel="graphics">
 
@@ -1595,10 +1608,6 @@ function tryStartBuilding() {
 </div>
 
 <script>
-// Shared MD3 nav/panel toggle logic used by both the Settings window and the
-// Files window, so the two dialogs' category switching stays in sync and
-// isn't duplicated. Returns the name of the panel that was active before the
-// switch (or null if the nav/content elements weren't found).
 function _switchCategoryPanel(navId, contentId, panelName, btnEl){
     var nav = document.getElementById(navId);
     var content = document.getElementById(contentId);
@@ -1619,6 +1628,7 @@ function _switchCategoryPanel(navId, contentId, panelName, btnEl){
 
 function switchSettingsCategory(panelName, btnEl){
     var prevPanel = _switchCategoryPanel('settings-nav', 'settings-content', panelName, btnEl);
+    if (typeof syncSettingsMedia === 'function') syncSettingsMedia(panelName);
     if (prevPanel === null) return;
 
     if (prevPanel === 'controls' && panelName !== 'controls') {
@@ -1706,19 +1716,27 @@ function switchFilesCategory(panelName, btnEl){
     initZoomSlider();
     initRipple('settings-popup');
     initRipple('save-popup');
-    // Community Islands: dialogul eliminat nu mai înregistrează efecte ripple.
-    // Listener-ele MD3 sunt atașate doar dialogurilor existente de mai sus.
 })();
 </script>
-
-
 <div id="confirm-delete-overlay" onclick="if(event.target===this)closeConfirmDelete()">
     <div id="confirm-delete-wrapper">
-        <div id="confirm-delete-popup" class="pixel-corners">
-            <div id="confirm-delete-header">
-                <img src="./Assets/Icons/remove.png" style="width:20px;height:20px;image-rendering:pixelated;vertical-align:middle;margin-right:8px;">
+<div id="confirm-delete-popup" class="md3-dialog" role="dialog" aria-labelledby="confirm-delete-header">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">delete_forever</span>
+            <h2 id="confirm-delete-header">
+                
                 <span data-t="delete_island.title">DELETE ISLAND?</span>
-            </div>
+            </h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="confirm-delete-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeConfirmDelete()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="confirm-delete-body">
                 <div id="confirm-delete-anim-col">
                     <svg id="del-anim-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
@@ -1791,7 +1809,9 @@ function switchFilesCategory(panelName, btnEl){
                 </div>
 
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 
@@ -1799,9 +1819,20 @@ function switchFilesCategory(panelName, btnEl){
 <button id="fill-selected-btn" onclick="openFillPanel()">FILL SELECTED BLOCKS</button>
 <div id="fill-overlay" onclick="closeFillPanel()"></div>
 <div id="fill-panel" onclick="event.stopPropagation()">
-    <button id="fill-panel-close-btn" onclick="closeFillPanel()">&#10005;</button>
-    <div id="fill-panel-inner" class="pixel-corners">
-        <h3 data-t="fill_panel.title">Fill</h3>
+<div id="fill-panel-inner" class="md3-dialog" role="dialog" aria-labelledby="fill-panel-inner-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">format_color_fill</span>
+            <h3 id="fill-panel-inner-title" data-t="fill_panel.title">Fill</h3>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="fill-panel-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeFillPanel()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">        
         <div id="fill-panel-info" data-t="fill_panel.tiles_selected">0 tiles selected</div>
         <div id="terraform-row">
             <span id="terraform-label" data-t="fill_panel.height_label">HEIGHT:</span>
@@ -1820,7 +1851,9 @@ function switchFilesCategory(panelName, btnEl){
         <div id="fill-panel-actions">
             <button onclick="closeFillPanel()" style="background:#7a2020;color:#fff;border-color:#523519;" data-t="fill_panel.btn_cancel">CANCEL</button>
         </div>
+    
     </div>
+</div>
 </div>
 
 <div id="code-bar">
@@ -1836,8 +1869,6 @@ function switchFilesCategory(panelName, btnEl){
         <img id="save-btn" src="./Assets/GUI/save.png" onclick="saveIslandAsPNG()">
         <img id="undo-btn" src="./Assets/GUI/undo.png" onclick="undo()">
         <img id="redo-btn" src="./Assets/GUI/redo.png" onclick="redo()">
-        <img id="float-toggle" src="./Assets/GUI/floatoff.png" onclick="openFloatPopup()">
-        <img id="music-toggle" src="./Assets/GUI/bgoff.png" onclick="openMusicPopup()">
         <div id="selection-highlight"></div>
         <div class="slot page-1" id="slot-eraser" onmouseover="showName('Eraser: Good for shaping and removing blocks ')" onmouseout="hideName()" onclick="selectBlock('eraser', this)"><img src="./Assets/Blocks/eraser.png"></div>
         <div class="slot page-1" onmouseover="showName('Grass: Natural block')" onmouseout="hideName()" onclick="selectBlock('dirt', this)"><img src="./Assets/Blocks/dirt.png"></div>
@@ -1875,39 +1906,77 @@ function switchFilesCategory(panelName, btnEl){
 </div>
     <div id="block-search-overlay" onclick="if(event.target===this)closeBlockSearch()"></div>
     <div id="block-search-wrapper">
-        <button id="block-search-close-btn" onclick="closeBlockSearch()">&#10005;</button>
-        <div id="block-search-popup" class="pixel-corners">
+<div id="block-search-popup" class="md3-dialog" role="dialog" aria-labelledby="block-search-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">search</span>
+            <h2 id="block-search-popup-title" data-t="block_search.title"> Search </h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="block-search-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeBlockSearch()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="block-search-header">
-                <h2 data-t="block_search.title"> Search </h2>
+                
                 <div id="block-search-input-wrap">
                     <input id="block-search-input" type="text" placeholder="SEARCH BLOCKS..." data-t-placeholder="block_search.placeholder" autocomplete="off" oninput="filterBlockSearch(this.value)">
                 </div>
             </div>
             <div id="block-search-categories"></div>
             <div id="block-search-grid"></div>
-        </div>
+        
+    </div>
+</div>
     </div>
 <div id="language-popup-overlay" onclick="if(event.target===this)closeLanguagePopup()">
     <div id="language-popup-wrapper">
-        <button id="language-popup-close-btn" onclick="closeLanguagePopup()">&#10005;</button>
-        <div id="language-popup" class="pixel-corners">
-            <h2><span data-t="settings.section_language">LANGUAGE</span></h2>
+<div id="language-popup" class="md3-dialog" role="dialog" aria-labelledby="language-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">translate</span>
+            <h2 id="language-popup-title"><span data-t="settings.section_language">LANGUAGE</span></h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="language-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeLanguagePopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="language-popup-body">
                 <div id="lang-btn-group" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;"></div>
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:16px;">
                 <button class="btn-ok" onclick="closeLanguagePopup()" data-t="ui.ok">OK</button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 
 <div id="about-popup-overlay" onclick="if(event.target===this)closeAboutPopup()">
     <div id="about-popup-wrapper">
-        <button id="about-close-btn" onclick="closeAboutPopup()">&#10005;</button>
-        <div id="about-popup" class="pixel-corners">
-            <img src="./Assets/Icons/icon.png" id="about-icon">
+<div id="about-popup" class="md3-dialog" role="dialog" aria-labelledby="about-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">info</span>
             <h2 id="about-title">Isometric Island</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="about-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeAboutPopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
+            <img src="./Assets/Icons/icon.png" id="about-icon">
             <div id="about-version">Version: 94.26</div>
             <div id="about-divider"></div>
             <div id="about-author">By <span style="color:var(--accent,#ffdf80);">Adium1000</span></div>
@@ -1919,15 +1988,27 @@ function switchFilesCategory(panelName, btnEl){
             <div style="display:flex;justify-content:flex-end;margin-top:auto;padding-top:14px;">
                 <button class="btn-ok" onclick="closeAboutPopup()">OK</button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <div id="settings-menu-overlay" onclick="if(event.target===this)closeSettingsMenuPopup()">
     <div id="settings-menu-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('settings-menu')">?</button>
-        <button id="settings-menu-close-btn" onclick="closeSettingsMenuPopup()">&#10005;</button>
-        <div id="settings-menu-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/todorm.png" style="width:26px;height:26px;image-rendering:pixelated;vertical-align:middle;margin-right:8px;">Files and Legal Docs</h2>
+<div id="settings-menu-popup" class="md3-dialog" role="dialog" aria-labelledby="settings-menu-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">description</span>
+            <h2 id="settings-menu-popup-title">Files and Legal Docs</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="settings-menu-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeSettingsMenuPopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <hr class="popup-divider">
             <div id="settings-menu-list">
                 <button class="settings-menu-item" onclick="closeSettingsMenuPopup();openLicensesView()">
@@ -1946,7 +2027,9 @@ function switchFilesCategory(panelName, btnEl){
             <div style="display:flex;justify-content:flex-end;margin-top:14px;">
                 <button class="btn-ok" onclick="closeSettingsMenuPopup()">OK</button>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <style>
@@ -2113,52 +2196,7 @@ function openTutorialFromMenu() {
     <script src="./Assets/Language/fr.js"></script>
     <script src="lang.js"></script>
     <script src="game.js" defer></script>
-<!--
-    COMMUNITY ISLANDS — SECȚIUNE ELIMINATĂ DIN MATERIAL ISLAND
-
-    Interfață:
-    Aici se aflau avertismentul de conținut și dialogul comunității.
-    Au fost eliminate antetul, navigarea și toate cele trei categorii.
-    Catalogul nu mai afișează lista hărților publicate de alți jucători.
-    Căutarea după numele insulei sau al autorului a fost eliminată.
-    Formularul de publicare și mesajele sale de stare au fost eliminate.
-    Panoul de cont, avatarul și contorul hărților nu mai sunt create.
-
-    Autentificare:
-    Importurile SDK-ului Firebase și configurația proiectului au fost scoase.
-    Nu mai inițializăm serviciile de autentificare și baza de date.
-    Nu mai înregistrăm listener-ul pentru schimbarea contului Google.
-    Au fost eliminate conectarea, deconectarea și reautentificarea.
-    Fluxul de ștergere a contului online a fost eliminat din client.
-
-    Date și rețea:
-    Au fost eliminate citirea, publicarea și ștergerea hărților din Firestore.
-    Au fost eliminate verificările de cont blocat și rolul de administrator.
-    Nu mai cerem adresa IP prin serviciul extern folosit la publicare.
-    Nu mai pregătim pentru publicare numele, e-mailul sau IP-ul autorului.
-    Adaptoarele folosite exclusiv pentru transferul hărților online au fost scoase.
-    Eliminarea clientului nu modifică datele existente în serviciul online.
-
-    Comportament:
-    Au fost eliminate deschiderea și închiderea dialogurilor comunității.
-    Acordul și refuzul avertismentului nu mai au elemente sau handler-e.
-    Comutarea între catalog, publicare și cont nu mai este înregistrată.
-    Filtrarea și contorizarea cardurilor nu mai rulează.
-    Desenarea miniaturilor, paleta lor și funcțiile auxiliare au fost eliminate.
-    Nu păstrăm funcții globale goale care ar simula existența funcționalității.
-
-    Integrare:
-    Referințele din meniuri, ajutor, stiluri și traduceri au fost eliminate.
-    Comentariile de aici documentează locul fostei implementări.
-    Salvarea locală, codurile de insulă și linkurile directe sunt funcții separate.
-    Exportul iframe de mai jos este păstrat și nu depinde de conturi online.
-    O eventuală implementare viitoare va avea nevoie de propriul flux complet.
--->
 <script type="module">
-// Exportul iframe folosește în continuare codul local al insulei.
-// Acest modul nu mai importă servicii pentru Community Islands.
-// Păstrăm funcțiile de export existente în același domeniu de execuție.
-
 // Embed Code now lives inline in the Export category (no popup). This
 // recomputes the <iframe> snippet and resets any live preview; it's called
 // whenever the Export category is (re)shown, mirroring the old openEmbedPopup.
@@ -2214,29 +2252,57 @@ window.showEmbedPreview = () => {
 </script>
 <div id="grid-res-overlay" onclick="if(event.target===this)closeGridResPopup()">
     <div id="grid-res-wrapper" onclick="event.stopPropagation()">
-        <button id="grid-res-close-btn" onclick="closeGridResPopup()">&#10005;</button>
-        <div id="grid-res-popup" class="pixel-corners">
-            <h2><img src="./Assets/Icons/maintenance.png" style="width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;margin-right:8px;"><span data-t="settings.grid_resolution">GRID RESOLUTION</span></h2>
+<div id="grid-res-popup" class="md3-dialog" role="dialog" aria-labelledby="grid-res-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">grid_on</span>
+            <h2 id="grid-res-popup-title"><span data-t="settings.grid_resolution">GRID RESOLUTION</span></h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="grid-res-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeGridResPopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="island-shape-grid"></div>
             <div id="shape-size-label">Hover to preview size</div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 
 <div id="notfound-overlay">
     <div id="notfound-wrapper">
-        <div id="notfound-popup" class="pixel-corners">
+<div id="notfound-popup" class="md3-dialog" role="dialog" aria-labelledby="notfound-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">link_off</span>
+            <h2 id="notfound-title">ISLAND NOT FOUND</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="notfound-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeNotFound()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <div id="notfound-code">404</div>
             <div id="notfound-icon-row">
                 <img src="./Assets/Blocks/dirt.png" class="notfound-block" style="animation-delay:0s">
                 <img src="./Assets/Blocks/rock.png" class="notfound-block" style="animation-delay:0.15s">
                 <img src="./Assets/Blocks/dirt.png" class="notfound-block" style="animation-delay:0.3s">
             </div>
-            <h2 id="notfound-title">ISLAND NOT FOUND</h2>
+            
             <p id="notfound-text">This island link is invalid or corrupted.<br>The map data could not be loaded.</p>
             <div id="notfound-hash-preview"></div>
             <button id="notfound-btn" onclick="closeNotFound()">START FRESH</button>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 
@@ -2266,83 +2332,19 @@ window.closeNotFound = function() {
     }
 };
 </script>
+<script>
+function closeMd3Agreement() {
+    if (!hasAgreed()) {
+        window.location.assign('../index.html');
+        return;
+    }
+    var overlay = document.getElementById('agreement-overlay');
+    overlay.classList.remove('popup-visible');
+    setTimeout(function() { overlay.style.display = 'none'; }, 320);
+}
+</script>
 </body>
 </html>
-<div id="float-popup-overlay" onclick="if(event.target===this)closeFloatPopup()">
-    <div id="float-popup-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('float')">?</button>
-        <button id="float-popup-close-btn" onclick="closeFloatPopup()">×</button>
-        <div id="float-popup">
-            <h2>✦ Float Mode</h2>
-            <hr class="popup-divider">
-            <div id="float-mode-grid">
-                <button class="float-mode-card" id="fmode-off"        onclick="setFloatMode('off')">
-                    <div class="float-mode-icon">■</div>
-                    <div class="float-mode-label">Off</div>
-                </button>
-                <button class="float-mode-card" id="fmode-updown"     onclick="setFloatMode('updown')">
-                    <div class="float-mode-icon">↕</div>
-                    <div class="float-mode-label">Up-Down</div>
-                </button>
-                <button class="float-mode-card" id="fmode-leftright"  onclick="setFloatMode('leftright')">
-                    <div class="float-mode-icon">↔</div>
-                    <div class="float-mode-label">Left-Right</div>
-                </button>
-                <button class="float-mode-card" id="fmode-spin"       onclick="setFloatMode('spin')">
-                    <div class="float-mode-icon">↻</div>
-                    <div class="float-mode-label">Spin</div>
-                </button>
-                <button class="float-mode-card" id="fmode-jiggle"     onclick="setFloatMode('jiggle')">
-                    <div class="float-mode-icon">〜</div>
-                    <div class="float-mode-label">Jiggle</div>
-                </button>
-            </div>
-            <hr class="popup-divider">
-            <div id="float-preview-wrap">
-                <canvas id="float-preview-canvas" width="220" height="110"></canvas>
-            </div>
-            <hr class="popup-divider">
-            <div class="visual-option-row" id="float-speed-bar-row">
-                <span class="visual-option-label">SPEED</span>
-                <div id="float-speed-ui">
-                    <div id="float-speed-track">
-                        <div id="float-speed-dot"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="music-popup-overlay" onclick="if(event.target===this)closeMusicPopup()">
-    <div id="music-popup-wrapper">
-        <button class="popup-help-btn" onclick="showHelpInfo('music')">?</button>
-        <button id="music-popup-close-btn" onclick="closeMusicPopup()">×</button>
-        <div id="music-popup">
-            <h2>♪ Music & Chill Vibes!</h2>
-            <iframe style="border-radius:4px; display:block;"
-                src="https://open.spotify.com/embed/playlist/5Ud8qznlRIBAXtxfwZB45B?utm_source=generator"
-                width="100%" height="152" frameBorder="0" allowfullscreen=""
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"></iframe>
-            <hr class="popup-divider">
-            <div class="visual-option-row">
-                <span class="visual-option-label">BACKGROUND MUSIC</span>
-                <button id="bg-music-px-switch" class="px-switch on" onclick="toggleBgMusicFromPopup()">
-                    <div class="px-switch-thumb"></div>
-                </button>
-            </div>
-            <div class="visual-option-row" id="volume-bar-row">
-                <span class="visual-option-label">VOLUME</span>
-                <div id="music-volume-ui">
-                    <div id="music-volume-track">
-                        <div id="music-volume-dot"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <div id="radial-menu-overlay" style="display:none;">
     <div id="radial-menu">
         <svg id="radial-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="300" height="300"></svg>
@@ -2351,22 +2353,46 @@ window.closeNotFound = function() {
 </div>
 <div id="brush-popup-overlay" onclick="if(event.target===this)closeBrushPopup()" style="display:none;">
     <div id="brush-popup-wrapper">
-        <button id="brush-popup-close" onclick="closeBrushPopup()">&#10005;</button>
-        <div id="brush-popup" class="pixel-corners">
-            <h2>BRUSH SIZE</h2>
+<div id="brush-popup" class="md3-dialog" role="dialog" aria-labelledby="brush-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">brush</span>
+            <h2 id="brush-popup-title">BRUSH SIZE</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="brush-popup-close" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeBrushPopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <hr class="popup-divider">
             <div id="brush-size-grid"></div>
             <div id="brush-preview-wrap">
                 <canvas id="brush-preview-canvas" width="132" height="132"></canvas>
             </div>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <div id="mirror-popup-overlay" onclick="if(event.target===this)closeMirrorPopup()" style="display:none;">
     <div id="mirror-popup-wrapper">
-        <button id="mirror-popup-close" onclick="closeMirrorPopup()">&#10005;</button>
-        <div id="mirror-popup" class="pixel-corners">
-            <h2>MIRROR MODE</h2>
+<div id="mirror-popup" class="md3-dialog" role="dialog" aria-labelledby="mirror-popup-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">flip</span>
+            <h2 id="mirror-popup-title">MIRROR MODE</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="mirror-popup-close" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="closeMirrorPopup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
             <hr class="popup-divider">
             <div id="mirror-mode-grid">
                 <button class="mirror-card" id="mmode-off" onclick="setMirrorMode('off')">
@@ -2387,103 +2413,34 @@ window.closeNotFound = function() {
                 </button>
             </div>
             <div id="mirror-status">Active: <strong id="mirror-active-name">Off</strong></div>
-        </div>
+        
     </div>
 </div>
-
-<div id="help-info-overlay" onclick="if(event.target===this)closeHelpInfo()">
-    <div id="help-info-wrapper">
-        <button id="help-info-close-btn" onclick="closeHelpInfo()">&#10005;</button>
-        <div id="help-info-popup" class="pixel-corners">
-            <h2 id="help-info-title"></h2>
-            <div id="help-info-text"></div>
-        </div>
     </div>
 </div>
-
-<script>
-const HELP_INFO = {
-    'file': {
-        title: 'File',
-        text: 'Save, Load, Export, Change settings and Fun options are here'
-    },
-    'settings': {
-        title: 'Settings',
-        text: 'Settings Menu let you change preferances and island settings.'
-    },
-    'settings-menu': {
-        title: 'Legal docs and tutorial',
-        text: 'Here you can see the legal docs this game uses.'
-    },
-    'graphics': {
-        title: 'Graphics',
-        text: 'Change graphics and make the game run more smoother if it does not .'
-    },
-    'pointer': {
-        title: 'Pointer',
-        text: 'Configure the pointer options and its behave as you like .'
-    },
-    'gui': {
-        title: 'GUI Theme',
-        text: 'Change the GUI accent color between brown/blue/green or let if change automatic'
-    },
-    'keybindings': {
-        title: 'Key Bindings',
-        text: 'Customize shortcut keys as you like using this menu, you can always go back to default if you change your mind'
-    },
-    'achievements': {
-        title: 'Achievements',
-        text: 'Explore the game and unlock silly achievements, see your progress on the bar '
-    },
-    'float': {
-        title: 'Float Mode',
-        text: "Make your island float using the presets, don't forget to change the speed."
-    },
-    'music': {
-        title: 'Music',
-        text: 'Listen to background noise or a special Spotify Playlist designed for island builders, just like you!.'
-    },
-    // Community Islands: intrarea de ajutor a fost eliminată odată cu dialogul.
-    // Nu mai prezentăm autentificarea Google sau catalogul ca opțiuni disponibile.
-    'save-slots': {
-        title: 'Save Slots',
-        text: "You can save up to 3 islands in your browser's local storage by using this menu, Verry helpfull for sketches."
-    },
-};
-
-function showHelpInfo(key) {
-    const data = HELP_INFO[key];
-    if (!data) return;
-    const langKey = 'help.' + key.replace(/-/g, '_');
-    const lm = window.LangManager;
-    const title = (lm && lm.t(langKey + '.title') !== langKey + '.title') ? lm.t(langKey + '.title') : data.title;
-    const text  = (lm && lm.t(langKey + '.text')  !== langKey + '.text')  ? lm.t(langKey + '.text')  : data.text;
-    document.getElementById('help-info-title').textContent = title;
-    document.getElementById('help-info-text').textContent = text;
-    const overlay = document.getElementById('help-info-overlay');
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('popup-visible')));
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(() => {}); }
-}
-
-function closeHelpInfo() {
-    const overlay = document.getElementById('help-info-overlay');
-    overlay.classList.remove('popup-visible');
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(() => {}); }
-    setTimeout(() => { overlay.style.display = 'none'; }, 300);
-}
-
-window.showHelpInfo  = showHelpInfo;
-window.closeHelpInfo = closeHelpInfo;
-</script>
-
 <div id="one-by-one-overlay" onclick="if(event.target===this)close1x1Popup()" style="display:none;">
     <div id="one-by-one-wrapper">
-        <div id="one-by-one-popup" class="pixel-corners">
+<div id="one-by-one-popup" class="md3-dialog" role="dialog" aria-labelledby="one-by-one-title">
+    <div class="md3-dialog-titlebar">
+        <div class="md3-dialog-heading">
+            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">crop_square</span>
             <h2 id="one-by-one-title">1x1 Really?</h2>
+        </div>
+        <div class="md3-dialog-actions">
+            <button type="button" id="one-by-one-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
+                    onclick="close1x1Popup()" aria-label="Close" title="Close">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+    <div class="md3-dialog-body">
+        
+            
             <p id="one-by-one-msg">A 1x1 island is not an island.</p>
             <button id="one-by-one-ok-btn" onclick="close1x1Popup()">Ok dude, I don't care!</button>
-        </div>
+        
+    </div>
+</div>
     </div>
 </div>
 <script id="tutorial-js">
@@ -2513,34 +2470,6 @@ window.closeHelpInfo = closeHelpInfo;
             title: 'Zoom Bar',
             text: 'Use the Zoom Bar to zoom in or out on the island. Tap + or −, or drag the dot.',
             action: null,
-        },
-        {
-            id: 'music',
-            target: '#music-toggle',
-            position: 'top',
-            title: 'Music Menu',
-            text: 'The music icon opens the Music menu! You can listen to a Spotify playlist or turn background music on or off. Tap the button below!',
-            popupSelector: '#music-popup-wrapper',
-            action: {
-                label: 'Open Menu',
-                fn: () => { if (typeof openMusicPopup === 'function') openMusicPopup(); },
-                closeSelector: '#music-popup-overlay',
-                closePrompt: 'Great! Now close the Music menu to continue.',
-            },
-        },
-        {
-            id: 'float',
-            target: '#float-toggle',
-            position: 'top',
-            title: 'Float Mode',
-            text: 'The Float button makes the island float and come to life! Click it to choose a preset and a speed.',
-            popupSelector: '#float-popup-wrapper',
-            action: {
-                label: 'Open Float',
-                fn: () => { if (typeof openFloatPopup === 'function') openFloatPopup(); },
-                closeSelector: '#float-popup-overlay',
-                closePrompt: 'Cool! Close the Float menu to continue.',
-            },
         },
         {
             id: 'radial',

@@ -95,22 +95,22 @@
             mirrorStatus.innerHTML = t('mirror.active') + ' <strong id="mirror-active-name">' + curVal + '</strong>';
         }
         _setQS('#brush-popup h2', 'brush.title');
-        _setQS('#float-popup h2', 'float_popup.title');
-        _setChildText('fmode-off',       '.float-mode-label', 'float_popup.off');
-        _setChildText('fmode-updown',    '.float-mode-label', 'float_popup.updown');
-        _setChildText('fmode-leftright', '.float-mode-label', 'float_popup.leftright');
-        _setChildText('fmode-spin',      '.float-mode-label', 'float_popup.spin');
-        _setChildText('fmode-jiggle',    '.float-mode-label', 'float_popup.jiggle');
-        _setQS('#float-speed-bar-row .visual-option-label', 'float_popup.speed_label');
-        _setQS('#music-popup h2', 'music_popup.title');
-        const musicRows = document.querySelectorAll('#music-popup .visual-option-row');
+        // Titlul animatiei insulei este tradus direct prin data-t in Settings.
+        _setChildText('fmode-off',       '.float-mode-label', 'island_motion.off');
+        _setChildText('fmode-updown',    '.float-mode-label', 'island_motion.updown');
+        _setChildText('fmode-leftright', '.float-mode-label', 'island_motion.leftright');
+        _setChildText('fmode-spin',      '.float-mode-label', 'island_motion.spin');
+        _setChildText('fmode-jiggle',    '.float-mode-label', 'island_motion.jiggle');
+        _setQS('#float-speed-bar-row .visual-option-label', 'island_motion.speed_label');
+        // Categoria Audio isi traduce antetul prin data-t.
+        const musicRows = document.querySelectorAll('#audio-settings .visual-option-row');
         if (musicRows[0]) {
             const lbl = musicRows[0].querySelector('.visual-option-label');
-            if (lbl) lbl.textContent = t('music_popup.bg_music');
+            if (lbl) lbl.textContent = t('audio.bg_music');
         }
         if (musicRows[1]) {
             const lbl = musicRows[1].querySelector('.visual-option-label');
-            if (lbl) lbl.textContent = t('music_popup.volume_label');
+            if (lbl) lbl.textContent = t('audio.volume_label');
         }
         _setQS('#settings-menu-popup h2', 'settings_menu.title');
         _setQS('#analytics-popup h2', 'analytics.title');
