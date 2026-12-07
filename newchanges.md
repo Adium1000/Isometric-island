@@ -1,10 +1,15 @@
-1. Removed Community Islands: I removed the community islands because I no longer want to spend a lot of time monitoring the community maps; likewise, all entries for the language that were being used, API keys, and code have been mostly removed
-2. Repository Reorganization: I haven’t released an update for this game in 7 months, so when I looked at the repository, it seemed pretty messy, so I started with the following new changes
-    - Deleted the content from `Roadmap.md`
-    - Organized MD and PDF legal documents in the `Legal Documents` folder into separate `PDF` and `MD` folders
-    - I’ve decided that the game will use the MD3 format going forward, so the other version has been removed and will no longer receive notifications or support from me
-    - Changed Privacy Policy and Terms of Service by removing all content related to cloud services
-    - Renamed Devlogs (flavortown) in Devlogs
+Commit [9210ead](https://github.com/Adium1000/Isometric-island/commit/9210ead3ad9d2eb84258da9643d19c5a91ba23e5)
 
-AI Ussage
-- Used AI for regenerating the PDFs witout the cloud services stuff, Deleting Cloud stuff from readme and more MD files
+I started adapting Material Design 3 to several windows in my project, such as Music, Float, and all the actions in the radial menu, After that, I started organizing the settings better and got rid of the separate pop-ups for Music and Float; I also replaced the full-screen loading spinner with a much more convenient one, and I updated the toasts to Material Design 3.
+
+AI Usage: I used AI to move Float and Music into Settings
+
+Commit [524f624](https://github.com/Adium1000/Isometric-island/commit/524f6244ec44a28423ed031e784a46fc920ecd37)
+
+I started adapting the game’s main interface (this includes the toolbar and main interface elements). Following the specified changes, the new UI is designed to be much more compatible with small-screen devices such as phones or tablets
+Now the new UI has the Erase and Block tools on the right side and also displays the history of the last 3 blocks, with the Undo and Redo tools below them; on the left side, we have the zoom controls as well as the File and Settings buttons
+New changes in the File menu: I moved “Island Settings” here and removed the “Other” option; now the “Delete Island” option is located under “Island Settings.”
+New changes in the Settings menu: The settings have been made much more organized and adapted to the new UI: the previews for the graphics settings have been removed, and the custom sliders have been removed.
+General changes to pop-ups: Adaptation to MD Expressive and adaptation to the interface.
+
+AI Usage: I used AI to change the MD style to MD Expressive; this went relatively smoothly, but it also required assistance in fixing some bugs related to hover effects, icons, and the corruption of other functional windows in the previous version (not all windows were fixed after that).
