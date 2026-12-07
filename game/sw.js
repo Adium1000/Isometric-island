@@ -11,7 +11,7 @@
 // This cache all the images and lazy loading all the music 
 // and Assets
 // ==========================================================
-const CACHE_NAME = 'material-island-settings-audio-motion-v6';
+const CACHE_NAME = 'material-island-material-toasts-tools-v15';
 const PRECACHE_ASSETS = [
     './',
     './index.html',
@@ -21,19 +21,6 @@ const PRECACHE_ASSETS = [
     './Assets/Audio/place.wav',
     './Assets/Audio/hotbar.wav',
     './Assets/Audio/eraser.wav',
-    './Assets/GUI/hotbar.png',
-    './Assets/GUI/selector.png',
-    './Assets/GUI/zoombar.png',
-    './Assets/GUI/zoomdot.png',
-    './Assets/GUI/zoom-.png',
-    './Assets/GUI/zoom+.png',
-    './Assets/GUI/save.png',
-    './Assets/GUI/undo.png',
-    './Assets/GUI/redo.png',
-    './Assets/GUI/bgon.png',
-    './Assets/GUI/bgoff.png',
-    './Assets/GUI/floaton.png',
-    './Assets/GUI/floatoff.png',
     './Assets/Blocks/eraser.png',
     './Assets/Blocks/dirt.png',
     './Assets/Blocks/dirt2.png',
@@ -53,7 +40,6 @@ const PRECACHE_ASSETS = [
 
 const LAZY_PATTERNS = [
     /Assets\/Blocks\//,
-    /Assets\/GUI\//,
     /Assets\/Audio\//,
     /Assets\/Icons\//,
 ];

@@ -17,6 +17,20 @@ window.__LANG_DATA__['ro'] = {
   _meta: { lang: 'ro', name: 'Română', flag: '🇷🇴' },
 
   //generic UI
+  hud: {
+    "eraser": "Radieră",
+    "blocks": "Blocuri",
+    "choose_block": "Alege un bloc",
+    "recent": "Ultimele trei blocuri",
+    "empty_recent": "Niciun bloc recent încă",
+    "no_blocks": "Nu am găsit blocuri",
+    "zoom_in": "Apropie",
+    "zoom_out": "Depărtează",
+    "files": "Fișiere",
+    "undo": "Anulează",
+    "redo": "Refă"
+},
+
   ui: {
     ok: 'OK',
     cancel: 'ANULARE',
@@ -54,7 +68,6 @@ window.__LANG_DATA__['ro'] = {
     time_night: 'Noapte',
     section_visuals: 'Vizual',
     pointer_settings: 'Setări pointer',
-    gui_label: 'Interfață',
     graphics: 'Grafică',
     photo_filters: 'Filtre foto',
     grid_overlay: 'Grilă',
@@ -63,7 +76,6 @@ window.__LANG_DATA__['ro'] = {
     slide_to_place: 'Glisează pentru plasare',
     fps_counter: 'Contor FPS',
     key_bindings: 'Taste rapide',
-    section_scale: 'Scară',
     section_language: 'LIMBĂ',
   },
 
@@ -102,12 +114,7 @@ window.__LANG_DATA__['ro'] = {
     btn_start: 'ÎNCEPE CONSTRUCȚIA',
   },
 
-  confirm_skip_zoom: {
-    title: 'Ești sigur?',
-    msg: 'Dacă ieși acum, opțiunile de scalare nu vor fi configurate și unele elemente UI se pot suprapune!\n\nDe asemenea, pe pasul următor găsești instrucțiunile pe care nu le vei citi (README)!',
-    btn_back: 'Înapoi la calibrări',
-    btn_exit: 'Ieșire :(',
-  },
+
 
   confirm_skip_readme: {
     title: 'Ești sigur?',
@@ -230,23 +237,12 @@ window.__LANG_DATA__['ro'] = {
   //pointer settings
   pointer_settings: {
     title: 'SETĂRI POINTER',
-    custom_cursors: 'Cursori personalizați',
     block_tooltips: 'Tooltipuri blocuri',
     cursor_trail: '✦ Urmă cursor',
   },
 
   //GUI theme
-  gui_settings: {
-    title: 'TEMĂ INTERFAȚĂ',
-    auto: 'AUTO',
-    auto_desc: 'Urmează clima',
-    brown: 'MARO',
-    brown_desc: 'Temă implicită',
-    blue: 'ALBASTRU',
-    blue_desc: 'Ploaie & Ninsoare',
-    green: 'VERDE',
-    green_desc: 'Temă vânt',
-  },
+
 
   //graphics settings
   graphics_settings: {
@@ -281,7 +277,7 @@ window.__LANG_DATA__['ro'] = {
       search: 'Căutare blocuri',
       grid: 'Grilă',
       eraser: 'Radieră',
-      page: 'Schimbă pagina',
+      page: "Blocuri",
       music: 'Setări audio',
       float: 'Setări animație insulă',
     },
@@ -388,8 +384,8 @@ window.__LANG_DATA__['ro'] = {
     btn_next: 'Următor ▶',
     btn_start: 'Începe construcția! 🏝️',
     steps: {
-      hotbar:   { title: 'Hotbar',           text: 'Aceasta este bara de blocuri! Apasă pe orice bloc pentru a-l selecta, apoi dă click pe insulă pentru a-l plasa. Folosește săgețile pentru mai multe blocuri.' },
-      zoom:     { title: 'Zoom Bar',          text: 'Folosește Zoom Bar-ul pentru a mări sau micșora vederea insulei. Apasă + sau − sau trage dot-ul.' },
+      hotbar: {"title":"Blocuri și istoric","text":"Alege un bloc de la butonul din dreapta. Ultimele trei materiale rămân sub el, urmate de Anulează și Refă."},
+      zoom: {"title":"Perspectivă","text":"Folosește + și − din stânga pentru zoom. Ține apăsat pentru a continua."},
       radial:   { title: 'Radial Menu',       text: 'Click dreapta (sau apăsare lungă pe mobil) oriunde pe insulă deschide Radial Menu — acces rapid la Brush, Mirror, Undo și mai mult!', action: 'Deschide Radial Menu' },
       save:     { title: 'Meniu File',        text: 'Pictograma de salvare deschide meniul File complet: salvezi insula, încarci coduri, gestionezi slot-uri, schimbi setări și multe altele!', action: 'Deschide File' },
       done:     { title: 'Ești gata!',        text: 'Acum știi tot ce trebuie! Construiește-ți insula, experimentează cu blocuri și salvează-ți creațiile. Mult succes! 🏝️' },
@@ -473,4 +469,35 @@ window.__LANG_DATA__['ro'] = {
     wood:        'Lemn: Decorațiune naturală',
     leaf:        'Frunze: Decorațiune naturală',
   },
+};
+Object.assign(window.__LANG_DATA__.ro, {
+  "appearance": {
+    "dark_theme": "Interfață întunecată",
+    "welcome_ready": "Insula ta este gata. Alege un bloc și începe să construiești."
+  },
+  "block_categories": {
+    "all": "Toate",
+    "natural": "Naturale",
+    "decoration": "Decor",
+    "nature": "Natură",
+    "winter": "Iarnă"
+  }
+});
+
+// labels for interchangeable tools and icon-only save actions.
+Object.assign(window.__LANG_DATA__.ro.hud, {"settings":"Setări"});
+Object.assign(window.__LANG_DATA__.ro.block_categories, {"tools":"Unelte"});
+window.__LANG_DATA__.ro.block_catalog = {"terraform":"Terraformare"};
+Object.assign(window.__LANG_DATA__.ro.save_slots, {"save_label":"Salvare","no_preview":"Previzualizare indisponibilă","btn_save":"Salvează","btn_load":"Încarcă","btn_del":"Șterge"});
+window.__LANG_DATA__.ro.embed = Object.assign(window.__LANG_DATA__.ro.embed || {}, {"copy_btn":"Copiază codul iframe","copy_error":"Codul iframe nu a putut fi copiat."});
+window.__LANG_DATA__.ro.catalog_tools = {
+  "brush": "Mărime pensulă",
+  "mirror": "Mod oglindă",
+  "grid": "Grilă",
+  "settings": "Setări",
+  "presentation": "Prezentare",
+  "magic_wand": "Baghetă magică",
+  "terraform": "Terraformare",
+  "line_tool": "Linie",
+  "circle_tool": "Cerc"
 };

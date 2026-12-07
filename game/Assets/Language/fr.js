@@ -17,8 +17,20 @@
 window.__LANG_DATA__ = window.__LANG_DATA__ || {};
 window.__LANG_DATA__['fr'] = {
   _meta: { lang: 'fr', name: 'Français', flag: '🇫🇷' },
+  hud: {
+    "eraser": "Gomme",
+    "blocks": "Blocs",
+    "choose_block": "Choisir un bloc",
+    "recent": "Trois derniers blocs",
+    "empty_recent": "Aucun bloc récent",
+    "no_blocks": "Aucun bloc trouvé",
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière",
+    "files": "Fichiers",
+    "undo": "Annuler",
+    "redo": "Rétablir"
+},
 
-  //generic UI
   ui: {
     ok: 'OK',
     cancel: 'ANNULER',
@@ -56,7 +68,6 @@ window.__LANG_DATA__['fr'] = {
     time_night: 'Nuit',
     section_visuals: 'Visuels',
     pointer_settings: 'Paramètres du curseur',
-    gui_label: 'Interface',
     graphics: 'Graphismes',
     photo_filters: 'Filtres photo',
     grid_overlay: 'Grille superposée',
@@ -65,7 +76,6 @@ window.__LANG_DATA__['fr'] = {
     slide_to_place: 'Glisser pour placer',
     fps_counter: 'Compteur FPS',
     key_bindings: 'Raccourcis clavier',
-    section_scale: 'Échelle',
     section_language: 'LANGUE',
   },
 
@@ -103,12 +113,7 @@ window.__LANG_DATA__['fr'] = {
     btn_next: 'SUIVANT ▶',
     btn_start: 'COMMENCER À CONSTRUIRE',
   },
-  confirm_skip_zoom: {
-    title: 'Êtes-vous sûr(e) ?',
-    msg: 'Si vous quittez maintenant, les options de mise à l\'échelle peuvent ne pas être configurées et certains éléments de l\'interface peuvent se chevaucher en créant des bugs !\n\nÀ l\'étape suivante vous trouverez aussi des Instructions que vous ne lirez pas (README) !',
-    btn_back: 'Retour aux calibrations',
-    btn_exit: 'Quitter :(',
-  },
+
 
   confirm_skip_readme: {
     title: 'Êtes-vous sûr(e) ?',
@@ -231,23 +236,12 @@ window.__LANG_DATA__['fr'] = {
   //pointer settings
   pointer_settings: {
     title: 'PARAMÈTRES DU CURSEUR',
-    custom_cursors: 'Curseurs personnalisés',
     block_tooltips: 'Infobulles des blocs',
     cursor_trail: '✦ Traînée du curseur',
   },
 
   //GUI theme
-  gui_settings: {
-    title: 'THÈME DE L\'INTERFACE',
-    auto: 'AUTO',
-    auto_desc: 'Suit le climat',
-    brown: 'MARRON',
-    brown_desc: 'Thème par défaut',
-    blue: 'BLEU',
-    blue_desc: 'Pluie et neige',
-    green: 'VERT',
-    green_desc: 'Thème vent',
-  },
+
 
   //graphics settings
   graphics_settings: {
@@ -282,7 +276,7 @@ window.__LANG_DATA__['fr'] = {
       search: 'Recherche de blocs',
       grid: 'Grille superposée',
       eraser: 'Gomme',
-      page: 'Changer de page',
+      page: "Blocs",
       music: 'Paramètres audio',
       float: 'Animation de l’île',
     },
@@ -389,8 +383,8 @@ window.__LANG_DATA__['fr'] = {
     btn_next: 'Suivant ▶',
     btn_start: 'Commencer à construire ! ',
     steps: {
-      hotbar:     { title: 'Barre d\'outils',   text: 'C\'est la barre de blocs ! Cliquez sur un bloc pour le sélectionner, puis cliquez sur l\'île pour le placer. Utilisez les flèches pour plus de blocs.' },
-      zoom:       { title: 'Barre de zoom',      text: 'Utilisez la barre de zoom pour zoomer ou dézoomer sur l\'île. Appuyez sur + ou − ou faites glisser le point.' },
+      hotbar: {"title":"Blocs et historique","text":"Choisissez un bloc avec le bouton à droite. Les trois derniers matériaux restent dessous, suivis par Annuler et Rétablir."},
+      zoom: {"title":"Contrôles de vue","text":"Utilisez + et − à gauche pour zoomer. Maintenez un bouton pour continuer."},
       radial:     { title: 'Menu radial',        text: 'Faites un clic droit (ou appui long sur mobile) n\'importe où sur l\'île pour ouvrir le menu radial — accès rapide au pinceau, miroir, annuler et plus !', action: 'Ouvrir le menu radial' },
       save:       { title: 'Menu fichier',       text: 'L\'icône de sauvegarde ouvre le menu Fichier complet : sauvegardez votre île, chargez des codes, gérez les emplacements, changez les paramètres et bien plus !', action: 'Ouvrir le fichier' },
       done:       { title: 'Vous êtes prêt(e) !', text: 'Vous savez maintenant tout ce qu\'il faut ! Construisez votre île, expérimentez avec les blocs et enregistrez vos créations. Bonne chance ! 🏝️' },
@@ -480,4 +474,36 @@ window.__LANG_DATA__['fr'] = {
     wood:        'Bois : Décoration naturelle',
     leaf:        'Feuille : Décoration naturelle',
   },
+};
+
+Object.assign(window.__LANG_DATA__.fr, {
+  "appearance": {
+    "dark_theme": "Interface sombre",
+    "welcome_ready": "Votre île est prête. Choisissez un bloc et commencez à construire."
+  },
+  "block_categories": {
+    "all": "Tous",
+    "natural": "Naturels",
+    "decoration": "Déco",
+    "nature": "Nature",
+    "winter": "Hiver"
+  }
+});
+
+// labels for interchangeable tools and icon-only save actions.
+Object.assign(window.__LANG_DATA__.fr.hud, {"settings":"Paramètres"});
+Object.assign(window.__LANG_DATA__.fr.block_categories, {"tools":"Outils"});
+window.__LANG_DATA__.fr.block_catalog = {"terraform":"Terraformation"};
+Object.assign(window.__LANG_DATA__.fr.save_slots, {"save_label":"Sauvegarde","no_preview":"Aperçu indisponible","btn_save":"Enregistrer","btn_load":"Charger","btn_del":"Supprimer"});
+window.__LANG_DATA__.fr.embed = Object.assign(window.__LANG_DATA__.fr.embed || {}, {"copy_btn":"Copier le code intégré","copy_error":"Impossible de copier le code intégré."});
+window.__LANG_DATA__.fr.catalog_tools = {
+  "brush": "Taille du pinceau",
+  "mirror": "Mode miroir",
+  "grid": "Grille",
+  "settings": "Paramètres",
+  "presentation": "Présentation",
+  "magic_wand": "Baguette magique",
+  "terraform": "Terraformation",
+  "line_tool": "Ligne",
+  "circle_tool": "Cercle"
 };

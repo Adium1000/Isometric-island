@@ -19,8 +19,20 @@
 window.__LANG_DATA__ = window.__LANG_DATA__ || {};
 window.__LANG_DATA__['en'] = {
   _meta: { lang: 'en', name: 'English', flag: '🇬🇧' },
+  hud: {
+    "eraser": "Eraser",
+    "blocks": "Blocks",
+    "choose_block": "Choose a block",
+    "recent": "Last three blocks",
+    "empty_recent": "No recent block yet",
+    "no_blocks": "No blocks found",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "files": "Files",
+    "undo": "Undo",
+    "redo": "Redo"
+},
 
-  //generic UI
   ui: {
     ok: 'OK',
     cancel: 'CANCEL',
@@ -58,7 +70,6 @@ window.__LANG_DATA__['en'] = {
     time_night: 'Night',
     section_visuals: 'Visuals',
     pointer_settings: 'Pointer Settings',
-    gui_label: 'GUI',
     graphics: 'Graphics',
     photo_filters: 'Photo Filters',
     grid_overlay: 'Grid Overlay',
@@ -67,7 +78,6 @@ window.__LANG_DATA__['en'] = {
     slide_to_place: 'Slide to place',
     fps_counter: 'FPS Counter',
     key_bindings: 'Key Bindings',
-    section_scale: 'Scale',
     section_language: 'LANGUAGE',
   },
 
@@ -106,12 +116,7 @@ window.__LANG_DATA__['en'] = {
     btn_start: 'START BUILDING',
   },
 
-  confirm_skip_zoom: {
-    title: 'Are you sure?',
-    msg: 'If you exit now scaling options may not be configured and some UI elements can intercalate creating bugs!\n\nAlso on the next step you will find some Instructions that you will not read (README)!',
-    btn_back: 'Back to Calibrations',
-    btn_exit: 'Exit :(',
-  },
+
 
   confirm_skip_readme: {
     title: 'Are you sure?',
@@ -234,23 +239,12 @@ window.__LANG_DATA__['en'] = {
   //pointer settings
   pointer_settings: {
     title: 'POINTER SETTINGS',
-    custom_cursors: 'Custom Cursors',
     block_tooltips: 'Block Tooltips',
     cursor_trail: '✦ Cursor Trail',
   },
 
   //GUI theme
-  gui_settings: {
-    title: 'GUI THEME',
-    auto: 'AUTO',
-    auto_desc: 'Follows climate',
-    brown: 'BROWN',
-    brown_desc: 'Default theme',
-    blue: 'BLUE',
-    blue_desc: 'Rain & Snow',
-    green: 'GREEN',
-    green_desc: 'Wind theme',
-  },
+
 
   //graphics settings
   graphics_settings: {
@@ -285,7 +279,7 @@ window.__LANG_DATA__['en'] = {
       search: 'Block Search',
       grid: 'Grid Overlay',
       eraser: 'Eraser',
-      page: 'Switch Page',
+      page: "Blocks",
       music: 'Audio Settings',
       float: 'Island Animation Settings',
     },
@@ -392,8 +386,8 @@ window.__LANG_DATA__['en'] = {
     btn_next: 'Next ▶',
     btn_start: 'Start Building! ',
     steps: {
-      hotbar:     { title: 'Hotbar',        text: 'This is the block bar! Click any block to select it, then click on the island to place it. Use the arrows for more blocks.' },
-      zoom:       { title: 'Zoom Bar',       text: 'Use the Zoom Bar to zoom in or out of the island view. Press + or − or drag the dot.' },
+      hotbar: {"title":"Blocks and history","text":"Choose a block from the right-hand button. Your last three materials stay below it, followed by Undo and Redo."},
+      zoom: {"title":"View controls","text":"Use + and − on the left to zoom. Hold a button to keep zooming."},
       radial:     { title: 'Radial Menu',    text: 'Right-click (or long-press on mobile) anywhere on the island to open the Radial Menu — quick access to Brush, Mirror, Undo and more!', action: 'Open Radial Menu' },
       save:       { title: 'File Menu',      text: 'The save icon opens the full File menu: save your island, load codes, manage slots, change settings and much more!', action: 'Open File' },
       done:       { title: 'You\'re ready!', text: 'Now you know everything you need! Build your island, experiment with blocks and save your creations. Good luck! 🏝️' },
@@ -486,4 +480,36 @@ window.__LANG_DATA__['en'] = {
     wood:        'Wood: Natural Decoration',
     leaf:        'Leaf: Natural Decoration',
   },
+};
+
+Object.assign(window.__LANG_DATA__.en, {
+  "appearance": {
+    "dark_theme": "Dark interface",
+    "welcome_ready": "Your island is ready. Choose a block and start building."
+  },
+  "block_categories": {
+    "all": "All",
+    "natural": "Natural",
+    "decoration": "Decor",
+    "nature": "Nature",
+    "winter": "Winter"
+  }
+});
+
+// labels for interchangeable tools and icon-only save actions.
+Object.assign(window.__LANG_DATA__.en.hud, {"settings":"Settings"});
+Object.assign(window.__LANG_DATA__.en.block_categories, {"tools":"Tools"});
+window.__LANG_DATA__.en.block_catalog = {"terraform":"Terraforming"};
+Object.assign(window.__LANG_DATA__.en.save_slots, {"save_label":"Save","no_preview":"No preview","btn_save":"Save","btn_load":"Load","btn_del":"Delete"});
+window.__LANG_DATA__.en.embed = Object.assign(window.__LANG_DATA__.en.embed || {}, {"copy_btn":"Copy embed code","copy_error":"Could not copy the embed code."});
+window.__LANG_DATA__.en.catalog_tools = {
+  "brush": "Brush size",
+  "mirror": "Mirror mode",
+  "grid": "Grid overlay",
+  "settings": "Settings",
+  "presentation": "Presentation",
+  "magic_wand": "Magic wand",
+  "terraform": "Terraforming",
+  "line_tool": "Line tool",
+  "circle_tool": "Circle tool"
 };

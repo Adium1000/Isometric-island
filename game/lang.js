@@ -68,6 +68,12 @@
         else label.appendChild(document.createTextNode(t(key)));
     }
     function _applyDOMExtra() {
+        // Orientation: range controls keep translated accessible names after each language change.
+        // Iconitele raman vizibile; cititorul de ecran primeste eticheta setarii.
+        const speedRange = _id('float-speed-range');
+        const volumeRange = _id('music-volume-range');
+        if (speedRange) speedRange.setAttribute('aria-label', t('island_motion.speed_label'));
+        if (volumeRange) volumeRange.setAttribute('aria-label', t('audio.volume_label'));
         _setQS('#graphics-settings-popup h2', 'graphics_settings.title');
         _setSwitchLabel('sw-shadows',         'graphics_settings.shadows');
         _setSwitchLabel('sw-leaves',          'graphics_settings.leaves');
@@ -103,15 +109,8 @@
         _setChildText('fmode-jiggle',    '.float-mode-label', 'island_motion.jiggle');
         _setQS('#float-speed-bar-row .visual-option-label', 'island_motion.speed_label');
         // Categoria Audio isi traduce antetul prin data-t.
-        const musicRows = document.querySelectorAll('#audio-settings .visual-option-row');
-        if (musicRows[0]) {
-            const lbl = musicRows[0].querySelector('.visual-option-label');
-            if (lbl) lbl.textContent = t('audio.bg_music');
-        }
-        if (musicRows[1]) {
-            const lbl = musicRows[1].querySelector('.visual-option-label');
-            if (lbl) lbl.textContent = t('audio.volume_label');
-        }
+        // Orientation: Audio labels use data-t spans so language updates preserve their icons.
+        // Traducem doar numele optiunii, fara sa stergem pictograma Material.
         _setQS('#settings-menu-popup h2', 'settings_menu.title');
         _setQS('#analytics-popup h2', 'analytics.title');
         const statLabels = document.querySelectorAll('#analytics-summary-row .analytics-stat-label');
@@ -120,21 +119,9 @@
         if (statLabels[2]) statLabels[2].textContent = t('analytics.layers_label');
         _setQS('#achievements-popup h2', 'achievements.title');
         _setQS('#save-slots-popup h2', 'save_slots.title');
-        [0, 1, 2].forEach(i => {
-            const emptyEl = _id('save-slot-empty-' + i);
-            if (emptyEl) emptyEl.textContent = t('save_slots.empty');
-            const loadBtn = _id('save-slot-load-' + i);
-            if (loadBtn) loadBtn.textContent = t('save_slots.load');
-            const delBtn = _id('save-slot-del-' + i);
-            if (delBtn) delBtn.textContent = t('save_slots.delete');
-            const card = _id('save-slot-' + i);
-            if (card) {
-                const saveBtn = card.querySelector('.save-slot-btn.save');
-                if (saveBtn) saveBtn.textContent = t('save_slots.save') || 'SAVE';
-                const labelEl = card.querySelector('.save-slot-label');
-                if (labelEl) labelEl.textContent = t('save_slots.slot') + ' ' + (i + 1);
-            }
-        });
+        // Orientation: the slot renderer owns translated titles and accessible icon labels.
+        // Nu mai inlocuim icoanele Save, Load sau Delete cu textContent.
+        if (typeof renderSaveSlots === 'function') renderSaveSlots();
         if (typeof _renderKeyBindingsList === 'function') {
             if (window._keyBindings) {
                 const labelMap = {
