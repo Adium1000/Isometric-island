@@ -33,14 +33,18 @@
     <meta id="tw-description" name="twitter:description" content="Check out my island built in Isometric Island!" />
     <meta id="tw-image" name="twitter:image" content="./Assets/Icons/favicon-96x96.png" />
     <script>try { document.documentElement.dataset.uiTheme = localStorage.getItem('ii_ui_theme') === 'dark' ? 'dark' : 'light'; } catch (_) { document.documentElement.dataset.uiTheme = 'light'; }</script>
+    <link rel="preload" href="./Assets/Fonts/Roboto.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./Assets/Fonts/PressStart2P.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./Assets/Icons/MaterialSymbolsRounded.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./Assets/Fonts/fonts.css">
     <link rel="stylesheet" href="style.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    
     <link rel="preload" href="style.css" as="style">
     <link rel="preload" href="game.js" as="script">
     <link rel="preload" href="../Assets/Audio/hotbar.wav" as="audio">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+    
+    
     <style id="tutorial-css">
 
 #tut-overlay {
@@ -217,102 +221,7 @@
 }
 #tut-action-btn:hover { background: #256025; border-color: #adffa8; }
     </style>
-    <style>
-        #about-author {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
-            color: #c8b89a;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-        #about-links {
-            display: flex;
-            flex-direction: row;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-        }
-        .about-link {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 7px;
-            color: var(--gui-accent, #ffdf80);
-            text-decoration: none;
-            border: 1.5px solid var(--gui-accent, #ffdf80);
-            padding: 5px 10px;
-            border-radius: 2px;
-            background: rgba(0,0,0,0.25);
-            transition: background 0.15s, color 0.15s;
-            letter-spacing: 0.5px;
-        }
-        .about-link:hover {
-            background: var(--gui-accent, #ffdf80);
-            color: #1a1208;
-        }
-        #confirm-skip-zoom-overlay,
-        #confirm-skip-readme-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.75);
-            z-index: 100001;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-        #confirm-skip-zoom-overlay.popup-visible,
-        #confirm-skip-readme-overlay.popup-visible { opacity: 1; }
-
-        #confirm-skip-zoom-wrapper,
-        #confirm-skip-readme-wrapper {
-            transform: scale(0.88) translateY(20px);
-            transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-        }
-        #confirm-skip-zoom-overlay.popup-visible #confirm-skip-zoom-wrapper,
-        #confirm-skip-readme-overlay.popup-visible #confirm-skip-readme-wrapper {
-            transform: scale(1) translateY(0);
-        }
-
-        #confirm-skip-zoom-popup,
-        #confirm-skip-readme-popup {
-            background: var(--gui-bg, #2a1d0e);
-            border: 4px solid var(--gui-border, #6b4c2a);
-            box-shadow: 6px 6px 0 var(--gui-bg-dark, #1a1208);
-            padding: 28px 30px 22px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            width: 310px;
-            font-family: 'Press Start 2P', cursive;
-        }
-        #confirm-skip-zoom-popup h2,
-        #confirm-skip-readme-popup h2 {
-            margin: 0;
-            color: #ffdf80;
-            font-size: 11px;
-            text-shadow: 2px 2px #1a1208;
-            text-align: center;
-            letter-spacing: 1px;
-        }
-        #confirm-skip-zoom-msg,
-        #confirm-skip-readme-msg {
-            margin: 0;
-            color: #e8d5b0;
-            font-size: 7px;
-            text-align: center;
-            line-height: 2;
-            letter-spacing: 0.5px;
-        }
-        #confirm-skip-zoom-btns,
-        #confirm-skip-readme-btns {
-            display: flex;
-            gap: 12px;
-            width: 100%;
-            margin-top: 4px;
-        }
-    </style>
+    
 
 </head>
 <body>
@@ -374,492 +283,104 @@ window.hideCacheLoading = function() {
 <canvas id="weather-canvas"></canvas>
 
 <div id="save-toast" role="status" aria-live="polite" aria-atomic="true">Succesfully Saved!</div>
-<div id="agreement-overlay" style="display:none;" class="ui-dialog-overlay">
-    <div id="agreement-wrapper" class="ui-dialog-motion">
-<div id="agreement-popup" class="md3-dialog" role="dialog" aria-labelledby="agreement-popup-title">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">policy</span>
-            <h2 id="agreement-popup-title" data-t="agreement.title">Before You Play</h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="agreement-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="closeMd3Agreement()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">
-            <div id="agreement-header">
-                <div class="sub" style="margin-top:10px;" data-t="agreement.subtitle">Please read and accept our policies to continue</div>
-            </div>
-            <hr class="wdivider">
-            <div id="agreement-tabs">
-                <button class="agreement-tab active" id="tab-privacy" onclick="switchAgreementTab('privacy')" data-t="agreement.tab_privacy">Privacy Policy</button>
-                <button class="agreement-tab" id="tab-terms" onclick="switchAgreementTab('terms')" data-t="agreement.tab_terms">Terms of Service</button>
-                <button class="agreement-tab agreement-tab-info" id="tab-imprint" onclick="switchAgreementTab('imprint')" data-t="agreement.tab_imprint">Imprint</button>
-                <button class="agreement-tab agreement-tab-info" id="tab-aup" onclick="switchAgreementTab('aup')" data-t="agreement.tab_aup">AUP</button>
-                <button class="agreement-tab agreement-tab-info" id="tab-dmca" onclick="switchAgreementTab('dmca')" data-t="agreement.tab_dmca">DMCA</button>
-            </div>
-            <div id="agreement-doc-wrap">
-                <div id="agreement-loading-privacy" class="agreement-loading">Loading...</div>
-                <div id="agreement-loading-terms" class="agreement-loading" style="display:none;">Loading...</div>
-                <div id="agreement-loading-imprint" class="agreement-loading" style="display:none;">Loading...</div>
-                <div id="agreement-loading-aup" class="agreement-loading" style="display:none;">Loading...</div>
-                <div id="agreement-loading-dmca" class="agreement-loading" style="display:none;">Loading...</div>
-                <div id="agreement-content-privacy" class="agreement-content" style="display:none;"></div>
-                <div id="agreement-content-terms" class="agreement-content" style="display:none;"></div>
-                <div id="agreement-content-imprint" class="agreement-content" style="display:none;"></div>
-                <div id="agreement-content-aup" class="agreement-content" style="display:none;"></div>
-                <div id="agreement-content-dmca" class="agreement-content" style="display:none;"></div>
-            </div>
-            <div id="agreement-pdf-bar">
-                <button class="btn-open-pdf" id="pdf-btn-privacy" onclick="openDocPdf('privacy')" title="Open as PDF">&#128196; Open as PDF</button>
-                <button class="btn-open-pdf" id="pdf-btn-terms" onclick="openDocPdf('terms')" title="Open as PDF" style="display:none;">&#128196; Open as PDF</button>
-                <button class="btn-open-pdf" id="pdf-btn-imprint" onclick="openDocPdf('imprint')" title="Open as PDF" style="display:none;">&#128196; Open as PDF</button>
-                <button class="btn-open-pdf" id="pdf-btn-aup" onclick="openDocPdf('aup')" title="Open as PDF" style="display:none;">&#128196; Open as PDF</button>
-                <button class="btn-open-pdf" id="pdf-btn-dmca" onclick="openDocPdf('dmca')" title="Open as PDF" style="display:none;">&#128196; Open as PDF</button>
-            </div>
-            <hr class="wdivider" style="margin: 10px 0 12px;">
-            <div id="agreement-checks">
-                <label class="agreement-check-row">
-                    <input type="checkbox" id="check-privacy" onchange="updateAgreementBtn()">
-                    <span>I have read and accept the <strong>Privacy Policy</strong></span>
-                </label>
-                <label class="agreement-check-row">
-                    <input type="checkbox" id="check-terms" onchange="updateAgreementBtn()">
-                    <span>I have read and accept the <strong>Terms of Service</strong></span>
-                </label>
-            </div>
-            <div id="agreement-footer">
-                <button class="btn-welcome-ok" id="agreement-accept-btn" onclick="acceptAgreement()" disabled style="opacity:0.45;cursor:not-allowed;">ACCEPT &amp; CONTINUE &#9654;</button>
-            </div>
-        
-    </div>
+<div id="agreement-overlay" class="ui-dialog-overlay" style="display:none" onclick="if(event.target===this)closeLicensesView()">
+ <div id="agreement-wrapper" class="ui-dialog-motion"><div id="agreement-popup" class="md3-dialog expressive-window legal-window" role="dialog" aria-modal="true" aria-labelledby="agreement-popup-title">
+ <div class="md3-dialog-titlebar"><div class="md3-dialog-heading"><span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">policy</span><h2 id="agreement-popup-title" data-t="ui_dialogs.legal_title">Licenses & documents</h2></div><div class="md3-dialog-actions"><button type="button" id="agreement-popup-close-btn" class="md3-icon-btn md3-dialog-icon-btn md3-dialog-close" onclick="closeLicensesView()" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div></div>
+ <div class="md3-dialog-body legal-layout"><nav id="agreement-tabs" aria-label="Documents">
+<button type="button" class="legal-nav-item active" id="tab-privacy" onclick="switchAgreementTab('privacy')" aria-pressed="true"><span class="material-symbols-rounded" aria-hidden="true">verified_user</span><span data-t="agreement.tab_privacy">Privacy Policy</span></button>
+<button type="button" class="legal-nav-item" id="tab-terms" onclick="switchAgreementTab('terms')" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">gavel</span><span data-t="agreement.tab_terms">Terms of Service</span></button>
+<button type="button" class="legal-nav-item" id="tab-roboto" onclick="switchAgreementTab('roboto')" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">code</span><span>Roboto</span></button>
+<button type="button" class="legal-nav-item" id="tab-pressstart" onclick="switchAgreementTab('pressstart')" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">code</span><span>Press Start 2P</span></button>
+<button type="button" class="legal-nav-item" id="tab-material" onclick="switchAgreementTab('material')" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">category</span><span>Material Symbols</span></button>
+ </nav><section id="agreement-doc-wrap"><div id="legal-document-scroll">
+<div id="agreement-loading-privacy" class="agreement-loading" data-t="ui_dialogs.loading">Loading document…</div><article id="agreement-content-privacy" class="agreement-content" aria-labelledby="tab-privacy" hidden></article>
+<div id="agreement-loading-terms" class="agreement-loading" hidden data-t="ui_dialogs.loading">Loading document…</div><article id="agreement-content-terms" class="agreement-content" aria-labelledby="tab-terms" hidden></article>
+<div id="agreement-loading-roboto" class="agreement-loading" hidden data-t="ui_dialogs.loading">Loading document…</div><article id="agreement-content-roboto" class="agreement-content" aria-labelledby="tab-roboto" hidden></article>
+<div id="agreement-loading-pressstart" class="agreement-loading" hidden data-t="ui_dialogs.loading">Loading document…</div><article id="agreement-content-pressstart" class="agreement-content" aria-labelledby="tab-pressstart" hidden></article>
+<div id="agreement-loading-material" class="agreement-loading" hidden data-t="ui_dialogs.loading">Loading document…</div><article id="agreement-content-material" class="agreement-content" aria-labelledby="tab-material" hidden></article>
+ </div></section></div>
+ <div id="legal-acceptance-footer" class="md3-dialog-footer" hidden>
+ <label class="legal-consent-row" for="legal-accept-checkbox"><input type="checkbox" id="legal-accept-checkbox" onchange="syncLegalAcceptance()"><span data-t="ui_dialogs.accept_label">I accept the Privacy Policy and Terms of Service.</span></label>
+ <button type="button" id="legal-accept-button" disabled onclick="acceptLegalDocuments()"><span class="material-symbols-rounded" aria-hidden="true">check</span><span data-t="ui_dialogs.accept_continue">Accept and play</span></button>
+ </div>
+ </div></div>
 </div>
-    </div>
-</div>
-<style>
-    #agreement-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.82);
-        z-index: 100010;
-        justify-content: center;
-        align-items: center;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-    #agreement-overlay.popup-visible { opacity: 1; }
-    #agreement-wrapper {
-        transform: scale(0.88) translateY(20px);
-        transition: transform 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-        max-height: 90vh;
-        display: flex;
-    }
-    #agreement-overlay.popup-visible #agreement-wrapper { transform: scale(1) translateY(0); }
-    #agreement-popup {
-        background: var(--gui-bg, #2a1d0e);
-        border: 4px solid var(--gui-border, #6b4c2a);
-        box-shadow: 8px 8px 0 var(--gui-bg-dark, #1a1208);
-        padding: 24px 28px 20px 28px;
-        display: flex;
-        flex-direction: column;
-        width: min(640px, 92vw);
-        max-height: 88vh;
-        font-family: 'Press Start 2P', cursive;
-        overflow: hidden;
-    }
-    #agreement-header h2 {
-        color: #ffdf80;
-        font-size: 12px;
-        margin: 0 0 12px 0;
-        text-shadow: 2px 2px #1a1208;
-        letter-spacing: 1px;
-    }
-    #agreement-header .sub {
-        color: #ffffff !important;
-    }
-    #agreement-tabs {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 10px;
-    }
-    .agreement-tab {
-        font-family: 'Press Start 2P', cursive;
-        font-size: 7px;
-        padding: 7px 12px;
-        background: rgba(0,0,0,0.3);
-        border: 2px solid var(--gui-border, #6b4c2a);
-        color: #c8b89a;
-        cursor: pointer;
-        letter-spacing: 0.5px;
-        transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .agreement-tab.active {
-        background: var(--gui-accent, #ffdf80);
-        color: #1a1208;
-        border-color: var(--gui-accent, #ffdf80);
-    }
-    .agreement-tab:not(.active):hover {
-        background: rgba(255,223,128,0.12);
-        color: #ffdf80;
-        border-color: #ffdf80;
-    }
-    #agreement-doc-wrap {
-        flex: 1;
-        min-height: 0;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        border: 2px solid var(--gui-border, #6b4c2a);
-        background: rgba(0,0,0,0.25);
-        margin-bottom: 0;
-    }
-    .agreement-loading {
-        color: #c8b89a;
-        font-size: 7px;
-        padding: 20px;
-        text-align: center;
-        letter-spacing: 1px;
-    }
-    .agreement-content {
-        overflow-y: auto;
-        padding: 14px 16px;
-        color: #e8d5b0;
-        font-family: 'Press Start 2P', cursive;
-        font-size: 6.5px;
-        line-height: 2.2;
-        letter-spacing: 0.3px;
-        max-height: 260px;
-    }
-    .agreement-content h1, .agreement-content h2, .agreement-content h3 {
-        color: #ffdf80;
-        margin: 10px 0 6px;
-        font-size: 8px;
-    }
-    .agreement-content a { color: #adffa8; }
-    .agreement-content strong { color: #fff8e1; }
-    .agreement-content ul, .agreement-content ol { padding-left: 18px; }
-    .agreement-content li { margin-bottom: 4px; }
-    #agreement-checks {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-bottom: 14px;
-    }
-    .agreement-check-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        font-family: 'Press Start 2P', cursive;
-        font-size: 6.5px;
-        color: #c8b89a;
-        letter-spacing: 0.4px;
-        line-height: 1.8;
-        user-select: none;
-    }
-    .agreement-check-row input[type="checkbox"] {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-        cursor: pointer;
-        accent-color: #ffdf80;
-    }
-    .agreement-check-row input[type="checkbox"] {
-        appearance: none;
-        -webkit-appearance: none;
-        width: 14px;
-        height: 14px;
-        background: var(--gui-bg-dark, #1a1208);
-        border: 2px solid var(--gui-accent, #ffdf80);
-        box-shadow: 2px 2px 0 var(--gui-bg-dark, #1a1208);
-        cursor: pointer;
-        position: relative;
-        image-rendering: pixelated;
-        flex-shrink: 0;
-        transition: background 0.1s;
-    }
-    .agreement-check-row input[type="checkbox"]:checked {
-        background: var(--gui-accent, #ffdf80);
-    }
-    .agreement-check-row input[type="checkbox"]:checked::after {
-        content: '';
-        position: absolute;
-        left: 1px;
-        top: 1px;
-        width: 8px;
-        height: 8px;
-        background: var(--gui-bg-dark, #1a1208);
-        clip-path: polygon(0% 50%, 30% 80%, 100% 10%, 80% 0%, 30% 55%, 15% 35%);
-        image-rendering: pixelated;
-    }
-    .agreement-content::-webkit-scrollbar { width: 8px; height: 8px; }
-    .agreement-content::-webkit-scrollbar-track { background: var(--gui-bg-dark, #1a1208); border: 1px solid var(--gui-border, #6b4c2a); }
-    .agreement-content::-webkit-scrollbar-thumb { background: var(--gui-bg, #2a1d0e); border: 1px solid var(--gui-accent, #ffdf80); image-rendering: pixelated; }
-    .agreement-content::-webkit-scrollbar-thumb:hover { background: var(--gui-bg, #2a1d0e); }
-    .agreement-check-row strong { color: #ffdf80; }
-    #agreement-footer {
-        display: flex;
-        justify-content: center;
-    }
-    #agreement-pdf-bar {
-        display: flex;
-        justify-content: flex-end;
-        padding: 5px 0 2px;
-    }
-    .btn-open-pdf {
-        font-family: 'Press Start 2P', cursive;
-        font-size: 6px;
-        padding: 5px 10px;
-        background: rgba(0,0,0,0.3);
-        border: 2px solid var(--gui-border, #6b4c2a);
-        color: #adffa8;
-        cursor: pointer;
-        letter-spacing: 0.4px;
-        transition: background 0.15s, border-color 0.15s;
-    }
-    .btn-open-pdf:hover {
-        background: rgba(173,255,168,0.12);
-        border-color: #adffa8;
-    }
-    .agreement-tab-info {
-        opacity: 0.75;
-    }
-    .agreement-tab-info.active {
-        opacity: 1;
-    }
-    .lang-btn {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 7px;
-        padding: 5px 9px;
-        background: var(--gui-bg-dark, #1a1208);
-        border: 2px solid var(--gui-border, #6b4c2a);
-        color: #c8b89a;
-        cursor: pointer;
-        letter-spacing: 0.4px;
-        transition: background 0.12s, border-color 0.12s, color 0.12s;
-        white-space: nowrap;
-        clip-path: polygon(0% 3px, 3px 3px, 3px 0%, calc(100% - 3px) 0%, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0% calc(100% - 3px));
-    }
-    .lang-btn:hover {
-        border-color: var(--gui-accent, #ffdf80);
-        color: var(--gui-accent, #ffdf80);
-    }
-    .lang-btn.lang-btn-active {
-        background: var(--gui-accent, #ffdf80);
-        border-color: #d4a820;
-        color: var(--gui-bg-dark, #1a1208);
-        box-shadow: 2px 2px 0 #a07810;
-    }
-
-
-</style>
 <script>
-    const AGREEMENT_KEY = 'ii_agreed_v2';
-    const REPO_RAW_AGR = 'https://raw.githubusercontent.com/Adium1000/Isometric-island/main/';
-
-    const AGR_DOCS = {
-        privacy:  { md: 'PrivacyPolicy.md',   pdf: 'https://github.com/Adium1000/Isometric-island/blob/main/Legal%20Documents/Privacy%20Policy.pdf' },
-        terms:    { md: 'TermsOfService.md',  pdf: 'https://github.com/Adium1000/Isometric-island/blob/main/Legal%20Documents/Terms%20of%20Service.pdf' },
-        imprint:  { md: 'Imprint.md',         pdf: 'https://github.com/Adium1000/Isometric-island/blob/main/Legal%20Documents/Imprint.pdf' },
-        aup:      { md: 'AUP.md',             pdf: 'https://github.com/Adium1000/Isometric-island/blob/main/Legal%20Documents/Acceptable%20Use%20Policy.pdf' },
-        dmca:     { md: 'DMCA.md',            pdf: 'https://github.com/Adium1000/Isometric-island/blob/main/Legal%20Documents/DMCA.pdf' },
-    };
-
-    const _agrLoaded = { privacy: false, terms: false, imprint: false, aup: false, dmca: false };
-    let _agrPrivacyLoaded = false;
-    let _agrTermsLoaded = false;
-
-    let _currentAgrTab = 'privacy';
-
-    function fetchAgreementDoc(type) {
-        if (!AGR_DOCS[type]) return;
-        const loadingEl = document.getElementById('agreement-loading-' + type);
-        const contentEl = document.getElementById('agreement-content-' + type);
-        if (!loadingEl || !contentEl) return;
-        fetch(REPO_RAW_AGR + AGR_DOCS[type].md)
-            .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-            .then(md => {
-                const html = typeof parseMarkdown === 'function' ? parseMarkdown(md) : md.replace(/\n/g, '<br>');
-                loadingEl.style.display = 'none';
-                contentEl.innerHTML = html;
-                contentEl.style.display = 'block';
-                _agrLoaded[type] = true;
-                if (type === 'privacy') _agrPrivacyLoaded = true;
-                if (type === 'terms') _agrTermsLoaded = true;
-            })
-            .catch(() => {
-                loadingEl.innerHTML = 'Failed to load. <a href="' + AGR_DOCS[type].pdf + '" target="_blank" style="color:#adffa8;">Open on GitHub &#8599;</a>';
-            });
-    }
-
-    function openDocPdf(type) {
-        if (AGR_DOCS[type]) window.open(AGR_DOCS[type].pdf, '_blank');
-    }
-
-    function switchAgreementTab(type) {
-        const allTypes = Object.keys(AGR_DOCS);
-        allTypes.forEach(t => {
-            const tab = document.getElementById('tab-' + t);
-            const loading = document.getElementById('agreement-loading-' + t);
-            const content = document.getElementById('agreement-content-' + t);
-            const pdfBtn = document.getElementById('pdf-btn-' + t);
-            if (tab) tab.classList.toggle('active', t === type);
-            if (loading) loading.style.display = (t === type && !_agrLoaded[t]) ? 'block' : 'none';
-            if (content) content.style.display = (t === type && _agrLoaded[t]) ? 'block' : 'none';
-            if (pdfBtn) pdfBtn.style.display = t === type ? '' : 'none';
-        });
-        _currentAgrTab = type;
-        if (!_agrLoaded[type]) fetchAgreementDoc(type);
-    }
-
-    function updateAgreementBtn() {
-        const ok = document.getElementById('check-privacy').checked && document.getElementById('check-terms').checked;
-        const btn = document.getElementById('agreement-accept-btn');
-        btn.disabled = !ok;
-        btn.style.opacity = ok ? '1' : '0.45';
-        btn.style.cursor = ok ? 'pointer' : 'not-allowed';
-    }
-
-    function acceptAgreement() {
-        try { localStorage.setItem(AGREEMENT_KEY, '1'); } catch(_) {}
-        const ov = document.getElementById('agreement-overlay');
-        ov.classList.remove('popup-visible');
-        setTimeout(() => {
-            ov.style.display = 'none';
-            if (typeof window._afterAgreementCallback === 'function') window._afterAgreementCallback();
-        }, 320);
-    }
-
-    function showAgreementOverlay(callback) {
-        window._afterAgreementCallback = callback || null;
-        const ov = document.getElementById('agreement-overlay');
-        ov.style.display = 'flex';
-        requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
-        switchAgreementTab('privacy');
-    }
-
-    function hasAgreed() {
-        try { return localStorage.getItem(AGREEMENT_KEY) === '1'; } catch(_) { return false; }
-    }
-</script>
-
-<div id="welcome-overlay" class="ui-dialog-overlay">
-    <div id="welcome-wrapper" class="ui-dialog-motion">
-<div id="welcome-popup" class="md3-dialog" role="dialog" aria-labelledby="welcome-popup-title">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">waving_hand</span>
-            <h2 id="welcome-popup-title" data-t="welcome.title">WELCOME! Read this before playing!</h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="welcome-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="handleWelcomeClose()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">
-            <div id="welcome-header">
-                <div class="sub">
-                    Made with &#10084;&#65039; by <strong style="color:#fff8e1;">Adium1000</strong>
-                    &nbsp;&middot;&nbsp;
-                    <a href="https://github.com/Adium1000/Isometric-island" target="_blank">GitHub Repo</a>
-                </div>
-            </div>
-            <hr class="wdivider">
-            <div id="welcome-slides">
-                <div id="welcome-step-1"><p class="welcome-ready" data-t="appearance.welcome_ready">Your island is ready. Choose a block and start building.</p><div id="welcome-footer" style="margin-top: 14px;">
-                        <button class="btn-welcome-ok" onclick="welcomeNextStep()">START BUILDING &#9654;</button>
-                    </div></div>
-
-
-
-            </div>
-    </div>
-</div>
-    </div>
-</div>
-<div id="confirm-skip-readme-overlay" onclick="if(event.target===this)cancelSkipReadme()" class="ui-dialog-overlay">
-    <div id="confirm-skip-readme-wrapper" class="ui-dialog-motion">
-<div id="confirm-skip-readme-popup" class="md3-dialog" role="dialog" aria-labelledby="confirm-skip-readme-popup-title">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">menu_book</span>
-            <h2 id="confirm-skip-readme-popup-title" data-t="confirm_skip_readme.title">Are you sure?</h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="confirm-skip-readme-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="cancelSkipReadme()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">            
-            <p id="confirm-skip-readme-msg">If you exit now witout reading the readme <strong>you revoke all of your rights </strong>to comment on bugs, missing feautres or anything else that is documented here <br><br>Don't say you weren't warned.</p>
-            <div id="confirm-skip-readme-btns">
-                <button class="btn-cancel-del" onclick="cancelSkipReadme()" data-t="confirm_skip_readme.btn_back">Back to the guide</button>
-                <button class="btn-confirm-del" onclick="confirmSkipReadme()" data-t="confirm_skip_readme.btn_exit">Exit :( </button>
-            </div>
-        
-    </div>
-</div>
-    </div>
-</div>
-
-<script>
-let _welcomeCurrentStep = 1;
-function handleWelcomeClose() { closeWelcome(); }
-
-function showConfirmSkipReadme() {
-    const ov = document.getElementById('confirm-skip-readme-overlay');
-    ov.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
+const AGR_DOCS = {
+ privacy: { md:'../Legal%20Documents/MD/PrivacyPolicy.md' },
+ terms: { md:'../Legal%20Documents/MD/TermsOfService.md' },
+ roboto: { license:'roboto', md:'../Legal%20Documents/MD/Roboto.md' },
+ pressstart: { license:'pressstart', md:'../Legal%20Documents/MD/PressStart2P.md' },
+ material: { license:'material', md:'../Legal%20Documents/MD/MaterialSymbols.md' }
+};
+const _agrLoaded = {};
+let _currentAgrTab = 'privacy';
+const LEGAL_ACCEPTANCE_KEY = 'ii_legal_acceptance_v1';
+const LEGAL_ACCEPTANCE_VERSION = 'local-documents-2026-12';
+let _afterLegalAcceptance = null;
+window._legalAcceptancePending = false;
+function legalText(key, fallback) {
+ const value = window.LangManager ? window.LangManager.t('ui_dialogs.' + key) : '';
+ return value && value !== 'ui_dialogs.' + key ? value : fallback;
 }
-function cancelSkipReadme() {
-    const ov = document.getElementById('confirm-skip-readme-overlay');
-    ov.classList.remove('popup-visible');
-    setTimeout(() => { if (!ov.classList.contains('popup-visible') && !ov.classList.contains('radial-visible')) ov.style.display = 'none'; }, 220);
+function fetchAgreementDoc(type) {
+ if (!AGR_DOCS[type]) return Promise.resolve(false);
+ const content=document.getElementById('agreement-content-'+type);
+ const loading=document.getElementById('agreement-loading-'+type);
+ const bundle=window.ISLAND_LEGAL_DOCUMENTS;
+ const licenseId=AGR_DOCS[type].license;
+ const license=licenseId ? bundle?.licenses?.[licenseId] : null;
+ const markdown=bundle?.documents?.[type];
+ const available=licenseId ? typeof license?.text==='string' : typeof markdown==='string';
+ if (!available) { loading.textContent=legalText('load_error','The document could not be loaded.'); loading.hidden=_currentAgrTab!==type; return Promise.resolve(false); }
+ if(licenseId) {
+  const text=document.createElement('pre');text.className='legal-license-text';
+  const endMarker='END OF TERMS AND CONDITIONS';
+  const end=license.text.indexOf(endMarker);
+  text.textContent=licenseId==='material'&&end!==-1 ? license.text.slice(0,end+endMarker.length) : license.text;
+  content.replaceChildren(text);
+ } else content.innerHTML=parseMarkdown(markdown);
+ _agrLoaded[type]=true; loading.hidden=true; content.hidden=_currentAgrTab!==type;
+ return Promise.resolve(true);
 }
-function confirmSkipReadme() {
-    const ov = document.getElementById('confirm-skip-readme-overlay');
-    ov.classList.remove('popup-visible');
-    setTimeout(() => { ov.style.display = 'none'; closeWelcome(); }, 220);
+function switchAgreementTab(type) {
+ if(!AGR_DOCS[type]) type='privacy';
+ _currentAgrTab=type;
+ Object.keys(AGR_DOCS).forEach(name=>{
+  const active=name===type,tab=document.getElementById('tab-'+name);
+  tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));
+  document.getElementById('agreement-loading-'+name).hidden=!active||Boolean(_agrLoaded[name]);
+  document.getElementById('agreement-content-'+name).hidden=!active||!Boolean(_agrLoaded[name]);
+ });
+ document.getElementById('legal-document-scroll').scrollTop=0;
+ return !_agrLoaded[type]?fetchAgreementDoc(type):Promise.resolve(true);
 }
-
-function startBuildingCountdown() {
-    const btn = document.getElementById('start-building-btn');
-    const lbl = document.getElementById('start-countdown');
-    if (!btn || !lbl) return;
-    let remaining = 15;
-    lbl.textContent = '(' + remaining + ')';
-    btn.disabled = true;
-    btn.style.opacity = '0.45';
-    btn.style.cursor = 'not-allowed';
-    const iv = setInterval(function() {
-        remaining--;
-        if (remaining <= 0) {
-            clearInterval(iv);
-            lbl.textContent = '';
-            btn.disabled = false;
-            btn.style.opacity = '1';
-            btn.style.cursor = 'pointer';
-        } else {
-            lbl.textContent = '(' + remaining + ')';
-        }
-    }, 1000);
+function requireLegalAcceptance(onAccepted) {
+ let accepted=false;
+ try { accepted=localStorage.getItem(LEGAL_ACCEPTANCE_KEY)===LEGAL_ACCEPTANCE_VERSION; } catch(_) {}
+ if(accepted)return false;
+ window._legalAcceptancePending=true;_afterLegalAcceptance=onAccepted;
+ document.getElementById('legal-acceptance-footer').hidden=false;
+ document.getElementById('agreement-popup-close-btn').hidden=true;
+ document.getElementById('legal-accept-checkbox').checked=false;
+ syncLegalAcceptance();openLicensesView('privacy');return true;
 }
-
-function tryStartBuilding() {
-    const btn = document.getElementById('start-building-btn');
-    if (btn && !btn.disabled) closeWelcome();
+function syncLegalAcceptance() {
+ const checked=document.getElementById('legal-accept-checkbox').checked;
+ document.getElementById('legal-accept-button').disabled=!checked||!window.ISLAND_LEGAL_DOCUMENTS;
 }
-(function() {
-    const orig = window.welcomeNextStep;
-    document.addEventListener('DOMContentLoaded', function() {});
-})();
+function acceptLegalDocuments() {
+ if(!window._legalAcceptancePending||document.getElementById('legal-accept-button').disabled||!document.getElementById('legal-accept-checkbox').checked)return;
+ try { localStorage.setItem(LEGAL_ACCEPTANCE_KEY,LEGAL_ACCEPTANCE_VERSION); } catch(_) {}
+ window._legalAcceptancePending=false;
+ const resume=_afterLegalAcceptance;_afterLegalAcceptance=null;
+ closeLicensesView();
+ setTimeout(()=>{
+  document.getElementById('legal-acceptance-footer').hidden=true;
+  document.getElementById('agreement-popup-close-btn').hidden=false;
+  if(resume)resume();
+ },220);
+}
 </script>
 
 <div id="save-popup-overlay" onclick="if(event.target===this)closeSavePopup()" class="ui-dialog-overlay">
@@ -977,36 +498,30 @@ function tryStartBuilding() {
                                     <span data-t="fun_popup.random_island_name">Random Island Generator</span>
                                 </div>
                                 <div class="biome-grid" id="island-biome-grid">
-                                    <div class="biome-card" onclick="selectIslandBiome(0)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">wb_sunny</span></div>
-                                        <div class="biome-name">Summer</div>
-                                        <div class="biome-desc">Grass, flowers, trees &amp; crops</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectIslandBiome(1)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">ac_unit</span></div>
-                                        <div class="biome-name">Snowy</div>
-                                        <div class="biome-desc">Ice, snow, snowmen &amp; pines</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectIslandBiome(2)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">landscape</span></div>
-                                        <div class="biome-name">Desert</div>
-                                        <div class="biome-desc">Sand, red sand &amp; rocks</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectIslandBiome(3)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">water</span></div>
-                                        <div class="biome-name">Ocean</div>
-                                        <div class="biome-desc">Water, beaches &amp; stone</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectIslandBiome(4)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">terrain</span></div>
-                                        <div class="biome-name">Stone</div>
-                                        <div class="biome-desc">Stone, moss &amp; sparse trees</div>
-                                    </div>
-                                    <div class="biome-card biome-card-random" onclick="selectIslandBiome(-1)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">casino</span></div>
-                                        <div class="biome-name">Random</div>
-                                        <div class="biome-desc">Surprise me!</div>
-                                    </div>
+                                    <button type="button" class="biome-card" onclick="selectIslandBiome(0)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">wb_sunny</span></span>
+                                        <span class="biome-name">Summer</span>
+                                        <span class="biome-desc">Grass, flowers, trees &amp; crops</span></button>
+                                    <button type="button" class="biome-card" onclick="selectIslandBiome(1)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">ac_unit</span></span>
+                                        <span class="biome-name">Snowy</span>
+                                        <span class="biome-desc">Ice, snow, snowmen &amp; pines</span></button>
+                                    <button type="button" class="biome-card" onclick="selectIslandBiome(2)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">landscape</span></span>
+                                        <span class="biome-name">Desert</span>
+                                        <span class="biome-desc">Sand, red sand &amp; rocks</span></button>
+                                    <button type="button" class="biome-card" onclick="selectIslandBiome(3)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">water</span></span>
+                                        <span class="biome-name">Ocean</span>
+                                        <span class="biome-desc">Water, beaches &amp; stone</span></button>
+                                    <button type="button" class="biome-card" onclick="selectIslandBiome(4)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">terrain</span></span>
+                                        <span class="biome-name">Stone</span>
+                                        <span class="biome-desc">Stone, moss &amp; sparse trees</span></button>
+                                    <button type="button" class="biome-card biome-card-random" onclick="selectIslandBiome(-1)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">casino</span></span>
+                                        <span class="biome-name">Random</span>
+                                        <span class="biome-desc">Surprise me!</span></button>
                                 </div>
                                 <div id="random-island-type" style="color:var(--md-on-surface-variant, #6F5D4E);font-family:'Roboto',sans-serif;font-size:11px;text-align:center;margin-top:2px;min-height:14px;letter-spacing:0.3px;"></div>
                             </div>
@@ -1019,31 +534,26 @@ function tryStartBuilding() {
                                     <span data-t="fun_popup.random_mountain_name">Random Mountain Generator</span>
                                 </div>
                                 <div class="biome-grid" id="mountain-biome-grid">
-                                    <div class="biome-card" onclick="selectMountainBiome(0)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">filter_hdr</span></div>
-                                        <div class="biome-name">Alpine</div>
-                                        <div class="biome-desc">Snow peak, stone &amp; pines</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectMountainBiome(1)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">volcano</span></div>
-                                        <div class="biome-name">Volcanic</div>
-                                        <div class="biome-desc">Dark rock &amp; red sand summit</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectMountainBiome(2)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">park</span></div>
-                                        <div class="biome-name">Earthy</div>
-                                        <div class="biome-desc">Dirt, stone, trees &amp; hay</div>
-                                    </div>
-                                    <div class="biome-card" onclick="selectMountainBiome(3)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">forest</span></div>
-                                        <div class="biome-name">Mossy</div>
-                                        <div class="biome-desc">Mossy rock covered in trees</div>
-                                    </div>
-                                    <div class="biome-card biome-card-random" onclick="selectMountainBiome(-1)">
-                                        <div class="biome-icon"><span class="material-symbols-rounded">casino</span></div>
-                                        <div class="biome-name">Random</div>
-                                        <div class="biome-desc">Surprise me!</div>
-                                    </div>
+                                    <button type="button" class="biome-card" onclick="selectMountainBiome(0)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">filter_hdr</span></span>
+                                        <span class="biome-name">Alpine</span>
+                                        <span class="biome-desc">Snow peak, stone &amp; pines</span></button>
+                                    <button type="button" class="biome-card" onclick="selectMountainBiome(1)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">volcano</span></span>
+                                        <span class="biome-name">Volcanic</span>
+                                        <span class="biome-desc">Dark rock &amp; red sand summit</span></button>
+                                    <button type="button" class="biome-card" onclick="selectMountainBiome(2)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">park</span></span>
+                                        <span class="biome-name">Earthy</span>
+                                        <span class="biome-desc">Dirt, stone, trees &amp; hay</span></button>
+                                    <button type="button" class="biome-card" onclick="selectMountainBiome(3)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">forest</span></span>
+                                        <span class="biome-name">Mossy</span>
+                                        <span class="biome-desc">Mossy rock covered in trees</span></button>
+                                    <button type="button" class="biome-card biome-card-random" onclick="selectMountainBiome(-1)">
+                                        <span class="biome-icon"><span class="material-symbols-rounded">casino</span></span>
+                                        <span class="biome-name">Random</span>
+                                        <span class="biome-desc">Surprise me!</span></button>
                                 </div>
                                 <div id="mountain-type" style="color:var(--md-on-surface-variant, #6F5D4E);font-family:'Roboto',sans-serif;font-size:11px;text-align:center;margin-top:2px;min-height:14px;letter-spacing:0.3px;"></div>
                             </div>
@@ -1058,16 +568,14 @@ function tryStartBuilding() {
                                 <div id="island-emoji-body">
                                     <div id="island-emoji-grid"></div>
                                     <div class="biome-grid" id="island-emoji-actions">
-                                        <div class="biome-card" onclick="generateIslandEmoji()">
-                                            <div class="biome-icon"><span class="material-symbols-rounded">refresh</span></div>
-                                            <div class="biome-name">Regenerate</div>
-                                            <div class="biome-desc">Re-read the current island</div>
-                                        </div>
-                                        <div class="biome-card biome-card-copy" onclick="copyIslandEmoji()">
-                                            <div class="biome-icon"><span class="material-symbols-rounded">content_copy</span></div>
-                                            <div class="biome-name">Copy Emoji</div>
-                                            <div class="biome-desc">Copy to clipboard</div>
-                                        </div>
+                                        <button type="button" class="biome-card" onclick="generateIslandEmoji()">
+                                            <span class="biome-icon"><span class="material-symbols-rounded">refresh</span></span>
+                                            <span class="biome-name">Regenerate</span>
+                                            <span class="biome-desc">Re-read the current island</span></button>
+                                        <button type="button" class="biome-card biome-card-copy" onclick="copyIslandEmoji()">
+                                            <span class="biome-icon"><span class="material-symbols-rounded">content_copy</span></span>
+                                            <span class="biome-name">Copy Emoji</span>
+                                            <span class="biome-desc">Copy to clipboard</span></button>
                                     </div>
                                 </div>
                             </div>
@@ -1216,7 +724,7 @@ function tryStartBuilding() {
                         <span class="material-symbols-rounded">sports_esports</span><span data-t="settings.section_controls">Controls</span>
                     </button>
                     <button class="settings-nav-item" data-panel="about" onclick="switchSettingsCategory('about', this)">
-                        <span class="material-symbols-rounded">info</span><span data-t="settings.section_about">About</span>
+                        <span class="material-symbols-rounded">info</span><span data-t="settings.section_about">About Game</span>
                     </button>
 </div>
 
@@ -1357,7 +865,7 @@ function tryStartBuilding() {
                             <div id="keybindings-subtitle">Click a key to rebind it</div>
                             <div id="keybindings-list"></div>
                             <div id="keybindings-actions">
-                                <button id="keybindings-reset-btn" onclick="resetKeyBindings()">RESET DEFAULTS</button>
+                                <button type="button" id="keybindings-reset-btn" onclick="resetKeyBindings()"><span class="material-symbols-rounded" aria-hidden="true">refresh</span><span data-t="keybindings.reset">Reset defaults</span></button>
                             </div>
                         </div>
 
@@ -1386,10 +894,10 @@ function tryStartBuilding() {
                     <div class="settings-category-panel" data-panel="about">
 
                         <div class="md3-card">
-                            <div class="popup-section-title"><span class="material-symbols-rounded">info</span><span data-t="settings.section_about">About</span></div>
+                            <div class="popup-section-title"><span class="material-symbols-rounded">info</span><span data-t="settings.section_about">About Game</span></div>
 
                             <div class="visual-option-row" onclick="openAboutPopup()" style="cursor:pointer;">
-                                <span class="visual-option-label"><span class="material-symbols-rounded">info</span><span data-t="settings.about">About</span></span>
+                                <span class="visual-option-label"><span class="material-symbols-rounded">info</span><span data-t="settings.about">About Game</span></span>
                                 <button class="btn-pointer-settings" onclick="event.stopPropagation();openAboutPopup()" aria-label="Open about"><span class="material-symbols-rounded">chevron_right</span></button>
                             </div>
 
@@ -1494,48 +1002,29 @@ function switchFilesCategory(panelName, btnEl){
 </script>
 <div id="confirm-delete-overlay" onclick="if(event.target===this)closeConfirmDelete()" class="ui-dialog-overlay">
     <div id="confirm-delete-wrapper" class="ui-dialog-motion">
-<div id="confirm-delete-popup" class="md3-dialog" role="dialog" aria-labelledby="confirm-delete-header">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">delete_forever</span>
-            <h2 id="confirm-delete-header">
-                
-                <span data-t="delete_island.title">DELETE ISLAND?</span>
-            </h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="confirm-delete-popup-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="closeConfirmDelete()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">
-            <div id="confirm-delete-body">
-                <div id="confirm-delete-content-col">
-                    <p id="confirm-delete-msg" data-t="delete_island.msg">Are you sure you want to delete the island? This action cannot be undone!</p>
-                    <div id="confirm-delete-btns">
-                        <button class="btn-cancel-del" onclick="closeConfirmDelete()" data-t="delete_island.btn_cancel">CANCEL</button>
-                        <button class="btn-confirm-del" onclick="confirmDeleteIsland()" data-t="delete_island.btn_delete">DELETE</button>
-                    </div>
-                </div>
-
-            </div>
-        
-    </div>
+<div id="confirm-delete-popup" class="md3-dialog expressive-window delete-window" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-header">
+ <div class="md3-dialog-titlebar"><div class="md3-dialog-heading"><span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">delete_forever</span><h2 id="confirm-delete-header" data-t="delete_island.title">Delete island?</h2></div><div class="md3-dialog-actions"><button type="button" id="confirm-delete-popup-close-btn" class="md3-icon-btn md3-dialog-icon-btn md3-dialog-close" onclick="closeConfirmDelete()" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div></div>
+ <div class="md3-dialog-body"><div id="confirm-delete-body"><div id="confirm-delete-content-col"><p id="confirm-delete-msg" data-t="delete_island.msg">Are you sure you want to delete the island? This action cannot be undone.</p></div></div></div>
+ <div id="confirm-delete-btns" class="md3-dialog-footer"><button type="button" class="btn-cancel-del" onclick="closeConfirmDelete()"><span data-t="delete_island.btn_cancel">Cancel</span></button><button type="button" class="btn-confirm-del" onclick="confirmDeleteIsland()"><span class="material-symbols-rounded" aria-hidden="true">delete</span><span data-t="delete_island.btn_delete">Delete</span></button></div>
 </div>
     </div>
 </div>
+<div id="reset-keys-overlay" class="ui-dialog-overlay" style="display:none" onclick="if(event.target===this)closeResetKeyBindings()"><div id="reset-keys-wrapper" class="ui-dialog-motion">
+<div id="reset-keys-popup" class="md3-dialog expressive-window" role="dialog" aria-modal="true" aria-labelledby="reset-keys-title">
+ <div class="md3-dialog-titlebar"><div class="md3-dialog-heading"><span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">refresh</span><h2 id="reset-keys-title" data-t="ui_polish.reset_title">Reset key bindings?</h2></div><div class="md3-dialog-actions"><button type="button" class="md3-dialog-icon-btn md3-dialog-close" onclick="closeResetKeyBindings()" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div></div>
+ <div class="md3-dialog-body"><p data-t="ui_polish.reset_message">Your custom shortcuts will be replaced with the default key bindings.</p></div>
+ <div class="md3-dialog-footer utility-confirm-actions"><button type="button" onclick="closeResetKeyBindings()"><span data-t="delete_island.btn_cancel">Cancel</span></button><button type="button" class="utility-confirm-primary" onclick="confirmResetKeyBindings()"><span class="material-symbols-rounded" aria-hidden="true">refresh</span><span data-t="keybindings.reset">Reset defaults</span></button></div>
+</div></div></div>
 
 <div id="selection-rect"></div>
 <button id="fill-selected-btn" onclick="openFillPanel()">FILL SELECTED BLOCKS</button>
-<div id="fill-overlay" onclick="closeFillPanel()"></div>
-<div id="fill-panel" onclick="event.stopPropagation()">
-<div id="fill-panel-inner" class="md3-dialog" role="dialog" aria-labelledby="fill-panel-inner-title">
+<div id="fill-overlay" class="ui-dialog-overlay" style="display:none" onclick="if(event.target===this)closeFillPanel()">
+<div id="fill-panel" class="ui-dialog-motion">
+<div id="fill-panel-inner" class="md3-dialog expressive-window fill-window" role="dialog" aria-modal="true" aria-labelledby="fill-panel-inner-title">
     <div class="md3-dialog-titlebar">
         <div class="md3-dialog-heading">
             <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">format_color_fill</span>
-            <h3 id="fill-panel-inner-title" data-t="fill_panel.title">Fill</h3>
+            <h2 id="fill-panel-inner-title" data-t="fill_panel.title">Fill</h2>
         </div>
         <div class="md3-dialog-actions">
             <button type="button" id="fill-panel-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
@@ -1545,7 +1034,7 @@ function switchFilesCategory(panelName, btnEl){
         </div>
     </div>
     <div class="md3-dialog-body">        
-        <div id="fill-panel-info" data-t="fill_panel.tiles_selected">0 tiles selected</div>
+        <div id="fill-panel-info" role="status">0 tiles selected</div>
         <div id="terraform-row">
             <span id="terraform-label" data-t="fill_panel.height_label">HEIGHT:</span>
             <div id="terraform-btns">
@@ -1560,11 +1049,9 @@ function switchFilesCategory(panelName, btnEl){
             </div>
         </div>
         <div id="fill-blocks-grid"></div>
-        <div id="fill-panel-actions">
-            <button onclick="closeFillPanel()" style="background:#7a2020;color:#fff;border-color:#523519;" data-t="fill_panel.btn_cancel">CANCEL</button>
-        </div>
-    
     </div>
+    <div id="fill-panel-actions" class="md3-dialog-footer"><button type="button" onclick="closeFillPanel()"><span class="material-symbols-rounded" aria-hidden="true">close</span><span data-t="fill_panel.btn_cancel">Cancel</span></button></div>
+</div>
 </div>
 </div>
 
@@ -1577,6 +1064,7 @@ function switchFilesCategory(panelName, btnEl){
 <aside id="dock-container" class="hud-rail hud-rail-right" aria-label="Resources and history">
  <div class="hud-rail-group hud-resource-group">
 <div class="hud-build-tools" role="group" aria-label="Building tools"><button type="button" id="block-picker-trigger" class="hud-button hud-primary" onclick="selectBlockPlacementTool()" aria-pressed="false" aria-haspopup="dialog" aria-controls="block-search-popup" aria-expanded="false" aria-label="Choose a block">
+   <span class="material-symbols-rounded hud-active-tool-icon" id="hud-active-tool-icon" aria-hidden="true" hidden></span>
    <svg class="hud-icon hud-catalog-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hud-icon-blocks"></use></svg>
    <span class="hud-picker-label" data-t="hud.blocks">Blocks</span>
    
@@ -1664,239 +1152,45 @@ function switchFilesCategory(panelName, btnEl){
 
 <div id="about-popup-overlay" onclick="if(event.target===this)closeAboutPopup()" class="ui-dialog-overlay">
     <div id="about-popup-wrapper" class="ui-dialog-motion">
-<div id="about-popup" class="md3-dialog" role="dialog" aria-labelledby="about-title">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">info</span>
-            <h2 id="about-title">Isometric Island</h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="about-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="closeAboutPopup()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">
-            <img src="./Assets/Icons/icon.png" id="about-icon">
-            <div id="about-version">Version: 94.26</div>
-            <div id="about-divider"></div>
-            <div id="about-author">By <span style="color:var(--accent,#ffdf80);">Adium1000</span></div>
-            <div id="about-links">
-                <a href="https://github.com/Adium1000" target="_blank" class="about-link">GitHub</a>
-                <a href="https://revolut.me/adrianu8cv" target="_blank" class="about-link">Revolut</a>
-            </div>
-            <div id="about-body"></div>
-            <div style="display:flex;justify-content:flex-end;margin-top:auto;padding-top:14px;">
-                <button class="btn-ok" onclick="closeAboutPopup()">OK</button>
-            </div>
-        
-    </div>
+<div id="about-popup" class="md3-dialog expressive-window about-window" role="dialog" aria-modal="true" aria-labelledby="about-title">
+ <div class="md3-dialog-titlebar"><div class="md3-dialog-heading"><span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">info</span><h2 id="about-title" data-t="about.title">About Game</h2></div><div class="md3-dialog-actions"><button type="button" id="about-close-btn" class="md3-icon-btn md3-dialog-icon-btn md3-dialog-close" onclick="closeAboutPopup()" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div></div>
+ <div class="md3-dialog-body"><div class="about-app-heading"><img src="./Assets/Icons/icon.png" id="about-icon" alt=""><div><h3>Isometric Island</h3><p id="about-version">Version: 94.26</p><p id="about-author">Adium1000</p></div></div>
+ <div id="about-links"><a href="https://github.com/Adium1000" target="_blank" rel="noopener" class="about-link"><span class="material-symbols-rounded" aria-hidden="true">code</span><span>GitHub</span><span class="material-symbols-rounded link-trailing" aria-hidden="true">open_in_new</span></a><a href="https://revolut.me/adrianu8cv" target="_blank" rel="noopener" class="about-link"><span class="material-symbols-rounded" aria-hidden="true">favorite</span><span>Revolut</span><span class="material-symbols-rounded link-trailing" aria-hidden="true">open_in_new</span></a></div><div id="about-body"></div></div>
 </div>
     </div>
 </div>
-<div id="settings-menu-overlay" onclick="if(event.target===this)closeSettingsMenuPopup()" class="ui-dialog-overlay">
+<div id="settings-menu-overlay" style="display:none" onclick="if(event.target===this)closeSettingsMenuPopup()" class="ui-dialog-overlay">
     <div id="settings-menu-wrapper" class="ui-dialog-motion">
-<div id="settings-menu-popup" class="md3-dialog" role="dialog" aria-labelledby="settings-menu-popup-title">
-    <div class="md3-dialog-titlebar">
-        <div class="md3-dialog-heading">
-            <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">description</span>
-            <h2 id="settings-menu-popup-title">Files and Legal Docs</h2>
-        </div>
-        <div class="md3-dialog-actions">
-            <button type="button" id="settings-menu-close-btn" class="md3-dialog-icon-btn md3-dialog-close"
-                    onclick="closeSettingsMenuPopup()" aria-label="Close" title="Close">
-                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-            </button>
-        </div>
-    </div>
-    <div class="md3-dialog-body">
-            <hr class="popup-divider">
-            <div id="settings-menu-list">
-                <button class="settings-menu-item" onclick="closeSettingsMenuPopup();openLicensesView()">
-                    <img src="./Assets/Icons/book.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:10px;">
-                    <span data-t="settings_menu.legal_docs">Legal documents</span>
-                </button>
-                <button class="settings-menu-item" onclick="closeSettingsMenuPopup();openTutorialFromMenu()">
-                    <img src="./Assets/Icons/book.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:10px;">
-                    <span data-t="settings_menu.tutorial">Tutorial</span>
-                </button>
-                <button class="settings-menu-item" onclick="closeSettingsMenuPopup();setTimeout(function(){var k='ii_tutorial_done_v1';try{localStorage.removeItem(k);}catch(e){}if(typeof startIslandTutorial==='function')startIslandTutorial();},250)">
-                    <img src="./Assets/Icons/book.png" style="width:16px;height:16px;image-rendering:pixelated;vertical-align:middle;margin-right:10px;">
-                    <span data-t="settings_menu.interactive_tutorial">Interactive Tutorial</span>
-                </button>
-            </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:14px;">
-                <button class="btn-ok" onclick="closeSettingsMenuPopup()">OK</button>
-            </div>
-        
-    </div>
+<div id="settings-menu-popup" class="md3-dialog expressive-window documents-window" role="dialog" aria-modal="true" aria-labelledby="settings-menu-popup-title">
+ <div class="md3-dialog-titlebar"><div class="md3-dialog-heading"><span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">description</span><h2 id="settings-menu-popup-title" data-t="ui_dialogs.documents_title">Documents & help</h2></div><div class="md3-dialog-actions"><button type="button" id="settings-menu-close-btn" class="md3-icon-btn md3-dialog-icon-btn md3-dialog-close" onclick="closeSettingsMenuPopup()" aria-label="Close"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div></div>
+ <div class="md3-dialog-body"><div id="settings-menu-list">
+ <button type="button" class="settings-menu-item" onclick="closeSettingsMenuPopup();openLicensesView('privacy')"><span class="material-symbols-rounded" aria-hidden="true">description</span><span data-t="settings_menu.legal_docs">Legal documents</span><span class="material-symbols-rounded link-trailing" aria-hidden="true">open_in_new</span></button>
+ <button type="button" class="settings-menu-item" onclick="closeSettingsMenuPopup();openTutorialFromMenu()"><span class="material-symbols-rounded" aria-hidden="true">menu_book</span><span data-t="settings_menu.interactive_tutorial">Interactive tutorial</span></button>
+ </div></div>
 </div>
     </div>
 </div>
-<style>
-    #settings-menu-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.75);
-        z-index: 4500;
-        justify-content: center;
-        align-items: center;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-    #settings-menu-overlay.popup-visible { opacity: 1; display: flex; }
-    #settings-menu-wrapper {
-        position: relative;
-        transform: scale(0.87) translateY(28px);
-        transition: transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    }
-    #settings-menu-overlay.popup-visible #settings-menu-wrapper { transform: scale(1.2) translateY(0); }
-    #settings-menu-close-btn {
-        position: absolute;
-        top: -18px; right: -18px;
-        width: 36px; height: 36px;
-        background: #7a2020;
-        border: 4px solid var(--gui-border, #6b4c2a);
-        box-shadow: 3px 3px 0 #3b1010;
-        color: #fff;
-        font-family: 'Press Start 2P', cursive;
-        font-size: 12px;
-        display: flex; align-items: center; justify-content: center;
-        transition: transform 0.1s, filter 0.1s;
-        z-index: 10; padding: 0; line-height: 1; cursor: pointer;
-        clip-path: polygon(0% 3px, 3px 3px, 3px 0%, calc(100% - 3px) 0%, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0% calc(100% - 3px));
-    }
-    #settings-menu-close-btn:hover { filter: brightness(1.3); transform: scale(1.1); }
-    #settings-menu-close-btn:active { transform: scale(0.9); }
-    #settings-menu-popup {
-        background: var(--gui-bg-light, #2a1d0e);
-        border: 4px solid var(--gui-border, #6b4c2a);
-        box-shadow: 6px 6px 0 var(--gui-shadow, #1a1208);
-        padding: 16px 18px 14px 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        min-width: 240px;
-        font-family: 'Press Start 2P', cursive;
-    }
-    #settings-menu-popup h2 {
-        margin: 0;
-        color: var(--gui-text, #ffdf80);
-        font-size: 13px;
-        text-shadow: 2px 2px var(--gui-title-sh, #1a1208);
-        text-align: center;
-        letter-spacing: 1px;
-    }
-    #settings-menu-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-    .settings-menu-item {
-        font-family: 'Press Start 2P', cursive;
-        font-size: 8px;
-        color: #fff;
-        background: var(--gui-border, #6b4c2a);
-        border: 3px solid var(--gui-bg, #2a1d0e) !important;
-        padding: 10px 16px;
-        cursor: pointer;
-        text-align: left;
-        letter-spacing: 1px;
-        line-height: 1.6;
-        width: 100%;
-        box-sizing: border-box;
-        transition: transform 0.1s, filter 0.1s;
-        clip-path: polygon(0% 3px, 3px 3px, 3px 0%, calc(100% - 3px) 0%, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0% calc(100% - 3px));
-    }
-    .settings-menu-item:hover { filter: brightness(1.3); }
-    .settings-menu-item:active { transform: scale(0.93); }
-</style>
+
 <script>
-function openSettingsMenuPopup() {
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    const ov = document.getElementById('settings-menu-overlay');
-    ov.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
-}
-function closeSettingsMenuPopup() {
-    const ov = document.getElementById('settings-menu-overlay');
-    ov.classList.remove('popup-visible');
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(e => {}); }
-    setTimeout(() => { if (!ov.classList.contains('popup-visible') && !ov.classList.contains('radial-visible')) ov.style.display = 'none'; }, 280);
-}
-function openLicensesView() {
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
-    const ov = document.getElementById('agreement-overlay');
-    const checks = document.getElementById('agreement-checks');
-    const footer = document.getElementById('agreement-footer');
-    const header = document.getElementById('agreement-header');
-    if (checks) checks.style.display = 'none';
-    if (footer) footer.style.display = 'none';
-    let okBtn = document.getElementById('licenses-ok-btn');
-    if (!okBtn) {
-        okBtn = document.createElement('div');
-        okBtn.id = 'licenses-ok-btn';
-        okBtn.style.cssText = 'display:flex;justify-content:flex-end;margin-top:12px;';
-        okBtn.innerHTML = '<button class="btn-ok" onclick="closeLicensesView()">OK</button>';
-        ov.querySelector('#agreement-popup').appendChild(okBtn);
-    } else {
-        okBtn.style.display = 'flex';
-    }
-    const h2 = header ? header.querySelector('h2') : null;
-    if (h2 && !h2.dataset.origText) { h2.dataset.origText = h2.innerHTML; h2.innerHTML = '&#128220; Legal Documents'; }
-    const sub = header ? header.querySelector('.sub') : null;
-    if (sub && !sub.dataset.origText) { sub.dataset.origText = sub.innerHTML; sub.innerHTML = 'Privacy Policy &amp; Terms of Service &amp; more'; }
-    ov.style.display = 'flex';
-    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
-    if (typeof switchAgreementTab === 'function') switchAgreementTab('privacy');
-}
-function closeLicensesView() {
-    const ov = document.getElementById('agreement-overlay');
-    ov.classList.remove('popup-visible');
-    if (typeof pclsSound !== 'undefined') { pclsSound.currentTime = 0; pclsSound.play().catch(e => {}); }
-    const checks = document.getElementById('agreement-checks');
-    const footer = document.getElementById('agreement-footer');
-    const header = document.getElementById('agreement-header');
-    if (checks) checks.style.display = '';
-    if (footer) footer.style.display = '';
-    const okBtn = document.getElementById('licenses-ok-btn');
-    if (okBtn) okBtn.style.display = 'none';
-    const h2 = header ? header.querySelector('h2') : null;
-    if (h2 && h2.dataset.origText) { h2.innerHTML = h2.dataset.origText; delete h2.dataset.origText; }
-    const sub = header ? header.querySelector('.sub') : null;
-    if (sub && sub.dataset.origText) { sub.innerHTML = sub.dataset.origText; delete sub.dataset.origText; }
-    setTimeout(() => { if (!ov.classList.contains('popup-visible') && !ov.classList.contains('radial-visible')) ov.style.display = 'none'; }, 320);
-}
+function openSettingsMenuPopup() { openExpressiveDialog('settings-menu-overlay'); }
+function closeSettingsMenuPopup() { closeExpressiveDialog('settings-menu-overlay'); }
+function openLicensesView(type = 'privacy') { switchAgreementTab(type); openExpressiveDialog('agreement-overlay'); }
+function closeLicensesView() { closeExpressiveDialog('agreement-overlay'); }
 function openTutorialFromMenu() {
-    if (typeof hotbarSound !== 'undefined') { hotbarSound.currentTime = 0; hotbarSound.play().catch(e => {}); }
+    closeSettingsMenuPopup();
     if (typeof closeSettingsPopup === 'function') closeSettingsPopup();
-    const step1 = document.getElementById('welcome-step-1');
-    const step2 = document.getElementById('welcome-step-2');
-    if (step1) { step1.style.display = ''; step1.classList.remove('slide-out','slide-in'); }
-    if (step2) { step2.style.display = 'none'; step2.classList.remove('slide-out','slide-in'); }
-    const ov = document.getElementById('welcome-overlay');
-    if (ov) {
-        ov.style.zIndex = '9000';
-        ov.style.display = 'flex';
-        requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
-    }
+    setTimeout(() => {
+        try { localStorage.removeItem('ii_tutorial_done_v1'); } catch (_) {}
+        if (typeof startIslandTutorial === 'function') startIslandTutorial();
+    },220);
 }
-(function() {
-    var _origCloseWelcome = window.closeWelcome;
-    window.closeWelcome = function() {
-        if (_origCloseWelcome) _origCloseWelcome.apply(this, arguments);
-        var ov = document.getElementById('welcome-overlay');
-        if (ov) setTimeout(function() { ov.style.zIndex = ''; }, 400);
-    };
-})();
 </script>
     <script src="./Assets/Language/index.js"></script>
     <script src="./Assets/Language/en.js"></script>
     <script src="./Assets/Language/ro.js"></script>
     <script src="./Assets/Language/fr.js"></script>
     <script src="lang.js"></script>
+    <script src="../Legal%20Documents/documents.js" defer></script>
     <script src="game.js" defer></script>
 <script type="module">
 
@@ -2002,26 +1296,9 @@ window.closeNotFound = function() {
     overlay.classList.remove('popup-visible');
     setTimeout(() => { if (!overlay.classList.contains('popup-visible') && !overlay.classList.contains('radial-visible')) overlay.style.display = 'none'; }, 280);
     history.replaceState(null, '', window.location.pathname);
-    const ov = document.getElementById('welcome-overlay');
-    if (ov) {
-        ov.style.display = 'flex';
-        requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('popup-visible')));
-    }
 };
 </script>
-<script>
-function closeMd3Agreement() {
-    if (!hasAgreed()) {
-        window.location.assign('../index.html');
-        return;
-    }
-    var overlay = document.getElementById('agreement-overlay');
-    overlay.classList.remove('popup-visible');
-    setTimeout(function() { overlay.style.display = 'none'; }, 320);
-}
-</script>
-</body>
-</html>
+
 <div id="radial-menu-overlay" style="display:none;">
     <div id="radial-menu">
         <svg id="radial-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="300" height="300"></svg>
@@ -2030,7 +1307,7 @@ function closeMd3Agreement() {
 </div>
 <div id="brush-popup-overlay" onclick="if(event.target===this)closeBrushPopup()" style="display:none;" class="ui-dialog-overlay">
     <div id="brush-popup-wrapper" class="ui-dialog-motion">
-<div id="brush-popup" class="md3-dialog" role="dialog" aria-labelledby="brush-popup-title">
+<div id="brush-popup" class="md3-dialog expressive-window tool-window" role="dialog" aria-modal="true" aria-labelledby="brush-popup-title">
     <div class="md3-dialog-titlebar">
         <div class="md3-dialog-heading">
             <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">brush</span>
@@ -2044,8 +1321,8 @@ function closeMd3Agreement() {
         </div>
     </div>
     <div class="md3-dialog-body">
-            <hr class="popup-divider">
-            <div id="brush-size-grid"></div>
+            <div id="brush-size-grid" class="tool-choice-list" role="group" aria-labelledby="brush-popup-title"></div>
+            <div class="visual-option-row" id="brush-center-row"><span class="visual-option-label"><span class="material-symbols-rounded" aria-hidden="true">crop_square</span><span data-t="ui_polish.center_brush">Center brush</span></span><button type="button" class="px-switch" id="sw-brush-centered" role="switch" aria-checked="false" onclick="toggleBrushCentered()"><span class="px-switch-thumb"></span></button></div>
             <div id="brush-preview-wrap">
                 <canvas id="brush-preview-canvas" width="132" height="132"></canvas>
             </div>
@@ -2056,7 +1333,7 @@ function closeMd3Agreement() {
 </div>
 <div id="mirror-popup-overlay" onclick="if(event.target===this)closeMirrorPopup()" style="display:none;" class="ui-dialog-overlay">
     <div id="mirror-popup-wrapper" class="ui-dialog-motion">
-<div id="mirror-popup" class="md3-dialog" role="dialog" aria-labelledby="mirror-popup-title">
+<div id="mirror-popup" class="md3-dialog expressive-window tool-window" role="dialog" aria-modal="true" aria-labelledby="mirror-popup-title">
     <div class="md3-dialog-titlebar">
         <div class="md3-dialog-heading">
             <span class="material-symbols-rounded md3-dialog-icon" aria-hidden="true">flip</span>
@@ -2070,26 +1347,12 @@ function closeMd3Agreement() {
         </div>
     </div>
     <div class="md3-dialog-body">
-            <hr class="popup-divider">
-            <div id="mirror-mode-grid">
-                <button class="mirror-card" id="mmode-off" onclick="setMirrorMode('off')">
-                    <div class="mirror-card-icon">&#9632;</div>
-                    <div class="mirror-card-label">Off</div>
-                </button>
-                <button class="mirror-card" id="mmode-x" onclick="setMirrorMode('x')">
-                    <div class="mirror-card-icon">&#8596;</div>
-                    <div class="mirror-card-label">X Axis</div>
-                </button>
-                <button class="mirror-card" id="mmode-y" onclick="setMirrorMode('y')">
-                    <div class="mirror-card-icon">&#8597;</div>
-                    <div class="mirror-card-label">Y Axis</div>
-                </button>
-                <button class="mirror-card" id="mmode-xy" onclick="setMirrorMode('xy')">
-                    <div class="mirror-card-icon">&#10021;</div>
-                    <div class="mirror-card-label">Both</div>
-                </button>
+            <div id="mirror-mode-grid" class="tool-choice-list" role="group" aria-labelledby="mirror-popup-title">
+                <button type="button" class="mirror-card tool-choice" id="mmode-off" onclick="setMirrorMode('off')" aria-pressed="true"><span class="material-symbols-rounded tool-choice-icon" aria-hidden="true">block</span><span class="mirror-card-label" data-t="mirror.off">Off</span><span class="material-symbols-rounded tool-choice-check" aria-hidden="true">check</span></button>
+                <button type="button" class="mirror-card tool-choice" id="mmode-x" onclick="setMirrorMode('x')" aria-pressed="false"><span class="material-symbols-rounded tool-choice-icon" aria-hidden="true">swap_horiz</span><span class="mirror-card-label" data-t="mirror.x">X Axis</span><span class="material-symbols-rounded tool-choice-check" aria-hidden="true">check</span></button>
+                <button type="button" class="mirror-card tool-choice" id="mmode-y" onclick="setMirrorMode('y')" aria-pressed="false"><span class="material-symbols-rounded tool-choice-icon" aria-hidden="true">swap_vert</span><span class="mirror-card-label" data-t="mirror.y">Y Axis</span><span class="material-symbols-rounded tool-choice-check" aria-hidden="true">check</span></button>
+                <button type="button" class="mirror-card tool-choice" id="mmode-xy" onclick="setMirrorMode('xy')" aria-pressed="false"><span class="material-symbols-rounded tool-choice-icon" aria-hidden="true">flip</span><span class="mirror-card-label" data-t="mirror.both">Both</span><span class="material-symbols-rounded tool-choice-check" aria-hidden="true">check</span></button>
             </div>
-            <div id="mirror-status">Active: <strong id="mirror-active-name">Off</strong></div>
         
     </div>
 </div>
@@ -2111,8 +1374,6 @@ function closeMd3Agreement() {
         </div>
     </div>
     <div class="md3-dialog-body">
-        
-            
             <p id="one-by-one-msg">A 1x1 island is not an island.</p>
             <button id="one-by-one-ok-btn" onclick="close1x1Popup()">Ok dude, I don't care!</button>
         
@@ -2453,39 +1714,9 @@ function closeMd3Agreement() {
         buildDOM();
         renderStep();
     }
-
-    function patchCloseWelcome() {
-        const original = window.closeWelcome;
-        window.closeWelcome = function () {
-            if (typeof original === 'function') original.apply(this, arguments);
-            setTimeout(startTutorial, 700);
-        };
-    }
-
-    function waitAndPatch() {
-        if (typeof window.closeWelcome === 'function') {
-            patchCloseWelcome();
-            return;
-        }
-        let attempts = 0;
-        const iv = setInterval(() => {
-            attempts++;
-            if (typeof window.closeWelcome === 'function') {
-                clearInterval(iv);
-                patchCloseWelcome();
-            } else if (attempts > 150) {
-                clearInterval(iv);
-            }
-        }, 100);
-    }
-
     window.startIslandTutorial = startTutorial;
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', waitAndPatch);
-    } else {
-        waitAndPatch();
-    }
 })();
 </script>
 </body>
+</html>

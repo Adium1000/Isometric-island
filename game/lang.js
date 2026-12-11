@@ -68,8 +68,6 @@
         else label.appendChild(document.createTextNode(t(key)));
     }
     function _applyDOMExtra() {
-        // Orientation: range controls keep translated accessible names after each language change.
-        // Iconitele raman vizibile; cititorul de ecran primeste eticheta setarii.
         const speedRange = _id('float-speed-range');
         const volumeRange = _id('music-volume-range');
         if (speedRange) speedRange.setAttribute('aria-label', t('island_motion.speed_label'));
@@ -88,30 +86,22 @@
         _setChildText('pfcard-hc',      '.photo-filter-name', 'photo_filters.high_contrast');
         _setQS('#keybindings-popup h2', 'keybindings.title');
         _setText('keybindings-subtitle',  'keybindings.subtitle');
-        _setText('keybindings-reset-btn', 'keybindings.reset');
+    
         _setQS('#mirror-popup h2', 'mirror.title');
         _setChildText('mmode-off', '.mirror-card-label', 'mirror.off');
         _setChildText('mmode-x',   '.mirror-card-label', 'mirror.x');
         _setChildText('mmode-y',   '.mirror-card-label', 'mirror.y');
         _setChildText('mmode-xy',  '.mirror-card-label', 'mirror.both');
-        const mirrorStatus = _id('mirror-status');
-        if (mirrorStatus) {
-            const activeName = _id('mirror-active-name');
-            const curVal = activeName ? activeName.textContent : 'Off';
-            mirrorStatus.innerHTML = t('mirror.active') + ' <strong id="mirror-active-name">' + curVal + '</strong>';
-        }
         _setQS('#brush-popup h2', 'brush.title');
-        // Titlul animatiei insulei este tradus direct prin data-t in Settings.
+        if(typeof _syncMirrorCards==='function')_syncMirrorCards();
+        if(typeof syncFillSelectionInfo==='function')syncFillSelectionInfo();
+        if(typeof switchAgreementTab==='function')switchAgreementTab(_currentAgrTab);
         _setChildText('fmode-off',       '.float-mode-label', 'island_motion.off');
         _setChildText('fmode-updown',    '.float-mode-label', 'island_motion.updown');
         _setChildText('fmode-leftright', '.float-mode-label', 'island_motion.leftright');
         _setChildText('fmode-spin',      '.float-mode-label', 'island_motion.spin');
         _setChildText('fmode-jiggle',    '.float-mode-label', 'island_motion.jiggle');
         _setQS('#float-speed-bar-row .visual-option-label', 'island_motion.speed_label');
-        // Categoria Audio isi traduce antetul prin data-t.
-        // Orientation: Audio labels use data-t spans so language updates preserve their icons.
-        // Traducem doar numele optiunii, fara sa stergem pictograma Material.
-        _setQS('#settings-menu-popup h2', 'settings_menu.title');
         _setQS('#analytics-popup h2', 'analytics.title');
         const statLabels = document.querySelectorAll('#analytics-summary-row .analytics-stat-label');
         if (statLabels[0]) statLabels[0].textContent = t('analytics.total_label');
@@ -119,8 +109,6 @@
         if (statLabels[2]) statLabels[2].textContent = t('analytics.layers_label');
         _setQS('#achievements-popup h2', 'achievements.title');
         _setQS('#save-slots-popup h2', 'save_slots.title');
-        // Orientation: the slot renderer owns translated titles and accessible icon labels.
-        // Nu mai inlocuim icoanele Save, Load sau Delete cu textContent.
         if (typeof renderSaveSlots === 'function') renderSaveSlots();
         if (typeof _renderKeyBindingsList === 'function') {
             if (window._keyBindings) {

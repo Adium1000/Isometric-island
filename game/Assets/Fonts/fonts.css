@@ -1,0 +1,7 @@
+/* Orientation: all typefaces and icon glyphs are self-hosted game assets. */
+/* Browserul citeste fonturile din proiect, fara cereri catre serviciile Google Fonts. */
+/* Roboto ramane variabil, iar fontul pixel al siglei este pastrat. */
+@font-face { font-family:'Roboto'; font-style:normal; font-weight:100 900; font-stretch:75% 100%; font-display:swap; src:url('./Roboto.ttf') format('truetype'); }
+@font-face { font-family:'Press Start 2P'; font-style:normal; font-weight:400; font-display:swap; src:url('./PressStart2P.ttf') format('truetype'); }
+@font-face { font-family:'Material Symbols Rounded'; font-style:normal; font-weight:100 700; font-display:block; src:url('../Icons/MaterialSymbolsRounded.woff2') format('woff2'); }
+.material-symbols-rounded { font-family:'Material Symbols Rounded'; font-weight:400; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; word-wrap:normal; direction:ltr; -webkit-font-feature-settings:'liga'; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-variation-settings:'FILL' 0,'GRAD' 0,'opsz' 24; }

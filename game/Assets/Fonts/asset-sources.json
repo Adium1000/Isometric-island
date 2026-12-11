@@ -1,0 +1,22 @@
+{
+  "fonts": [
+    {
+      "file": "Roboto.ttf",
+      "source": "https://github.com/google/fonts/tree/main/ofl/roboto"
+    },
+    {
+      "file": "PressStart2P.ttf",
+      "source": "https://github.com/google/fonts/tree/main/ofl/pressstart2p"
+    }
+  ],
+  "icons": {
+    "style": "Material Symbols Rounded",
+    "font": "../Icons/MaterialSymbolsRounded.woff2",
+    "individualSVGs": 142,
+    "source": "https://github.com/google/material-design-icons",
+    "fallbackExports": {
+      "class": "src/action/class/materialiconsround/24px.svg",
+      "terrain": "src/maps/terrain/materialiconsround/24px.svg"
+    }
+  }
+}

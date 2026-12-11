@@ -11,13 +11,26 @@
 // This cache all the images and lazy loading all the music 
 // and Assets
 // ==========================================================
-const CACHE_NAME = 'material-island-material-toasts-tools-v15';
+const CACHE_NAME = 'material-island-svg-tool-icon-v20';
 const PRECACHE_ASSETS = [
     './',
     './index.html',
     './style.css',
     './game.js',
     './lang.js',
+    './Assets/Fonts/fonts.css',
+    './Assets/Fonts/Roboto.ttf',
+    './Assets/Fonts/PressStart2P.ttf',
+    './Assets/Icons/MaterialSymbolsRounded.woff2',
+    '../Legal%20Documents/documents.js',
+    '../Legal%20Documents/MD/PrivacyPolicy.md',
+    '../Legal%20Documents/MD/TermsOfService.md',
+    '../Legal%20Documents/MD/Roboto.md',
+    '../Legal%20Documents/MD/PressStart2P.md',
+    '../Legal%20Documents/MD/MaterialSymbols.md',
+    './Assets/Fonts/Roboto-OFL.txt',
+    './Assets/Fonts/PressStart2P-OFL.txt',
+    './Assets/Icons/MaterialSymbols-LICENSE.txt',
     './Assets/Audio/place.wav',
     './Assets/Audio/hotbar.wav',
     './Assets/Audio/eraser.wav',
@@ -42,12 +55,11 @@ const LAZY_PATTERNS = [
     /Assets\/Blocks\//,
     /Assets\/Audio\//,
     /Assets\/Icons\//,
+    /Assets\/Fonts\//,
 ];
 
 const NETWORK_FIRST_PATTERNS = [
     /raw\.githubusercontent\.com/,
-    /fonts\.googleapis\.com/,
-    /fonts\.gstatic\.com/,
 ];
 
 self.addEventListener('install', event => {

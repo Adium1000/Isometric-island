@@ -513,3 +513,18 @@ window.__LANG_DATA__.en.catalog_tools = {
   "line_tool": "Line tool",
   "circle_tool": "Circle tool"
 };
+window.__LANG_DATA__.en.ui_dialogs = Object.assign(window.__LANG_DATA__.en.ui_dialogs || {}, {
+  "legal_title": "Licenses & documents",
+  "third_party": "Fonts & icons",
+  "view_licenses": "View licenses",
+  "documents_title": "Documents & help",
+  "loading": "Loading document…",
+  "open_pdf": "Open PDF",
+  "download_license": "Download license",
+  "load_error": "The document could not be loaded."
+});
+
+Object.assign(window.__LANG_DATA__.en.ui_dialogs,{"accept_label":"I accept the Privacy Policy and Terms of Service.","accept_continue":"Accept and play"});
+Object.assign(window.__LANG_DATA__.en.settings,{"about":"About Game","section_about":"About Game"});
+window.__LANG_DATA__.en.about=Object.assign(window.__LANG_DATA__.en.about||{},{title:"About Game"});
+window.__LANG_DATA__.en.ui_polish={"about":"About Game","reset_title":"Reset key bindings?","reset_message":"Your custom shortcuts will be replaced with the default key bindings.","center_brush":"Center brush","tiles_selected":"{count} tiles selected"};

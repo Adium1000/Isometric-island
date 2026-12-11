@@ -507,3 +507,18 @@ window.__LANG_DATA__.fr.catalog_tools = {
   "line_tool": "Ligne",
   "circle_tool": "Cercle"
 };
+
+window.__LANG_DATA__.fr.ui_dialogs = Object.assign(window.__LANG_DATA__.fr.ui_dialogs || {}, {
+  "legal_title": "Licences et documents",
+  "third_party": "Polices et icônes",
+  "view_licenses": "Voir les licences",
+  "documents_title": "Documents et aide",
+  "loading": "Chargement du document…",
+  "open_pdf": "Ouvrir le PDF",
+  "download_license": "Télécharger la licence",
+  "load_error": "Le document n’a pas pu être chargé."
+});
+Object.assign(window.__LANG_DATA__.fr.ui_dialogs,{"accept_label":"J’accepte la politique de confidentialité et les conditions d’utilisation.","accept_continue":"Accepter et jouer"});
+Object.assign(window.__LANG_DATA__.fr.settings,{"about":"À propos du jeu","section_about":"À propos du jeu"});
+window.__LANG_DATA__.fr.about=Object.assign(window.__LANG_DATA__.fr.about||{},{title:"À propos du jeu"});
+window.__LANG_DATA__.fr.ui_polish={"about":"À propos du jeu","reset_title":"Réinitialiser les raccourcis ?","reset_message":"Vos raccourcis personnalisés seront remplacés par les raccourcis par défaut.","center_brush":"Centrer le pinceau","tiles_selected":"{count} cases sélectionnées"};

@@ -501,3 +501,18 @@ window.__LANG_DATA__.ro.catalog_tools = {
   "line_tool": "Linie",
   "circle_tool": "Cerc"
 };
+window.__LANG_DATA__.ro.ui_dialogs = Object.assign(window.__LANG_DATA__.ro.ui_dialogs || {}, {
+  "legal_title": "Licențe și documente",
+  "third_party": "Fonturi și icoane",
+  "view_licenses": "Vezi licențele",
+  "documents_title": "Documente și ajutor",
+  "loading": "Se încarcă documentul…",
+  "open_pdf": "Deschide PDF",
+  "download_license": "Descarcă licența",
+  "load_error": "Documentul nu a putut fi încărcat."
+});
+
+Object.assign(window.__LANG_DATA__.ro.ui_dialogs,{"accept_label":"Accept Politica de confidențialitate și Termenii și condițiile.","accept_continue":"Accept și intru în joc"});
+Object.assign(window.__LANG_DATA__.ro.settings,{"about":"Despre joc","section_about":"Despre joc"});
+window.__LANG_DATA__.ro.about=Object.assign(window.__LANG_DATA__.ro.about||{},{title:"Despre joc"});
+window.__LANG_DATA__.ro.ui_polish={"about":"Despre joc","reset_title":"Resetezi tastele?","reset_message":"Scurtăturile personalizate vor fi înlocuite cu tastele implicite.","center_brush":"Centrează pensula","tiles_selected":"{count} celule selectate"};
